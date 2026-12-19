@@ -1,22 +1,37 @@
 <div align="center">
 
-# 数命 SPU 社区
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.jpg">
+  <img src="docs/readme/banner-light.jpg" width="880" alt="数命 SPU 社区 · 五个社区服务智能体的 PC 网站（题图插画为 AI 生成）">
+</picture>
 
-**五个社区服务智能体的 PC 网站**
+# 数命 SPU 社区 · 五个社区服务智能体的 PC 网站
 
-SAIG 黑客松 · 赛题 #30–#34
+A PC website with five AI community-service agents in Wuhan: market stalls, AI diagnosis, a bilingual guest assistant, a time capsule and remote shift scheduling.<br>
+市集开店、企业诊断、住客问答、写信给十年后、远程上岗排班，由 SAIG 大模型在服务端协助 · SAIG 黑客松赛题 #30–#34
 
-[![真实接入 SAIG](https://img.shields.io/badge/SAIG-%E7%9C%9F%E5%AE%9E%E6%8E%A5%E5%85%A5-2ea44f)](#真实接入-api-声明)
-![模型](https://img.shields.io/badge/SAIG-qwen4--max%20%C2%B7%20qwen--image--2.0-blue)
-![语音](https://img.shields.io/badge/%E8%AF%AD%E9%9F%B3-%E7%81%AB%E5%B1%B1%20Seed--TTS%203.0-orange)
-![检查脚本](https://img.shields.io/badge/%E6%A3%80%E6%9F%A5%E8%84%9A%E6%9C%AC-check--ai%20%C2%B7%20check--30%E2%80%A634-blue)
-![仓库不含密钥](https://img.shields.io/badge/%E4%BB%93%E5%BA%93-%E4%B8%8D%E5%90%AB%E5%AF%86%E9%92%A5-lightgrey)
+[![SAIG](https://img.shields.io/badge/SAIG-%E7%9C%9F%E5%AE%9E%E6%8E%A5%E5%85%A5-2ea44f?style=flat-square)](#真实接入-api-声明)
+![模型](https://img.shields.io/badge/%E6%A8%A1%E5%9E%8B-qwen4--max%20%C2%B7%20qwen--image--2.0-2468f6?style=flat-square)
+![语音](https://img.shields.io/badge/%E8%AF%AD%E9%9F%B3-%E7%81%AB%E5%B1%B1%20Seed--TTS%203.0-orange?style=flat-square)
+[![线上演示](https://img.shields.io/badge/%E7%BA%BF%E4%B8%8A%E6%BC%94%E7%A4%BA-spu--community.netlify.app-0f766e?style=flat-square)](https://spu-community.netlify.app)
+![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A5%2020.3-339933?style=flat-square&logo=nodedotjs&logoColor=white)
+[![检查脚本](https://img.shields.io/badge/%E6%A3%80%E6%9F%A5%E8%84%9A%E6%9C%AC-check--ai%20%C2%B7%20check--30%E2%80%A634-blue?style=flat-square)](#测试)
+![仓库](https://img.shields.io/badge/%E4%BB%93%E5%BA%93-%E4%B8%8D%E5%90%AB%E5%AF%86%E9%92%A5-lightgrey?style=flat-square)
 
-[在线演示](https://spu-community.netlify.app) · [演示视频](#赛题对应) · [评委页面](https://spu-community.netlify.app/guide.html) · [快速开始](#快速开始)
+[在线演示](https://spu-community.netlify.app) · [导师演示导航](https://spu-community.netlify.app/guide.html) · [演示视频](#赛题对应) · [界面预览](#界面预览) · [快速开始](#快速开始) · [真实接入声明](#真实接入-api-声明)
 
 </div>
 
-<p align="center"><img src="previews/00-1%20社区首页%20·%20服务大厅.png" width="860" alt="数命 SPU 社区主界面"></p>
+> [!IMPORTANT]
+> **评委 3 分钟路线**
+> 1. 打开[导师演示导航页](https://spu-community.netlify.app/guide.html)。左边是每题的任务、验收标准和讲稿，右边是网站画面，点步骤卡片画面自动跳转。线上顶栏显示「模型未配置 · 规则版本」，原因见下方说明。
+> 2. 打开[#30 市集开店](https://spu-community.netlify.app/#market)，点「开一家新店」→「填入新摊位」→「生成店铺」。线上会标「规则版本 · 后端没有配置模型密钥」，价格核对和红线核对照常显示；再点「填入夸大说法」，页面提示「发现 2 处夸大用语：生成店铺时会自动拦截」。
+> 3. 要看模型实时生成和语音朗读，按[快速开始](#快速开始)在本机配好密钥后 `npm run dev`，打开 http://127.0.0.1:5180/guide.html 。顶栏变成「SAIG · qwen4-max 已连接」，点一下会现场发送「只回复 SAIG OK」；#30 说三句话，实测模型 11.5 秒生成店铺页。
+
+> [!NOTE]
+> - 线上站没有配置密钥：2026-12-19 查看 `/api/ai/status` 和 `/api/tts/status`，都返回 `configured: false`。线上各题走规则版本并标「规则版本」，不冒充 AI；语音朗读不可用，只显示文字。
+> - 线上构建早于仓库最新提交：2026-12-19 查看，线上样例店铺仍显示旧标签「SAIG 预生成」，仓库代码里已改为「快照 · 日期」。
+> - 所有人物、店铺、企业、住客和员工都是虚构的，数据均为模拟。网站的 9 张配图是设计阶段用 imagegen 生成的（见 [生成提示词.md](生成提示词.md)），本页题图也用了其中的首页主视觉。
 
 ## 一眼看懂
 
@@ -32,6 +47,19 @@ SAIG 黑客松 · 赛题 #30–#34
 | 代码仓库 | https://github.com/zhengsuanfa/spu-community |
 | 演示视频 | 每题一段，见「赛题对应」 |
 | 评委页面 | 导师演示导航 https://spu-community.netlify.app/guide.html （仓库文件 [public/guide.html](public/guide.html)） |
+
+## 界面预览
+
+先看全貌：社区首页（服务大厅）。下面五张每题一张，左边写这道题做什么、AI 用在哪，右边是本仓库 `public/shots/` 里的真实截图。截图拍于去掉硬编码之前，没有重拍。样例上的旧标签已经改了：「SAIG 预生成」现在是「快照 · 日期」，样例问法上的「SAIG · 秒数」现在是「快照」，自测历史的「SAIG 实测」现在是「历史记录 · 日期」。
+
+<p align="center"><img src="previews/00-1%20社区首页%20·%20服务大厅.png" width="880" alt="数命 SPU 社区首页：豚豚和五个服务入口"></p>
+<p align="center"><img src="docs/readme/preview-30.jpg" width="880" alt="#30 市集开店：说三句话，生成店铺页和商品卡"></p>
+<p align="center"><img src="docs/readme/preview-31.jpg" width="880" alt="#31 企业诊断：≤10 问访谈，出诊断和工期价格"></p>
+<p align="center"><img src="docs/readme/preview-32.jpg" width="880" alt="#32 住客助手：中英文问答，史实带出处角标"></p>
+<p align="center"><img src="docs/readme/preview-33.jpg" width="880" alt="#33 时间胶囊：陪聊后用原话成信，只存密文"></p>
+<p align="center"><img src="docs/readme/preview-34.jpg" width="880" alt="#34 远程上岗：确定性排班，独立核验，计时结算"></p>
+
+配图由 [docs/readme/make_art.py](docs/readme/make_art.py) 生成，素材取自 `public/shots/` 和 `public/art/`；字体（马善政楷书、思源黑体）不放进仓库，运行时用 `--fonts` 指定。
 
 ## 真实接入 API 声明
 
@@ -66,12 +94,11 @@ SAIG 黑客松 · 赛题 #30–#34
 以下由代码确定性完成，不调用模型：#30 价格出自原话的校验、夸大用语剔除、智能体回答的金额对账、漏收商品提示；#31 工期和价格公式、原话逐字核对、收益数字红线扫描；#32 资料检索、证件号和手机号打码、索要证件句子的替换；#33 原话逐句校验、AES-256-GCM 加密、NFC 卡链接；#34 排班、独立核验、计时结算。
 
 真实调用证据：
-
 - [20问测试记录](public/docs/32/20问测试记录.md)：2026-12-19 18:10 经 `/api/ai/task/guest.answer` 实答 20/20，逐题记录用时。
 - [#30 样例快照](src/pages/market/samples-ai.js)、[#31 样例快照](src/pages/diagnosis/sample-ai.json)、[#33 示例快照](src/pages/capsule/sample-ai.js)：同一流程真实调用 SAIG 后保存，记录了模型名、用时和生成日期，每家或每步取第一次成功的结果，不挑选。
 - 「测试」一节记录了 2026-12-19 的真实联调结果，包括 SAIG 限流时没跑完的几项。
 
-线上站当前状态：2026-12-19 查看时，https://spu-community.netlify.app/api/ai/status 和 `/api/tts/status` 都返回 `configured: false`，即线上没有配置模型和语音密钥。线上各题走规则版本并标明，样例快照照常显示。要看实时生成和语音朗读，请按「快速开始」在本地配好密钥后运行。
+线上站当前状态：2026-12-19 查看时，https://spu-community.netlify.app/api/ai/status 和 `/api/tts/status` 都返回 `configured: false`，即线上没有配置模型和语音密钥。线上各题走规则版本并标明，样例快照照常显示（线上构建较旧，样例上还是旧标签「SAIG 预生成」）。要看实时生成和语音朗读，请按「快速开始」在本地配好密钥后运行。
 
 ## 赛题对应
 
@@ -83,18 +110,7 @@ SAIG 黑客松 · 赛题 #30–#34
 | #33 Mark印时间胶囊 · 写给十年后的自己 | SAIG 陪聊后用原话排成信并配图，本人确认后加密保存，生成 NFC 卡页面 | [#capsule](https://spu-community.netlify.app/#capsule) | [观看](https://bcn0wztihsfk.feishu.cn/file/Iw76bQM2ToNTBfxjabScRRCxnuh) |
 | #34 助残机器人咖啡厅远程上岗排班 | 按可用时段确定性排班并独立核验，培训打卡、上岗计时结算，支持读屏、大字和语音 | [#coffee](https://spu-community.netlify.app/#coffee) | [观看](https://bcn0wztihsfk.feishu.cn/file/DQVEbaXvCoDAaAxzrMRcjox0n1e) |
 
-每题的详细说明、验收对照和红线处理见「附录 · 各题说明文档」。
-
-| | |
-|---|---|
-| <img src="previews/30-1%20市集开店%20·%20三句话开店与核对.png" width="420" alt="#30 三句话开店与核对"> | <img src="previews/31-3%20企业%20AI%20转型诊断%20·%20智能体建议与按周试点.png" width="420" alt="#31 智能体建议与按周试点"> |
-| #30 三句话开店与核对 | #31 智能体建议与按周试点 |
-| <img src="previews/32-1%20住客助手%20·%20中英文问答（SAIG%20模型实时作答）.png" width="420" alt="#32 中英文问答"> | <img src="previews/33-5%20时间胶囊%20·%20NFC%20卡页面与容量.png" width="420" alt="#33 NFC 卡页面"> |
-| #32 中英文问答（SAIG 实时作答） | #33 NFC 卡页面与容量 |
-| <img src="previews/34-1%20机器人咖啡厅%20·%20周排班总表与核验.png" width="420" alt="#34 周排班总表与核验"> | <img src="previews/34-6%20机器人咖啡厅%20·%20一句话说可用时段（SAIG%20整理）.png" width="420" alt="#34 一句话说可用时段"> |
-| #34 周排班总表与核验 | #34 一句话说可用时段（SAIG 整理） |
-
-截图拍于去掉硬编码之前，没有重拍。样例上的旧标签已经改了：「SAIG 预生成」现在是「快照 · 日期」，样例问法上的「SAIG · 秒数」现在是「快照」，自测历史的「SAIG 实测」现在是「历史记录 · 日期」。
+每题的详细说明、验收对照和红线处理见「附录 · 各题说明文档」；每题的截图卡片见上方「[界面预览](#界面预览)」。
 
 ## 功能亮点
 
@@ -142,7 +158,7 @@ SAIG 黑客松 · 赛题 #30–#34
 
 ## 快速开始
 
-### 环境要求
+### ⅰ. 环境要求
 
 - Node 20.3 以上（`package.json` 的 `engines`）和 npm。
 - 能访问 `llm.markyin.com`（SAIG 模型）和 `voice.cn-beijing.volces.com`（火山语音）。访问不了时各题走规则版本，语音只显示文字。
@@ -150,11 +166,11 @@ SAIG 黑客松 · 赛题 #30–#34
 - 语音输入（#30、#33、#34 的 🎤）：Chrome 联网并允许麦克风。不支持时 #34 可以改用「输入口令」。
 - 录评审视频（可选）：macOS 和 `swiftc`，见 [scripts/video/README.md](scripts/video/README.md)。
 
-### 安装与启动
+### ⅱ. 安装与启动
 
 ```bash
 npm ci
-cp .env.example .env      # 然后填入密钥，见下方「配置」
+cp .env.example .env      # 然后填入密钥，见下方「配置模型密钥」
 npm run dev
 ```
 
@@ -164,19 +180,18 @@ npm run dev
 - 注意：同一网络里的设备都能访问页面和业务模型接口（每 IP 有限流）；通用对话接口 `/api/ai/chat` 默认只对本机开放。
 
 生产方式：
-
 - `npm run serve`（= `npm run build` + `node server/index.mjs`）：一个 Node 进程同时提供 `dist/` 页面和 `/api/*`，默认也监听局域网的 5180 端口。
 - `PORT=8080 npm start` 改端口；`HOST=127.0.0.1 npm start` 只在本机访问（放在反向代理后面时用，此时二维码用访问时的域名）。
 - systemd 部署示例见 [deploy/spu-community.service](deploy/spu-community.service)。
 
 离线包（没有后端，各题都是规则版本）的导出方法见「附录 · 检查与导出」。
 
-### 配置
+### ⅲ. 配置模型密钥
 
 复制 [.env.example](.env.example) 为 `.env` 再填写。`.env` 已被 `.gitignore` 忽略，不会提交。必填的只有两个：`SAIG_API_KEY`（模型）和 `VOLC_TTS_API_KEY`（语音）；不填就走规则版本、只显示文字。
 
 <details>
-<summary>全部环境变量（只列变量名和用途）</summary>
+<summary>全部 38 个应用环境变量（只列变量名和用途，另附录视频用的配音变量）</summary>
 
 | 变量 | 用途 |
 |---|---|
@@ -186,6 +201,7 @@ npm run dev
 | `LLM_BASE_URL`、`LLM_MODEL`、`LLM_API_KEY` | 可选：换成其他 OpenAI 兼容供应商时的通用变量（`SAIG_*` 优先） |
 | `SAIG_TIMEOUT_MS`、`SAIG_STREAM_TIMEOUT_MS`、`SAIG_VISION_TIMEOUT_MS`、`SAIG_IMAGE_TIMEOUT_MS` | 可选：各类请求的超时 |
 | `SAIG_MAX_CONCURRENCY`、`SAIG_MAX_QUEUE`、`SAIG_RATE_LIMIT_PER_MIN` | 可选：并发上限、排队长度、每 IP 每分钟上限（默认 90） |
+| `SAIG_MAX_BODY_BYTES` | 可选：单次请求体上限（默认 6 MB，见 `server/config.mjs`） |
 | `SAIG_DISABLED` | 设为 1 时临时关闭模型，全部走规则版本 |
 | `SAIG_KEYCHAIN` | 设为 off 时不读 macOS 钥匙串（线上部署要设） |
 | `SAIG_KEYCHAIN_SERVICE`、`SAIG_KEYCHAIN_ACCOUNT` | 可选：本机没写 `SAIG_API_KEY` 时，按这里写的服务名查 macOS 钥匙串，不设服务名就不查；同名多条时用账户名指定。仓库里不写任何服务名和账户名 |
@@ -198,20 +214,19 @@ npm run dev
 | `VOLC_TTS_RATE_LIMIT_PER_MIN` | 每 IP 每分钟合成上限（默认 120，和模型分开计数） |
 | `VOLC_TTS_DISABLED` | 设为 1 时临时关闭语音播报，页面只显示文字 |
 | `HOST`、`PORT` | 生产服务器监听地址和端口（默认 0.0.0.0:5180） |
-| `DOUBAO_TTS_API`、`DOUBAO_TTS_API_KEY`、`DOUBAO_TTS_VOICE`、`DOUBAO_TTS_SPEED` | 只在录评审视频时用：旁白配音 |
+| `STATIC_DIR` | 可选：`npm start` 提供页面的目录（默认 `dist/`） |
+| `DOUBAO_TTS_API`、`DOUBAO_TTS_API_KEY`、`DOUBAO_TTS_VOICE`、`DOUBAO_TTS_SPEED` | 只在录评审视频时用：旁白配音（其余配音变量见 [scripts/video/README.md](scripts/video/README.md)） |
 
 </details>
 
 密钥规则：
-
 - 密钥只放本地 `.env` 或服务器的环境变量，不进 Git，不放进静态目录。
 - 密钥只在服务端（`server/`）读取。模型密钥的读取顺序：进程环境变量 → `.env` → macOS 钥匙串（只在设置了 `SAIG_KEYCHAIN_SERVICE` 时读取，同名多条时用 `SAIG_KEYCHAIN_ACCOUNT` 指定）；语音密钥：进程环境变量 → `.env`。
 - 前端代码和构建产物里没有密钥，`npm run check:ai` 会检查这一点。
 - 线上用进程管理器注入环境变量（如 systemd 的 `EnvironmentFile=`），或在 Serverless 平台的环境变量设置里配置，并设 `SAIG_KEYCHAIN=off`。
+- 切换模型：改 `SAIG_MODEL` 后重启服务。切换音色：改 `VOLC_TTS_VOICE` / `VOLC_TTS_VOICE_EN`。
 
-切换模型：改 `SAIG_MODEL` 后重启服务。切换音色：改 `VOLC_TTS_VOICE` / `VOLC_TTS_VOICE_EN`。
-
-### 停止与重置
+### ⅳ. 停止与重置
 
 - 停止：在运行 `npm run dev` 或 `npm start` 的终端按 Ctrl+C。用 systemd 部署时用 `systemctl` 停止或重启 `spu-community` 服务。
 - 服务端不保存业务数据，没有数据库要清。
@@ -221,7 +236,7 @@ npm run dev
 
 ## 测试
 
-以下命令都需要开发服务器在运行；地址不是默认的 `http://127.0.0.1:5180/` 时，用 `BASE=...` 指定。检查脚本会真实调用模型；#30–#34 的检查脚本一次运行的模型调用上限都是 40 次。
+本仓库没有 `npm test` 测试套件，验证靠下面这些检查脚本：`check-ai.mjs` 直接请求后端，其余用 Playwright 驱动本机 Chrome 点页面。以下命令都需要开发服务器在运行；地址不是默认的 `http://127.0.0.1:5180/` 时，用 `BASE=...` 指定。检查脚本会真实调用模型；#30–#34 的检查脚本一次运行的模型调用上限都是 40 次。
 
 | 命令 | 内容 |
 |---|---|
@@ -287,6 +302,7 @@ spu-community/
 ├── netlify/functions/api.mjs     线上云函数入口（同一份 server/api.mjs）
 ├── public/                       导航页 guide.html、各题文档 docs/、截图 shots/、配图 art/
 ├── previews/                     29 张高清关键截图（2880×1856）
+├── docs/readme/                  本 README 的题图、预览卡和生成脚本 make_art.py
 ├── scripts/                      检查脚本、截图、离线包、评审视频录制工具 video/
 └── deploy/                       systemd 示例
 ```
@@ -303,12 +319,10 @@ spu-community/
 | 浏览器语音识别（Chrome） | #30、#33、#34 的 🎤 语音输入 | 浏览器自带，Chrome 会把语音发到它自己的服务 |
 
 调用方式：
-
 - `server/saig.mjs` 支持系统提示词、多轮对话、图片理解、JSON 结构化输出、工具调用、流式输出和文生图。带请求超时、并发上限与排队、错误分类（400/401/403/404/413/429/5xx/超时/网络），只对 429、5xx 和网络错误重试一次，不会无限重试。
 - `server/tts.mjs` 读到第一段音频才回给页面，所以鉴权、额度、音色错误都能如实报出；之后边合成边把 MP3 流给页面。同样只对 429、5xx 和网络错误重试一次；同一句话有缓存；长串数字（电话、证件）不读出来。
 
 出错时怎么降级：
-
 - SAIG 可用时各题默认走 SAIG。模型不可用（离线单文件、没配密钥、接口报错、限流）时，各题自动回到本机规则版本，流程照样能走完。页面调任务前先查 `/api/ai/status`，已知没配置就直接走规则版本，不会先闪一下「SAIG 正在生成…」。
 - 页面上的来源徽标：
   - 渐变色「SAIG · 模型名 · 用时」：这次实时生成。模型名取自接口返回值（`SAIG_MODEL`，默认 `qwen4-max`），前端不写死。
@@ -319,7 +333,6 @@ spu-community/
 - 价格、排班、核验、计时结算这些需要精确的地方由确定性代码计算，模型不参与，也不能改。
 
 默认关闭或可以关闭的能力：
-
 - 通用对话接口 `/api/ai/chat` 默认只对本机开放，`SAIG_ALLOW_REMOTE_CHAT=1` 才对局域网开放。
 - `SAIG_DISABLED=1` 关闭模型，`VOLC_TTS_DISABLED=1` 关闭语音。
 - #33 可以打开「仅本机」，不向模型发送任何内容。
@@ -331,6 +344,7 @@ https://spu-community.netlify.app 是部署在 Netlify 上的版本：
 - 页面是 `npm run build` 构建的静态文件；`/api/*` 由 Netlify 云函数交给同一份 `server/api.mjs` 处理。构建配置是 [netlify.toml](netlify.toml)，函数入口是 [netlify/functions/api.mjs](netlify/functions/api.mjs)。
 - 云函数时长：Netlify 文档写明同步和流式函数的执行上限都是 60 秒。本项目单次请求里最长的是 #31 报告生成（本地实测 27–38 秒），在上限内。函数入口把模型的流式、文生图超时默认收紧到 50 秒、45 秒，超时由服务端自己报出，页面回到规则版本并写明原因。#33 配图要先写画面描述、再画图，两步都慢时可能超时，这时保留预设封面。
 - 2026-12-19 查看时，线上的 `/api/ai/status` 和 `/api/tts/status` 都返回 `configured: false`，也就是没有配置模型和语音密钥。所以线上各题都走规则版本，页面标「规则版本」；语音朗读不可用，只显示文字。可以随时打开 https://spu-community.netlify.app/api/ai/status 查看当前状态。
+- 2026-12-19 在线上实际操作：导航页顶栏显示「模型未配置 · 规则版本」；#30「填入新摊位」后生成店铺，标「规则版本 · 后端没有配置模型密钥」。线上构建早于仓库最新提交，样例店铺仍显示旧标签「SAIG 预生成」。
 - 通用对话接口 `/api/ai/chat` 只对本机开放，线上用不了。
 - 线上二维码直接用线上域名，手机扫码可以打开。
 - 演示数据存在访问者自己浏览器的 localStorage 里，互不影响。
@@ -372,13 +386,12 @@ https://spu-community.netlify.app 是部署在 Netlify 上的版本：
 外部服务：SAIG 大模型、火山引擎豆包语音（Seed-TTS 3.0），需要各自的密钥。
 
 素材与资料：
-
 - 9 张配图用 imagegen 生成，提示词和参考图见 [生成提示词.md](生成提示词.md)；豚豚形象和用户头像沿用项目已有素材。
 - #32 建筑历史资料出处：武汉市人民政府门户网站转载的[《巴公房子复活记》](https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml)和维基百科「巴公房子」词条。两处说法不一致的地方，页面上都已标明。
 
 ## 已知限制
 
-- 线上演示版没有配置密钥，只能看规则版本。
+- 线上演示版没有配置密钥，只能看规则版本；线上构建也早于仓库最新提交。
 - 模型输出每次措辞不同，所以自测和检查脚本按要点判分。
 - 样例、示例和检查记录是事先保存的快照，页面标「快照 · 日期」或「历史记录 · 日期」。快照每家取第一次成功的结果、不挑选，所以会带着模型当次的问题：#30 2026-12-19 的快照里，「半页书摊」原话说了「手绘地图 20 元」，SAIG 没整理进商品，核对页会标出「原话里说了、店铺没收录」。
 - 同一把密钥大约能同时处理 5 个模型请求，后端最多同时发 4 个，其余排队；几个人同时操作时偶尔会慢几秒，遇到 429 会改用规则版本并写明原因。
@@ -388,6 +401,22 @@ https://spu-community.netlify.app 是部署在 Netlify 上的版本：
 - #33：Web NFC 只在 Android 版 Chrome 且是 HTTPS（或 localhost）页面可用；NFC 卡放不下图片，配图只加密存在写信的设备上；开启密码是 4–6 位数字，懂技术的人可以离线穷举，忘了无法找回；撤回公开收不回已经发出去的链接。
 - #34：模型理解口令偶尔会要求「请再说一次」，换个说法或用标准口令即可。
 - `npm run dev` 监听局域网，同一网络里的设备都能访问页面和业务模型接口。
+
+### 有意不做
+
+- **真实支付、真实前台、NFC 写卡和薪资系统**：五道题都只用虚构样例，不接这些系统；本项目也不涉及积分。
+- **让模型报价或改数字**：#31 模型只判复杂度，价格由公式计算；价格、排班、核验、计时结算都由确定性代码完成，模型不能改。
+- **收集住客证件或员工真实信息**：#32 全站没有证件字段，证件号前后端两次打码；#34 只有编号和昵称，不收姓名、电话、证件、住址、健康信息。
+- **服务端存业务数据或对话**：没有数据库，业务数据只在访问者自己的浏览器里，服务端日志只有任务名、状态和耗时；#33 服务端不落盘，只在本机存密文。
+- **用浏览器或系统自带的语音合成兜底**：火山语音不可用时只显示文字，并写明原因。
+
+## 鸣谢
+
+- [马善政毛笔楷书 Ma Shan Zheng](https://github.com/googlefonts/mashanzheng)：本页题图和预览卡的标题用字，SIL Open Font License 1.1。
+- [思源黑体 Noto Sans SC](https://github.com/notofonts/noto-cjk)：本页题图和预览卡的正文用字，SIL Open Font License 1.1。
+- 武汉市人民政府门户网站转载的《巴公房子复活记》和维基百科「巴公房子」词条：#32 建筑历史资料。
+- SAIG 黑客松提供的大模型接口（qwen4-max、qwen-image-2.0）；火山引擎豆包语音（Seed-TTS 3.0）。
+- React、Vite、lucide-react、qrcode、vite-plugin-singlefile、Playwright 等开源项目，见「依赖与许可」。
 
 ## 附录
 
@@ -437,9 +466,7 @@ curl -s http://127.0.0.1:5180/api/tts -H 'content-type: application/json' -d '{"
 
 ### 检查与导出
 
-检查命令见「测试」。
-
-离线包：`npm run build && node scripts/offline.mjs`。里面有内联全部图片的单文件网站「数命SPU社区-PC.html」，以及「导航页.html」和它用到的文档、截图；默认导出到仓库外的 `../output/saig-1218/T06-SPU社区-PC`，可用 `DELIVERY` 改路径。离线包直接双击打开时没有后端，各题使用规则版本；要用模型请按「快速开始」启动服务。
+检查命令见「测试」。离线包：`npm run build && node scripts/offline.mjs`。里面有内联全部图片的单文件网站「数命SPU社区-PC.html」，以及「导航页.html」和它用到的文档、截图；默认导出到仓库外的 `../output/saig-1218/T06-SPU社区-PC`，可用 `DELIVERY` 改路径。离线包直接双击打开时没有后端，各题使用规则版本；要用模型请按「快速开始」启动服务。
 
 截图：`npm run shots` 按各题 `guide.json` 的 shots 导出 29 张关键截图：高清版 2880×1856 存到 `previews/`，导航页用的 1440×928 版存到 `public/shots/<题号>/`。用 `ONLY=30,32` 可以只导出部分题。截图依赖本机 Chrome。
 
