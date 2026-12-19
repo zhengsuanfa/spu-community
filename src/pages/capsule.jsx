@@ -40,7 +40,7 @@ import {
 } from "lucide-react";
 import { pic, Tag, B, Action, Section, Note, Dialog, Title, store } from "../ui.jsx";
 import { runTask, streamTask, withFallback, shrinkImage, lastAiStatus, AiClientError } from "../ai.js";
-import { AiBadge, Thinking, StreamText, CountUp, useAiStatus } from "../ai-ui.jsx";
+import { AiBadge, Thinking, StreamText, CountUp, useAiStatus, snapLabel } from "../ai-ui.jsx";
 import * as C from "./capsule/crypto.js";
 import {
   QUESTIONS,
@@ -51,9 +51,6 @@ import {
   sign,
   dot,
   SAMPLE,
-  SAMPLE_Q,
-  SAMPLE_COMPOSE,
-  SAMPLE_ART,
   SAMPLE_CARD,
   SAMPLE_PIN,
   count,
@@ -62,6 +59,7 @@ import {
 import { MAX_Q, WRAP_SECS, align, audit, ruleLines, trace, tally, usedMask } from "./capsule/compose.js";
 import { cardUrl, hereCardUrl, pubUrl, ndef, fits, smallest, copy, canWriteNfc, writeNfc } from "./capsule/nfc.js";
 import sampleArt from "./capsule/sample-art.jpg";
+import { SNAP as DEMO } from "./capsule/sample-ai.js";
 import "./capsule.css";
 
 export const COVERS = [
@@ -261,7 +259,9 @@ async function ask() {
     }
     const q = String(data?.text || text).trim();
     if (!q) throw new AiClientError("empty", "模型没有返回内容");
-    up((m) => ({ asking: null, turns: [...m.turns, { q, src: "ai", fixed: !!data?.fixed, model, ms: ms ?? Math.round(performance.now() - t0) }] }));
+    // fixed：模型这次的追问没通过校验（夸奖、说教、超长等），服务端换成了固定问题，界面如实标注
+    const fixed = !!data?.fixed;
+    up((m) => ({ asking: null, turns: [...m.turns, { q, src: "ai", fixed, hint: fixed ? QUESTIONS[k]?.[1] : undefined, model, ms: ms ?? Math.round(performance.now() - t0) }] }));
   } catch (e) {
     if (!live(sid) || e?.code === "aborted") return;
     const err = asErr(e);
@@ -328,7 +328,7 @@ async function makeArt({ again = false } = {}) {
       if (!live(sid)) return;
       if (ev.type === "data" && ev.data?.stage === "scene") {
         const d = ev.data;
-        up((m) => ({ art: { ...m.art, status: "image", title: d.title, scene: d.scene, prompt: d.prompt, scrubbed: d.scrubbed, sceneMs: d.sceneMs } }));
+        up((m) => ({ art: { ...m.art, status: "image", title: d.title, scene: d.scene, prompt: d.prompt, scrubbed: d.scrubbed, fallback: !!d.fallback, sceneMs: d.sceneMs } }));
       } else if (ev.type === "data" && ev.data?.stage === "image") {
         const jpg = await shrinkImage(ev.data.dataUrl, 512, 0.8);
         if (!live(sid)) return;
@@ -359,17 +359,20 @@ function resetAll() {
 function loadDemo() {
   ctl?.abort();
   ctl = null;
-  const turns = SAMPLE.map((a, k) =>
-    k ? { q: SAMPLE_Q[k - 1], src: "ai", model: "qwen4-max", sample: true, a } : { q: QUESTIONS[0][0], hint: QUESTIONS[0][1], src: "fixed", a },
-  );
+  // 示例快照：GEN=1 node scripts/check-33.mjs 真实调用 SAIG 生成（追问、整理稿、配图），页面标「快照 · 日期」
+  const turns = SAMPLE.map((a, k) => {
+    if (!k) return { q: QUESTIONS[0][0], hint: QUESTIONS[0][1], src: "fixed", a };
+    const c = DEMO.chat[k - 1];
+    return { q: c.q, src: "ai", fixed: c.fixed, hint: c.fixed ? QUESTIONS[k]?.[1] : undefined, model: c.model, snap: DEMO.at, sample: true, a };
+  });
   mem = {
     ...fresh(),
     sample: true,
     turns,
     phase: "done",
     wrap: "max",
-    composed: { lines: audit(SAMPLE_COMPOSE, SAMPLE).lines, src: "ai", model: "qwen4-max", sample: true, id: 1 },
-    art: { status: "done", dataUrl: sampleArt, ...SAMPLE_ART, imageModel: "qwen-image-2.0", sample: true, key: 1 },
+    composed: { lines: audit(DEMO.compose.lines, SAMPLE).lines, stats: DEMO.compose.stats, src: "ai", model: DEMO.compose.model, snap: DEMO.at, sample: true, id: 1 },
+    art: { status: "done", dataUrl: sampleArt, title: DEMO.art.title, scene: DEMO.art.scene, scrubbed: DEMO.art.scrubbed, fallback: DEMO.art.fallback, imageModel: DEMO.art.imageModel, snap: DEMO.at, sample: true, key: 1 },
     cover: "ai",
   };
   subs.forEach((f) => f(mem));
@@ -590,7 +593,10 @@ function Msg({ user, no, hl, setHl, children, className = "" }) {
 }
 
 function By({ t }) {
-  if (t.src === "ai") return <AiBadge source="ai" model={t.model} ms={t.sample ? undefined : t.ms} label={t.sample ? "SAIG 示例" : "SAIG 追问"} />;
+  if (t.src === "ai" && t.fixed)
+    return <AiBadge source="fixed" label="固定问题（模型输出未通过校验）" title="SAIG 这次的追问没通过校验（夸奖、说教、没有问号或太长），已换成固定问题" />;
+  if (t.src === "ai" && t.snap) return <AiBadge source="snapshot" model={t.model} label={snapLabel("追问快照", t.snap)} />;
+  if (t.src === "ai") return <AiBadge source="ai" model={t.model} ms={t.ms} label="SAIG 追问" />;
   if (t.src === "rule")
     return <AiBadge source="rule" error={t.error || undefined} label={t.error ? "规则提问" : "仅本机 · 固定问题"} />;
   return null;
@@ -904,8 +910,8 @@ function Covers({ s, back, toast }) {
           {busy ? (
             <AiBadge source="pending" label={a.status === "scene" ? "构思画面中" : "SAIG 正在作画"} />
           ) : hasAi ? (
-            a.sample ? (
-              <AiBadge source="ai" model={a.imageModel} label="SAIG 示例" />
+            a.snap ? (
+              <AiBadge source="snapshot" model={a.imageModel} label={snapLabel("配图快照", a.snap)} />
             ) : (
               <AiBadge source="ai" model={a.imageModel} ms={a.ms} label="SAIG" />
             )
@@ -921,6 +927,7 @@ function Covers({ s, back, toast }) {
               <em>画面描述（不含个人信息）</em>
               {a.scene}
               {a.scrubbed > 0 && <span className="cp-scrub">已去掉 {a.scrubbed} 处可能的个人信息</span>}
+              {a.fallback && <span className="cp-scrub">模型的描述没通过去个人信息校验，这次用的是固定描述</span>}
             </p>
           )}
           {a.error && hasAi && <small className="cp-aierr">这次重画没成功（{a.error.friendly}），保留上一张。</small>}
@@ -1070,7 +1077,11 @@ function Preview({ s, lines, stats, answers, questions, hl, setHl, showSrc, Src,
   const badge = s.composing ? (
     <AiBadge source="pending" label="SAIG 整理中" />
   ) : c?.src === "ai" ? (
-    <AiBadge source="ai" model={c.model} ms={c.sample ? undefined : c.ms} label={c.sample ? "SAIG 示例" : "SAIG 整理"} />
+    c.snap ? (
+      <AiBadge source="snapshot" model={c.model} label={snapLabel("整理稿快照", c.snap)} />
+    ) : (
+      <AiBadge source="ai" model={c.model} ms={c.ms} label="SAIG 整理" />
+    )
   ) : c?.src === "rule" ? (
     <AiBadge source="rule" error={c.error || undefined} label={c.local ? "仅本机 · 原话直排" : "规则版本 · 原话直排"} />
   ) : null;
@@ -1096,7 +1107,7 @@ function Preview({ s, lines, stats, answers, questions, hl, setHl, showSrc, Src,
       {s.sample && (
         <div className="cp-samplebar">
           <Info />
-          示例 · 虚构人物；追问、整理稿和配图是 SAIG 预先生成的（不计时）。点「重新开始」写你自己的。
+          示例 · 虚构人物；追问、整理稿和配图是 {DEMO.at} 用 SAIG 对这 5 段回答实际生成的快照，不是这次实时生成（不计时）。点「重新开始」写你自己的。
         </div>
       )}
       <article className={"letter cp-letter" + (showSrc ? " src" : "") + (s.composing ? " busy" : "")}>
@@ -1624,7 +1635,7 @@ function NfcPanel({ rec, toast, sample, art, fresh }) {
 function Saved({ id, list, mem, secs, set, toast, refresh }) {
   const found = list.find((r) => r.id === id) || list[0];
   const sample = !found;
-  const rec = found || { id: "sample", payload: SAMPLE_CARD, cover: "wuhan", open: OPEN, bytes: C.unb64u(SAMPLE_CARD).length, chars: 100 };
+  const rec = found || { id: "sample", payload: SAMPLE_CARD, cover: "wuhan", open: C.parse(C.unb64u(SAMPLE_CARD)).open, bytes: C.unb64u(SAMPLE_CARD).length, chars: 100 };
   const mine = mem.saved?.id === rec.id;
   const text = mine ? mem.saved.text : null;
   const art = mine ? mem.saved.art : null;

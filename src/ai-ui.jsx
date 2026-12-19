@@ -1,6 +1,6 @@
 // 模型相关的共用界面：连接状态、来源徽标、思考中动画、流式文字、数字滚动。
 import React, { useEffect, useRef, useState } from "react";
-import { Sparkles, LoaderCircle, ListChecks, Square, VolumeX, Volume2 } from "lucide-react";
+import { Sparkles, LoaderCircle, ListChecks, Square, VolumeX, Volume2, History, ShieldAlert } from "lucide-react";
 import { aiStatus, onAiStatus, lastAiStatus, AI_MESSAGES } from "./ai.js";
 import { speechState, onSpeech, stopSpeaking, speak, speechText } from "./tts.js";
 
@@ -35,9 +35,13 @@ export function AiPill() {
 
 /**
  * 每条结果旁的来源徽标。
- * @param {{ source?: "ai"|"rule"|"pending", model?: string, ms?: number, error?: {friendly?:string,message?:string}, label?: string }} p
+ * - ai：本次实时调用 SAIG 生成（渐变色，模型名取接口返回值）
+ * - rule：模型不可用或未配置，改用本机规则版本（黄色，写明原因）
+ * - snapshot：事先用 SAIG 生成好的快照、示例或历史记录（灰色，不显示耗时，不是本次生成）
+ * - fixed：模型输出没通过校验，换成了固定内容（灰色，写明原因）
+ * @param {{ source?: "ai"|"rule"|"pending"|"snapshot"|"fixed", model?: string, ms?: number, error?: {friendly?:string,message?:string}, label?: string, title?: string }} p
  */
-export function AiBadge({ source = "ai", model, ms, error, label }) {
+export function AiBadge({ source = "ai", model, ms, error, label, title }) {
   if (source === "pending")
     return (
       <span className="ai-badge pending" role="status">
@@ -47,20 +51,43 @@ export function AiBadge({ source = "ai", model, ms, error, label }) {
     );
   if (source === "rule")
     return (
-      <span className="ai-badge rule" title={error ? "模型暂不可用：" + (error.friendly || error.message) : "本机规则版本"}>
+      <span className="ai-badge rule" title={title || (error ? "模型暂不可用：" + (error.friendly || error.message) : "本机规则版本")}>
         <ListChecks aria-hidden="true" />
         {label || "规则版本"}
         {error && <em>· {error.friendly || error.message}</em>}
       </span>
     );
+  if (source === "snapshot")
+    return (
+      <span className="ai-badge snap" title={title || "事先用 SAIG 大模型" + (model ? " " + model : "") + " 生成并保存的内容，不是这次实时生成"}>
+        <History aria-hidden="true" />
+        {label || "快照"}
+      </span>
+    );
+  if (source === "fixed")
+    return (
+      <span className="ai-badge fixed" title={title || "模型这次的输出没通过校验，已换成固定内容"}>
+        <ShieldAlert aria-hidden="true" />
+        {label || "固定内容（模型输出未通过校验）"}
+      </span>
+    );
+  const name = model || lastAiStatus()?.model || "";
   return (
-    <span className="ai-badge ai" title={"由 SAIG 大模型 " + (model || "") + " 生成"}>
+    <span className="ai-badge ai" title={title || "由 SAIG 大模型 " + name + " 生成"}>
       <Sparkles aria-hidden="true" />
-      {label || "SAIG"} · {model || "qwen4-max"}
+      {label || "SAIG"}
+      {name ? " · " + name : ""}
       {Number.isFinite(ms) && <em>{(ms / 1000).toFixed(1)}s</em>}
     </span>
   );
 }
+
+/** 快照、历史记录的日期标注：「快照 · 2026-12-18」。at 可以是 "YYYY-MM-DD…" 字符串或时间戳（按本机日期） */
+const localDay = (t) => {
+  const d = new Date(t);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+export const snapLabel = (kind, at) => kind + (at ? " · " + (typeof at === "number" ? localDay(at) : String(at).slice(0, 10)) : "");
 
 /** 等待模型时的动画：发光圆点 + 骨架行 */
 export function Thinking({ label = "SAIG 正在思考…", lines = 3, compact = false }) {

@@ -316,7 +316,7 @@ export function piiTokens(answers) {
 
 /**
  * 画面描述去个人信息：数字/日期/字母/联系方式/地名/单位，以及回答里出现过的疑似人名地名。
- * @returns {{ text:string, removed:number }}
+ * @returns {{ text:string, removed:number, fallback?:boolean }} fallback=true 表示去完个人信息太短，换成了固定描述
  */
 export function scrubScene(raw, answers, { max = 60, min = 8, fallback = "" } = {}) {
   let removed = 0;
@@ -350,7 +350,7 @@ export function scrubScene(raw, answers, { max = 60, min = 8, fallback = "" } = 
     .replace(/^[，,。、\s]+|[，,、\s]+$/g, "")
     .replace(/\s+/g, " ");
   s = cps(s).slice(0, max).join("");
-  if (len(s) < min) return { text: fallback, removed: removed + (s ? 1 : 0) };
+  if (len(s) < min) return { text: fallback, removed: removed + (s ? 1 : 0), fallback: true };
   return { text: s, removed };
 }
 

@@ -50,7 +50,7 @@ import {
 } from "lucide-react";
 import { pic, Tag, B, Section, Tabs, Note, Bubble, Ask, Bot, Dialog, Title, useStored } from "../ui.jsx";
 import { runTask, streamTask, shrinkImage, AiClientError } from "../ai.js";
-import { AiBadge, Thinking, StreamText, CountUp, useCountUp } from "../ai-ui.jsx";
+import { AiBadge, Thinking, StreamText, CountUp, useCountUp, useAiStatus, snapLabel } from "../ai-ui.jsx";
 import {
   reply,
   pack,
@@ -103,7 +103,12 @@ const hash = (s) => {
 const errOf = (e) => ({ code: e?.code || "upstream", friendly: e instanceof AiClientError ? e.friendly : String(e?.message || e || "模型暂不可用") });
 const srcBadge = (src, extra = {}) =>
   src?.source === "ai" ? (
-    <AiBadge source="ai" model={src.model} ms={src.snapshot ? undefined : src.ms} label={src.snapshot ? "SAIG 预生成" : "SAIG 生成"} {...extra} />
+    src.snapshot ? (
+      // 样例快照：事先用同一任务真实调用 SAIG 生成并保存，标「快照 · 日期」，不显示耗时
+      <AiBadge source="snapshot" model={src.model} label={snapLabel("快照", src.snapshot)} {...extra} />
+    ) : (
+      <AiBadge source="ai" model={src.model} ms={src.ms} label="SAIG 生成" {...extra} />
+    )
   ) : (
     <AiBadge source="rule" error={src?.error} {...extra} />
   );
@@ -249,7 +254,7 @@ function Burst() {
 function RedLine({ shop, src, onClean }) {
   const owner = shop.hype || [];
   const fixed = shop.fixed || [];
-  const hit = owner.length > 0 || fixed.length > 0;
+  const hit = owner.length > 0 || fixed.length > 0 || (shop.dropped || []).length > 0;
   return (
     <div className={"mk-redline" + (hit ? " hit" : "")} data-testid="mk-redline">
       <b>
@@ -261,6 +266,14 @@ function RedLine({ shop, src, onClean }) {
           <Check />
           {shop.items.length} 件商品的价格都出自摊主原话
         </li>
+        {shop.dropped && shop.dropped.length > 0 && (
+          <li className="hit">
+            <TriangleAlert />
+            <span>
+              原话里说了、店铺没收录：{shop.dropped.map((i) => `「${i.n} ${i.p} 元」`).join("、")}（模型漏整理，上线前请补上）
+            </span>
+          </li>
+        )}
         {owner.length ? (
           <li className="hit">
             <TriangleAlert />
@@ -701,6 +714,7 @@ function Photos({ photos, add, remove, disabled }) {
 }
 
 function Composer({ draft, setDraft, edit, golive, toast }) {
+  const model = useAiStatus()?.model || "";
   const lines = draft.lines;
   const photos = draft.photos || [];
   const gen = draft.gen;
@@ -831,7 +845,7 @@ function Composer({ draft, setDraft, edit, golive, toast }) {
                   {gen ? "重新生成店铺" : "生成店铺"}
                 </B>
               )}
-              <small>三句话和照片会发给 SAIG 模型（qwen4-max）整理，服务器不保存</small>
+              <small>三句话和照片会发给 SAIG 模型{model ? "（" + model + "）" : ""}整理，服务器不保存</small>
             </div>
           </>
         }
@@ -1052,6 +1066,7 @@ function Review({ shop, src, photos, stale, lines, onClean }) {
 
 /* ---------- 智能体自测：SAIG 实答 + 按事实判分（规则版对照） ---------- */
 const examKey = (e) => e.id + ":" + hash(JSON.stringify(wire(e.shop)) + "|" + e.cases.map((c) => c.q).join("|"));
+const PAGE_T0 = Date.now(); // 页面打开时刻：早于它的自测结果是本机历史记录
 async function examOne(e) {
   const r = await runTask("market.exam", { shop: wire(e.shop), questions: e.cases.map((c) => c.q) }, { timeoutMs: 100000 });
   const results = e.cases.map((c, i) => {
@@ -1117,7 +1132,12 @@ function Exam({ e, shops, cache, setCache }) {
                 <strong data-testid="mk-pass" data-pass={res.pass} data-total={res.total}>
                   <CountUp value={res.pass} />/{res.total}
                 </strong>
-                <AiBadge source="ai" model={res.model} ms={res.ms} label="SAIG 实测" />
+                {res.at && res.at < PAGE_T0 ? (
+                  // 本机上次打开页面时的自测结果（存在 localStorage），标「上次实测 · 日期」，不当作这次实时结果
+                  <AiBadge source="snapshot" model={res.model} label={snapLabel("上次实测", res.at)} />
+                ) : (
+                  <AiBadge source="ai" model={res.model} ms={res.ms} label="SAIG 实测" />
+                )}
               </>
             ) : fail ? (
               <>
@@ -1308,7 +1328,7 @@ function ShopPage({ e, shops, tab, setTab, edit, share, restore, cache, setCache
           )}
           <Faq list={shop.faq} />
           <Note icon={ShieldCheck}>
-            {e.src.source === "ai" ? (e.src.snapshot ? `样例由 SAIG 模型（${e.src.model}）按同一流程预先生成于 ${e.src.snapshot}；` : "店铺由 SAIG 模型生成；") : "店铺由本机规则解析；"}
+            {e.src.source === "ai" ? (e.src.snapshot ? `样例是快照：${e.src.snapshot} 由 SAIG 模型（${e.src.model}）按同一流程生成后保存，不是这次实时生成；` : "店铺由 SAIG 模型生成；") : "店铺由本机规则解析；"}
             服务端再逐项核对：价格必须是原话里的数，夸大用语与原话没有依据的功效、产地、认证、优惠宣称一律剔除。
           </Note>
         </div>

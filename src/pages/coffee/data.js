@@ -1,15 +1,33 @@
 // 机器人咖啡厅 · 演示数据（全部虚构，不含任何真实员工信息）
-// 排班周：2026-12-14（周一）至 2026-12-20（周日）；营业 10:00–18:00，按 2 小时一个班次。
+// 排班周：打开页面那天所在的这一周（周一至周日，按本机日期计算）；营业 10:00–18:00，按 2 小时一个班次。
 
-export const WEEK = [
-  ["周一", "12.14"],
-  ["周二", "12.15"],
-  ["周三", "12.16"],
-  ["周四", "12.17"],
-  ["周五", "12.18"],
-  ["周六", "12.19"],
-  ["周日", "12.20"],
-];
+const NAMES = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"];
+/** 某天所在那一周的周一（本机时区） */
+export function mondayOf(now = new Date()) {
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+  return d;
+}
+const dayAt = (k, now) => {
+  const d = mondayOf(now);
+  d.setDate(d.getDate() + k);
+  return d;
+};
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/** [["周一", "12.14"], …]：星期 + 月.日 */
+export const weekOf = (now = new Date()) => NAMES.map((w, k) => [w, `${dayAt(k, now).getMonth() + 1}.${dayAt(k, now).getDate()}`]);
+/** 周一、周日的 YYYY-MM-DD（服务端提示词用） */
+export const weekISO = (now = new Date()) => [ymd(dayAt(0, now)), ymd(dayAt(6, now))];
+/** 「2026 年 12 月 14 日—20 日」；跨月、跨年时写全 */
+export function weekText(now = new Date()) {
+  const a = dayAt(0, now),
+    b = dayAt(6, now);
+  const head = `${a.getFullYear()} 年 ${a.getMonth() + 1} 月 ${a.getDate()} 日`;
+  if (a.getFullYear() !== b.getFullYear()) return `${head}—${b.getFullYear()} 年 ${b.getMonth() + 1} 月 ${b.getDate()} 日`;
+  if (a.getMonth() !== b.getMonth()) return `${head}—${b.getMonth() + 1} 月 ${b.getDate()} 日`;
+  return `${head}—${b.getDate()} 日`;
+}
+export const WEEK = weekOf();
 export const OPEN = 10; // 营业开始（时）
 export const CLOSE = 18; // 营业结束（时）
 export const HOURS = Array.from({ length: CLOSE - OPEN }, (_, i) => OPEN + i); // 10…17，每格代表 h:00–(h+1):00

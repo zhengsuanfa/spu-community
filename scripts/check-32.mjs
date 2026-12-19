@@ -194,7 +194,8 @@ try {
   assert.equal(await hist.locator('.gs-src a[href*="wuhan.gov.cn"]').count(), 1, "出处列表缺少武汉市政府链接");
   if (hRefs.includes("B")) assert.equal(await hist.locator('.gs-src a[href*="wikipedia.org"]').count(), 1);
   assert.match(await hist.locator(".gs-diff").textContent(), /说法不一|不同/);
-  assert.match(await hist.locator(".gs-meta").textContent(), /qwen/i, "没有显示模型徽标");
+  const curModel = (await (await fetch(BASE + "api/ai/status")).json()).model;
+  assert((await hist.locator(".gs-meta").textContent()).includes(curModel), "没有显示模型徽标（接口返回的模型名 " + curModel + "）");
   assert.match(await g.locator(".gs-bot").first().textContent(), /SAIG/);
   noIdAsk(hText, "历史回答");
   record.history = { firstText, total: histMs, refs: hRefs };
@@ -247,7 +248,7 @@ try {
   await g.waitForFunction((want) => document.querySelector('[data-testid="gs-score"]')?.textContent.replace(/\s/g, "") === want, `${nOk}/20`, { timeout: 5000 });
   const enQs = TESTS.filter((t) => t.lang === "en").length;
   const stMs = Number(((await g.locator(".gs-scoretxt small").first().textContent()).match(/用时 ([\d.]+) 秒/) || [])[1] || 0) * 1000;
-  const stModel = ((await g.locator(".gs-scorebadge .ai-badge").getAttribute("title")) || "").match(/由 SAIG 大模型 (\S+) 生成/)?.[1] || "qwen4-max";
+  const stModel = ((await g.locator(".gs-scorebadge .ai-badge").getAttribute("title")) || "").match(/由 SAIG 大模型 (\S+) 生成/)?.[1] || (await (await fetch(BASE + "api/ai/status")).json()).model;
   const fails = rows.filter((r) => !r.ok).map((r) => `${r.q} → ${r.text.slice(0, 60)} [${r.checks.filter((c) => !c.ok).map((c) => c.label).join(",")}]`);
   assert(nOk >= 17, `自测只答对 ${nOk}/20：\n` + fails.join("\n"));
   for (const r of rows) noIdAsk(r.text, "自测回答 " + r.q);

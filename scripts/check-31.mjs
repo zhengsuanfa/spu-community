@@ -11,6 +11,8 @@ import assert from "node:assert/strict";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const BASE = (process.env.BASE || "http://127.0.0.1:5180/").replace(/\/?$/, "/");
+// 模型名取后端接口返回值（.env 里的 SAIG_MODEL），不在脚本里写死
+const MODEL = (await (await fetch(BASE + "api/ai/status")).json()).model;
 const EXPORT = process.argv.includes("--export");
 const ONLY = process.env.ONLY || "";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -441,7 +443,7 @@ try {
   assert.ok(red.includes("红线自检：未出现收益承诺 ✓"));
   assert.ok(/有 2 处效益期望数字，已改写/.test(red), "访谈里的 ROI/节省 50% 被改写：" + red);
   assert.ok((await p.getByTestId("model-fix").textContent()).includes("模型输出"));
-  assert.ok((await p.getByTestId("method").textContent()).includes("由 SAIG qwen4-max 生成；价格按公式计算"));
+  assert.ok((await p.getByTestId("method").textContent()).includes("由 SAIG " + MODEL + " 生成；价格按公式计算"));
   const all = await h.fullReport();
   assert.deepEqual(redHits(all), [], "报告全文不含收益承诺");
   assert.ok(!/ROI|200%|50%|13800138000/.test(all), "报告不含收益期望和手机号");
@@ -455,7 +457,7 @@ try {
   let dl = await wait;
   assert.equal(dl.suggestedFilename(), "AI诊断报告-康邻大药房.html");
   let html = fs.readFileSync(await dl.path(), "utf8");
-  for (const w of ["康邻大药房", ...r.sugs.map((s) => s.name), "现状诊断", "第一周试点", "验收指标", "工期和价格区间", "× 单价", "计算依据", "由 SAIG qwen4-max 生成；价格按公式计算", "红线自检：未出现收益承诺 ✓", "@media print"])
+  for (const w of ["康邻大药房", ...r.sugs.map((s) => s.name), "现状诊断", "第一周试点", "验收指标", "工期和价格区间", "× 单价", "计算依据", "由 SAIG " + MODEL + " 生成；价格按公式计算", "红线自检：未出现收益承诺 ✓", "@media print"])
     assert.ok(html.includes(w), "下载文件缺少：" + w);
   assert.deepEqual(redHits(htmlText(html)), [], "下载文件不含收益承诺");
   await h.btn("关闭").click();

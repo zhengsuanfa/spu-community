@@ -270,6 +270,18 @@ dialog[open]::backdrop {
   border: 1px solid #ffe0a3;
   white-space: normal;
 }
+.ai-badge.snap,
+.ai-badge.fixed {
+  color: #4a5160;
+  background: #f1f3f6;
+  border: 1px solid #dde1e8;
+  white-space: normal;
+}
+.ai-badge.fixed {
+  color: #6b4b16;
+  background: #f7f3ea;
+  border-color: #e6dcc6;
+}
 .ai-badge.pending {
   color: #3651c9;
   background: linear-gradient(90deg, #eef2ff 0%, #dfe7ff 40%, #eef2ff 80%);

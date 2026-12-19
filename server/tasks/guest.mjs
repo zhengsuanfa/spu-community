@@ -41,6 +41,7 @@ class Gate {
     this.raw = "";
     this.shown = "";
     this.redacted = 0;
+    this.filled = false; // true = 模型没给出可显示的内容，用固定话术补上（前端会标注）
   }
   visible(final) {
     let t = this.raw;
@@ -61,6 +62,7 @@ class Gate {
   *fallback(text) {
     if (this.shown.trim()) return;
     this.shown = text;
+    this.filled = true;
     yield { replace: text };
   }
   handoff() {
@@ -154,6 +156,7 @@ function prepare(input, ctx) {
   return { question: q.text, masked: q.masked, lang, history, list, wide, sources: wide ? [] : found, allowed, rule };
 }
 
+// 模型没给出可显示的内容（空回复，或整段被守门过滤掉）时的固定话术；返回 filled:true，页面标「固定话术」
 const EMPTY = {
   zh: "这个问题需要前台工作人员来处理，点下面的「一键转前台」就能联系他们。",
   en: "This one is best handled by our front desk team—tap “Front desk” below and they'll help you right away.",
@@ -169,6 +172,7 @@ function finish(gate, p, model) {
     refs: cited,
     handoff: why ? { reason: why.zh, reasonEn: why.en, by: fromModel ? (p.rule ? "model+rule" : "model") : "rule" } : null,
     redacted: gate.redacted,
+    filled: gate.filled,
     model,
   };
 }
@@ -236,7 +240,7 @@ export default {
       yield* gate.push("", true);
       yield* gate.fallback(EMPTY[p.lang]);
       const out = finish(gate, p, r?.model);
-      yield { done: { refs: out.refs, handoff: out.handoff, redacted: out.redacted } };
+      yield { done: { refs: out.refs, handoff: out.handoff, redacted: out.redacted, filled: out.filled } };
       return r;
     },
     async run(input, ctx) {

@@ -7,3 +7,6 @@ node_modules/
 !.env.example
 .DS_Store
 *.log
+
+# Netlify 本机链接信息
+.netlify/

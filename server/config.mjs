@@ -1,5 +1,5 @@
 // 模型配置集中在这里：先读进程环境变量，再读项目根目录的 .env（不提交到 Git），
-// 本机开发时两者都没有密钥，再尝试 macOS 钥匙串。密钥只在服务端使用，不会发给前端，也不会打印。
+// 本机开发时两者都没有密钥、又设置了 SAIG_KEYCHAIN_SERVICE，再按这个服务名查 macOS 钥匙串。密钥只在服务端使用，不会发给前端，也不会打印。
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -21,7 +21,9 @@ function parseEnvFile(file) {
 function fromKeychain(account, service) {
   if (process.platform !== "darwin") return "";
   try {
-    return execFileSync("security", ["find-generic-password", "-a", account, "-s", service, "-w"], {
+    // 没指定账户名时只按服务名查（仓库里不写任何个人账户名）
+    const args = ["find-generic-password", ...(account ? ["-a", account] : []), "-s", service, "-w"];
+    return execFileSync("security", args, {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
       timeout: 5000,
@@ -40,8 +42,9 @@ export function loadConfig({ env = process.env, fresh = false } = {}) {
   // 供应商：默认 SAIG（OpenAI 兼容）。保留通用 LLM_* 变量，方便换成其他 OpenAI 兼容服务。
   let apiKey = get("SAIG_API_KEY") || get("LLM_API_KEY") || "";
   let keySource = apiKey ? (env.SAIG_API_KEY || env.LLM_API_KEY ? "env" : ".env") : "";
-  if (!apiKey && get("SAIG_KEYCHAIN") !== "off") {
-    apiKey = fromKeychain(get("SAIG_KEYCHAIN_ACCOUNT") || "qidu", get("SAIG_KEYCHAIN_SERVICE") || "SAIG-2026-Claude-Code");
+  // 钥匙串是可选的：只有设置了 SAIG_KEYCHAIN_SERVICE 才按这个服务名查（仓库里不写任何默认服务名和账户名）
+  if (!apiKey && get("SAIG_KEYCHAIN") !== "off" && get("SAIG_KEYCHAIN_SERVICE")) {
+    apiKey = fromKeychain(get("SAIG_KEYCHAIN_ACCOUNT") || "", get("SAIG_KEYCHAIN_SERVICE"));
     if (apiKey) keySource = "keychain";
   }
   const model = get("SAIG_MODEL") || get("LLM_MODEL") || "qwen4-max";

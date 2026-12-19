@@ -2,7 +2,7 @@ import React, { useState as useS, useEffect as useE, useMemo, useRef } from "rea
 import { ShieldCheck, AlertTriangle, RefreshCw, RotateCcw, Table2, Users, CalendarDays, ListChecks, Wallet, PenLine, Check, X, Sparkles, Mic, MessageSquareText, Wand2, ArrowRight, ArrowLeftRight } from "lucide-react";
 import { B, Tag, Section, Note, Dialog, useStored } from "../../ui.jsx";
 import { AiBadge, Thinking, StreamText } from "../../ai-ui.jsx";
-import { WEEK, SLOTS, HOURS, STATIONS, DEMAND, EMPLOYEES, ME, RATE, DAY_MAX, stationName } from "./data.js";
+import { WEEK, SLOTS, HOURS, STATIONS, DEMAND, EMPLOYEES, ME, RATE, DAY_MAX, stationName, weekText } from "./data.js";
 import { range, windowsText, toWindows, dateStamp, describe, gapWhy, CHECKS, hm, slotHours, nameOf, defaultAvail } from "./logic.js";
 import { planFacts, ruleSummary, applyAvail, availReadback } from "./assist.js";
 import { explainPlan, parseAvailability } from "./ai.js";
@@ -284,7 +284,7 @@ function GridView({ ctx }) {
           </div>
         }
       >
-        <span id="cf-grid-h">周排班总表 · 2026 年 12 月 14 日—20 日</span>
+        <span id="cf-grid-h">周排班总表 · {weekText()}</span>
       </Section>
       <p className="cf-sub">营业 10:00–18:00，每 2 小时一个班次；每格列出三个岗位各排了谁。点名字可查看并修改这位伙伴的可用时段。</p>
       <div className="cf-scroll">
@@ -568,7 +568,7 @@ function PayView({ ctx }) {
   return (
     <section className="panel cf-payp" aria-labelledby="cf-pay-h">
       <Section icon={Wallet} action={<Tag>预估</Tag>}>
-        <span id="cf-pay-h">周结算（预估）· 2026 年 12 月 14 日—20 日</span>
+        <span id="cf-pay-h">周结算（预估）· {weekText()}</span>
       </Section>
       <p className="cf-sub">
         预估金额 = 计划时数 × 时薪 {RATE} 元。实际金额以「上岗计时」记录的有效秒数为准（暂停不计，最后一步四舍五入到分）。示例数字，不涉及真实支付。

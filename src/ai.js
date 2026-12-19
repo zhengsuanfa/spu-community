@@ -63,8 +63,24 @@ export async function aiStatus(force = false) {
 export const onAiStatus = (f) => (listeners.add(f), () => listeners.delete(f));
 export const lastAiStatus = () => statusCache;
 
+/**
+ * 调任务前先看连接状态：已知「没配置 / 连不上」就直接按同样的错误返回，页面立即走规则版本，
+ * 不先闪一下「SAIG 正在生成…」再等接口报错（线上没配密钥时尤其明显）。
+ * 已连接时不等待：过期的状态在后台刷新。
+ */
+async function ensureModel() {
+  let st = statusCache;
+  const age = Date.now() - statusAt;
+  if (!st) st = await aiStatus();
+  else if (st.configured) {
+    if (age > 20000) aiStatus().catch(() => {});
+  } else if (age > 5000) st = await aiStatus();
+  if (!st.configured) throw new AiClientError(st.reason || "not_configured");
+}
+
 async function call(path, payload, { signal, timeoutMs = 60000 } = {}) {
   if (!base()) throw new AiClientError("offline");
+  await ensureModel();
   const sigs = [AbortSignal.timeout(timeoutMs)];
   if (signal) sigs.push(signal);
   let r;

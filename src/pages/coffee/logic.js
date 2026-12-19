@@ -396,10 +396,9 @@ export const dateStamp = (sec) => {
   return t.getMonth() + 1 + "月" + t.getDate() + "日 " + String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0");
 };
 
-// 今天在排班周里是第几天；不在 12.14–12.20 内时按 12.18（周五）演示
+// 今天在排班周里是第几天（0 = 周一）。排班周就是今天所在的这一周，所以直接按星期算
 export function todayIndex(date = new Date()) {
-  if (date.getFullYear() === 2026 && date.getMonth() === 11 && date.getDate() >= 14 && date.getDate() <= 20) return date.getDate() - 14;
-  return 4;
+  return (date.getDay() + 6) % 7;
 }
 
 /* ---------- 口令表（完整口令本机直达；其他说法由 SAIG 理解，规则解析见 assist.js 的 ruleIntent） ---------- */

@@ -86,7 +86,8 @@ async function artScene(items, ctx) {
   // 红线兜底：不管模型写了什么，服务端再去掉一遍数字、日期、地名、单位和回答里出现过的疑似人名
   const scene = scrubScene(r.data?.scene, said, { fallback: ART_FALLBACK });
   const title = scrubScene(r.data?.title, said, { max: 8, min: 2, fallback: "给十年后的光" });
-  return { title: title.text, scene: scene.text, scrubbed: scene.removed + title.removed, model: r.model, sceneMs: r.ms };
+  // fallback：模型的描述去完个人信息后太短，换成了固定描述（页面会标出来）
+  return { title: title.text, scene: scene.text, scrubbed: scene.removed + title.removed, fallback: !!scene.fallback, model: r.model, sceneMs: r.ms };
 }
 const artPrompt = (scene) => scene.replace(/[，,。.！!？?、；;\s]+$/, "") + "。" + ART_STYLE;
 
@@ -172,7 +173,7 @@ export default {
         : await artScene(items, ctx);
       const scene = s.scene ?? s.text;
       const prompt = artPrompt(scene);
-      yield { stage: "scene", title: s.title, scene, prompt, scrubbed: s.scrubbed ?? s.removed ?? 0, sceneMs: s.sceneMs || 0 };
+      yield { stage: "scene", title: s.title, scene, prompt, scrubbed: s.scrubbed ?? s.removed ?? 0, fallback: !!s.fallback, sceneMs: s.sceneMs || 0 };
       const img = await ctx.image({ prompt, size: "512x512" });
       yield { stage: "image", dataUrl: img.dataUrl, imageModel: img.model, imageMs: img.ms };
       return { model: s.model || img.model };

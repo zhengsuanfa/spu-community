@@ -99,7 +99,12 @@ export function timingText(r) {
 }
 export const sourceText = (r) =>
   r.meta.source === "sample" ? "样例企业（虚构）" : r.meta.source === "edited" ? "样例企业（已修改，虚构）" : "本次访谈";
-export const genText = (r) => (r.meta.engine === "ai" ? "由 SAIG " + (r.meta.model || "qwen4-max") + " 生成；价格按公式计算" : "规则引擎生成 · 离线");
+// 模型名取接口返回值（r.meta.model）；样例快照写明是哪天保存的快照，不说成实时生成
+const snapDay = (m) => (m.date ? String(m.date).slice(0, 10) + " " : "");
+export const genText = (r) =>
+  r.meta.engine === "ai"
+    ? (r.meta.snapshot ? "快照 · " + snapDay(r.meta) : "") + "由 SAIG " + (r.meta.model ? r.meta.model + " " : "") + "生成；价格按公式计算"
+    : "规则引擎生成 · 离线";
 const LV = { 较好: "l0", 一般: "l1", 薄弱: "l2" };
 
 export function reportBody(r) {
@@ -232,8 +237,9 @@ export function methodText(r) {
     return "本报告由数命 SPU 社区「豚豚诊断顾问」按固定规则生成：同样的回答得到同样的报告，不调用大模型、不上传数据。" + (r.meta.fallback ? "（" + r.meta.fallback + "）" : "");
   return (
     "本报告由 SAIG 大模型 " +
-    (r.meta.model || "qwen4-max") +
-    " 根据访谈实时生成：模型主持访谈并抽取企业画像，写现状诊断、选定 3 个智能体并细化方案；" +
+    (r.meta.model ? r.meta.model + " " : "") +
+    (r.meta.snapshot ? "根据样例访谈生成（" + snapDay(r.meta) + "保存的快照，不是这次实时生成）：" : "根据访谈实时生成：") +
+    "模型主持访谈并抽取企业画像，写现状诊断、选定 3 个智能体并细化方案；" +
     "人天、工期和价格由公式计算（模型只给模板、数据来源、对接系统和复杂度，不报价）；所有模型文字经服务端红线规则扫描。" +
     (r.ai && r.ai.details && r.ai.details.includes("rule") ? "其中部分方案细节因模型暂不可用，按模板库补全并已标注。" : "") +
     (r.ai && r.ai.status === "rule" ? "现状一节因模型暂不可用，按访谈原话整理。" : "")

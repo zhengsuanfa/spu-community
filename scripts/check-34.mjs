@@ -177,7 +177,7 @@ function writeResult(data, gapText, changeText, after) {
   let md = "# #34 机器人咖啡厅 · 排班结果（由页面里的真实排班算法生成）\n\n";
   md += "> 生成方式：`DOCS=1 node scripts/check-34.mjs`。脚本用无头 Chrome 打开 `#coffee/1`（`?reset=coffee` 默认数据），读取页面里排班算法的输出（`#cf-json`），独立重算核验后写成本文件。所有人员均为虚构。\n\n";
   md += "## 概要\n\n";
-  md += `- 排班周：2026-12-14（周一）至 2026-12-20（周日），营业 10:00–18:00，每 2 小时一个班次，三个岗位。\n`;
+  md += `- 排班周：${data.week[0][1]}（周一）至 ${data.week[6][1]}（周日，页面按生成当天所在的这一周计算），营业 10:00–18:00，每 2 小时一个班次，三个岗位。\n`;
   md += `- 需求 ${data.assign.length + data.gaps.reduce((t, g) => t + g.short, 0)} 个岗位，已排 ${data.assign.length} 个，缺口 ${data.gaps.reduce((t, g) => t + g.short, 0)} 个。\n`;
   md += `- 独立核验：${data.assign.length} 个班次**全部完整落在本人可用时段内**；岗位技能、同一时段不重复、每周上限、每天不超过 4 小时，**0 处不符**。\n\n`;
   md += "## 周排班总表\n\n| 时段 | " + data.week.map(([w, d]) => w + " " + d).join(" | ") + " |\n|---|" + data.week.map(() => "---").join("|") + "|\n";

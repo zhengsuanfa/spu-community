@@ -1,6 +1,7 @@
 // #30 市集摊主三句话开店 · 端到端检查（通过页面真实调用 SAIG 模型）
 // 用法：node scripts/check-30.mjs            BASE 默认 http://127.0.0.1:5180/，CHROME 默认 chrome
-//      GEN=1 node scripts/check-30.mjs      用 market.build 重新生成 5 个样例店铺的 SAIG 快照（src/pages/market/samples-ai.js，5 次模型调用）
+//      GEN=1 node scripts/check-30.mjs      用 market.build 重新生成 5 个样例店铺的 SAIG 快照（src/pages/market/samples-ai.js，5 次模型调用；
+//                                           不做挑选：每家取第一次成功返回的结果，只有接口报错才重试）
 // 一次完整检查约 20 次模型调用（上限 40）。判分按事实（价格、合计、有没有、没说的如实说），不比对整句。
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
@@ -25,9 +26,10 @@ if (process.env.GEN) {
   const { SAMPLES } = await import("../src/pages/market/samples.js");
   const { ruleBuild } = await import("../src/pages/market/brain.js");
   const out = {};
+  let same = 0;
   const keep = ({ missing, todo, hype, days, open, close, owner, trade, ...rest }) => rest;
   for (const s of SAMPLES) {
-    for (let t = 0; t < 3 && !out[s.id]; t++) {
+    for (let t = 0; t < 6 && !out[s.id]; t++) {
       const r = await fetch(BASE + "api/ai/task/market.build", {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -35,24 +37,28 @@ if (process.env.GEN) {
       })
         .then((x) => x.json())
         .catch((e) => ({ ok: false, message: e.message }));
-      // 只收完整的结果：商品数和规则版一致、没有待定价的商品
-      if (r.ok && r.shop && r.shop.items.length === ruleBuild(s.lines).items.length && !r.shop.pending.length)
+      // 不挑结果：接口成功就收下（商品数和规则版是否一致只记录、不筛选）；只有接口报错才等一会儿重试
+      if (r.ok && r.shop) {
         out[s.id] = { shop: keep(r.shop), model: r.model, ms: r.ms, at: new Date().toISOString().slice(0, 10) };
-      else await sleep(4000);
+        if (r.shop.items.length === ruleBuild(s.lines).items.length) same++;
+      } else {
+        console.log(`   ${s.id} 第 ${t + 1} 次请求出错（${r.code || ""} ${r.message || ""}），20 秒后重试`);
+        await sleep(20000);
+      }
     }
-    assert(out[s.id], s.id + " 生成失败");
+    assert(out[s.id], s.id + " 接口连续出错，生成失败");
     console.log(`   ${s.id} ${out[s.id].shop.name}：${out[s.id].shop.items.map((i) => i.n + " " + i.p).join("、")}（${out[s.id].ms} ms）`);
   }
   writeFileSync(
     ROOT + "src/pages/market/samples-ai.js",
     "// 5 个样例店铺的 SAIG 快照：用页面同一个任务 market.build（server/tasks/market.mjs）对样例三句话实际生成，\n" +
-      "// 已过服务端红线核对。重新生成：GEN=1 node scripts/check-30.mjs（会真实调用模型 5 次）。\n" +
-      "// 页面把它标成「SAIG 预生成」；摊主点「编辑三句话」可以现场重新生成。\n" +
+      "// 已过服务端红线核对；每家取第一次成功返回的结果，不做挑选。重新生成：GEN=1 node scripts/check-30.mjs（会真实调用模型 5 次）。\n" +
+      "// 页面把它标成「快照 · 日期」（不是实时生成）；摊主点「编辑三句话」可以现场重新生成。\n" +
       "export const SNAP = " +
       JSON.stringify(out, null, 1) +
       ";\n",
   );
-  console.log("已写入 src/pages/market/samples-ai.js");
+  console.log(`已写入 src/pages/market/samples-ai.js（商品数与规则版一致 ${same}/${SAMPLES.length} 家，只记录不筛选）`);
   process.exit(0);
 }
 
@@ -134,7 +140,8 @@ try {
     return (await p.locator(".mk-review .mk-dhead .ai-badge.ai").count()) > 0;
   }
 
-  /* 1. 五个样例店铺：SAIG 预生成的店铺页与商品卡，描述不夸大 */
+  /* 1. 五个样例店铺：SAIG 快照的店铺页与商品卡（和快照数据一致、标「快照 · 日期」），描述不夸大 */
+  const { SNAP } = await import("../src/pages/market/samples-ai.js");
   await p.goto(url("market/2/s1", true));
   await p.locator(".mk-hero h2", { hasText: "小满陶作" }).waitFor();
   assert.equal(await p.locator(".mk-strip button").count(), 6, "店铺切换条应有 5 个样例 + 开一家新店");
@@ -142,8 +149,12 @@ try {
     await go(`market/2/${id}`);
     await p.locator(".mk-hero h2", { hasText: name }).waitFor();
     const cards = await p.locator(".mk-shop .mk-card b").allInnerTexts();
-    assert.deepEqual(cards, items, `${name} 商品卡不对：${cards}`);
-    assert.match(await p.locator(".mk-hero .ai-badge").first().innerText(), /SAIG 预生成/, name + " 应标明 SAIG 预生成");
+    const want = SNAP[id] ? SNAP[id].shop.items.map((i) => i.n) : items;
+    assert.deepEqual(cards, want, `${name} 商品卡和快照不一致：${cards}`);
+    if (SNAP[id]) {
+      assert.equal(await p.locator(".mk-hero .ai-badge.snap").count(), 1, name + " 应标成快照（不是实时生成）");
+      assert.equal((await p.locator(".mk-hero .ai-badge").first().innerText()).trim(), "快照 · " + SNAP[id].at, name + " 快照徽标应写生成日期");
+    }
     const body = await p.locator(".mk-shop").innerText();
     assert(!HYPE.test(body.replace(/描述自检：未发现夸大用语/, "")), `${name} 店铺页出现夸大用语`);
     assert(await p.getByText("描述自检：未发现夸大用语").first().isVisible());
@@ -151,7 +162,7 @@ try {
   }
   await go("market/5/s2");
   assert((await p.getByTestId("mk-redline").innerText()).includes("价格都出自摊主原话"), "商品与原话页应有红线核对");
-  ok("5 个样例店铺：SAIG 预生成店铺页、商品卡齐全、红线核对通过");
+  ok("5 个样例店铺：SAIG 快照店铺页（标「快照 · 日期」）、商品卡与快照一致、红线核对通过");
 
   /* 2. 智能体自测：SAIG 实答 5 家样例的预设问题，按事实判分 */
   await step(async () => {
@@ -284,7 +295,7 @@ try {
     const c = await popup;
     await c.waitForLoadState();
     await c.locator(".mk-chero h1", { hasText: "小满陶作" }).waitFor();
-    assert.deepEqual(await c.locator(".mk-cgoods .mk-card b").allInnerTexts(), SHOPS[0][2]);
+    assert.deepEqual(await c.locator(".mk-cgoods .mk-card b").allInnerTexts(), SNAP.s1 ? SNAP.s1.shop.items.map((i) => i.n) : SHOPS[0][2]);
     await c.close();
     await btn("关闭").click();
     const mob = await ctx.newPage();

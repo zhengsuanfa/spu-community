@@ -1,0 +1,9 @@
+# Netlify：静态页面来自 vite 构建的 dist/，模型接口 /api/* 走 netlify/functions/api.mjs。
+# 密钥在 Netlify 站点设置 → Environment variables 里配置，不要写进这个文件。
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"

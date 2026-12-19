@@ -96,7 +96,7 @@ const NAME_RES = [
   new RegExp("(?:店名|店铺名|店的名字|摊位名|摊名|摊子的名字|摊位的名字|招牌|牌子|名字)(?:就|呢)?(?:叫做|叫|是|为|：|:)\\s*" + NAME_CHARS + NAME_STOP),
   new RegExp("(?:店|摊位|摊子|摊儿|小店|铺子|工作室|小摊|摊|档口|我们家|咱家|我家)(?:的名字)?(?:就|呢)?(?:叫做|名叫|叫|名为|取名|是)\\s*" + NAME_CHARS + NAME_STOP),
 ];
-const BAD_NAME = /^(?:做|卖|在|一|个|专门|主要|我|你|他|她|什么|啥)|的$|黎黄陂路|市集|每周|周末/;
+const BAD_NAME = /^(?:做|卖|在|一|个|专门|主要|我|你|他|她|什么|啥)|的$|[路街巷]\d|市集|集市|每周|周末/;
 const SHOP_SUFFIX =
   /([\u4e00-\u9fa5A-Za-z0-9·]{2,10}?(?:坊|社|作|屋|铺|店|馆|小筑|工作室|花房|杂货|书摊|书店|咖啡|记|堂|阁|斋|园|吧|档|小铺|手作|银饰|陶艺|小站|摊))(?=[，,。！!；;、\s]|$|我|是|由)/;
 const OWNER_RE =
@@ -170,7 +170,8 @@ const TIME_TOKEN = new RegExp(
 const PLACE_RES = [
   /(?:地点|地址|位置)(?:是|：|:|就是)\s*([^，,。！!；;]{2,30})/,
   /(?:地点|地址|位置|摊位|摊子|我)?(?:就|一般|都)?(?:在|位于|设在|摆在)\s*([^，,。！!；;]{2,30}?)(?=出摊|摆摊|开摊|营业|摆着|卖|开门|开店|等你|见|，|,|。|！|!|；|;|$)/,
-  /((?:武汉)?(?:汉口)?黎黄陂路[^，,。！!；;]*?)(?=出摊|摆摊|开摊|营业|，|,|。|！|!|；|;|$)/,
+  // 没说「在」时：按通用的地名后缀（路、街、巷、市集、广场……）找地点，不针对某一条街
+  /([\u4e00-\u9fa5]{1,8}(?:路|街|巷|市集|集市|广场|公园|码头|夜市|步行街)[^，,。！!；;]*?)(?=出摊|摆摊|开摊|营业|，|,|。|！|!|；|;|$)/,
 ];
 const OPEN_WORD = /(?:出摊|摆摊|开摊|营业|开门|出来)$/;
 
@@ -1000,7 +1001,20 @@ export function ruleBuild(lines) {
 /** 本地保存的店铺 → 页面用的店铺（补上派生字段） */
 export function hydrate(s, lines = []) {
   const items = (s.items || []).map((i) => ({ n: i.n, p: +i.p, u: i.u || "", note: i.note || "", desc: i.desc || "", tags: i.tags || [], ...(i.photo != null ? { photo: i.photo, look: i.look || "" } : {}) }));
-  return shape({ name: "", ownerFull: "", place: "", time: "", contact: "", intro: "", extras: [], faq: [], pending: [], photos: [], fixed: [], warn: [], ...s, items }, lines);
+  const shop = shape({ name: "", ownerFull: "", place: "", time: "", contact: "", intro: "", extras: [], faq: [], pending: [], photos: [], fixed: [], warn: [], ...s, items }, lines);
+  // 漏项核对（确定性）：原话里明确说了名字和价格、模型却没整理进商品的，列出来提醒摊主；只提示，不替模型补
+  const dropped = lines.length ? droppedItems(items, lines) : [];
+  if (dropped.length) {
+    shop.dropped = dropped;
+    dropped.forEach((i) => shop.todo.push(["item", `原话里的「${i.n} ${i.p} 元」没整理进商品：点「重新生成」，或在第三句里再说一遍。`]));
+  }
+  return shop;
+}
+const overlap = (a, b) => a.includes(b) || b.includes(a) || [...Array(Math.max(0, a.length - 1))].some((_, k) => b.includes(a.slice(k, k + 2)));
+/** 规则解析出的商品里，模型结果没有对应项的（名字有重叠且价格相同，或名字互相包含，都算对上） */
+export function droppedItems(items, lines) {
+  const said = ruleBuild(lines).items;
+  return said.filter((r) => !items.some((i) => i.n.includes(r.n) || r.n.includes(i.n) || (+i.p === +r.p && overlap(i.n, r.n))));
 }
 
 // 「一律」「三块」「48元一个」这种只是数量、单位、价格的片段，不算对商品的描述

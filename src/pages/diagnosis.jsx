@@ -44,10 +44,11 @@ import {
   LoaderCircle,
   CircleDashed,
   CheckCircle2,
+  History,
 } from "lucide-react";
 import { pic, Tag, B, Section, Note, Bubble, Dialog, Title, Tabs, useStored, getRoute } from "../ui.jsx";
 import { streamTask, runTask, aiStatus, AiClientError, AI_MESSAGES } from "../ai.js";
-import { AiBadge, Thinking, StreamText, useCountUp } from "../ai-ui.jsx";
+import { AiBadge, Thinking, StreamText, useCountUp, useAiStatus, snapLabel } from "../ai-ui.jsx";
 import {
   QUESTIONS as Q,
   DATA,
@@ -259,10 +260,24 @@ function Chips({ topic, draft, answers, toggle }) {
 }
 
 function SrcMark({ t }) {
-  if (t.src === "ai" || t.src === "snap")
+  // 样例快照：事先用同一流程由 SAIG 写的问法，标「快照」，不显示耗时（不是这次实时生成）
+  if (t.src === "snap")
     return (
-      <span className="dg-src ai" title={t.src === "snap" ? "SAIG 模型生成的问法（样例快照）" : "SAIG 模型根据前面的回答现场写的问法"}>
+      <span className="dg-src snap" title="样例快照：事先用同一访谈流程由 SAIG 模型写的问法，不是这次实时生成">
+        <History /> 快照 · SAIG 问法
+      </span>
+    );
+  if (t.src === "ai")
+    return (
+      <span className="dg-src ai" title="SAIG 模型根据前面的回答现场写的问法">
         <Sparkles /> SAIG{t.ms ? " · " + (t.ms / 1000).toFixed(1) + "s" : ""}
+      </span>
+    );
+  // 模型这次写的问法没通过服务端校验（太短、红线词、报价），换成了固定问法
+  if (t.src === "fixed")
+    return (
+      <span className="dg-src fixed" title="SAIG 这次写的问法没通过校验，已换成固定问法">
+        <ListChecks /> 固定问法（模型输出未通过校验）
       </span>
     );
   if (t.src === "rule")
@@ -276,6 +291,7 @@ function SrcMark({ t }) {
 
 /* ---------- 右侧：访谈中的企业画像 ---------- */
 function Profile({ s, answers, busy, sample }) {
+  const model = useAiStatus()?.model || "";
   const p = useMemo(() => mergeProfile(ruleProfile(answers), s.profile), [answers, s.profile]);
   const mainsDone = s.turns.filter((t) => t.kind === "main" && t.answer).length;
   const asked = s.turns.length;
@@ -304,8 +320,10 @@ function Profile({ s, answers, busy, sample }) {
     </div>
   );
   const badge =
-    s.profileSrc === "ai" || s.profileSrc === "snap" ? (
-      <AiBadge source="ai" label={s.profileSrc === "snap" ? "SAIG 抽取 · 样例快照" : "SAIG 每轮抽取"} />
+    s.profileSrc === "snap" ? (
+      <AiBadge source="snapshot" label="抽取快照 · 样例" />
+    ) : s.profileSrc === "ai" ? (
+      <AiBadge source="ai" label="SAIG 每轮抽取" />
     ) : busy?.kind === "turn" ? (
       <AiBadge source="pending" label="SAIG 抽取中" />
     ) : s.profileSrc === "rule" ? (
@@ -368,7 +386,7 @@ function Profile({ s, answers, busy, sample }) {
       )}
       <Note icon={ShieldCheck}>
         {s.mode === "ai"
-          ? "回答会发给 SAIG 模型（qwen4-max）出题和写报告；手机号、证件号、邮箱发送前打码，服务端不保存访谈内容。已问 " + asked + " / " + MAX_TOTAL + " 问。"
+          ? "回答会发给 SAIG 模型" + (model ? "（" + model + "）" : "") + "出题和写报告；手机号、证件号、邮箱发送前打码，服务端不保存访谈内容。已问 " + asked + " / " + MAX_TOTAL + " 问。"
           : "模型暂不可用（" + (s.modeWhy || "未连接") + "），本场用规则版本：固定问法、本机生成报告，不上传数据。"}
       </Note>
     </section>
@@ -943,7 +961,7 @@ function Run({ r }) {
 function ReportBadge({ s }) {
   const r = s.report;
   if (s.reportSrc === "ai") return <AiBadge source="ai" model={r.meta.model} ms={r.meta.genMs} />;
-  if (s.reportSrc === "snap") return <AiBadge source="ai" label="样例快照" model={r.meta.model} ms={r.meta.genMs} />;
+  if (s.reportSrc === "snap") return <AiBadge source="snapshot" model={r.meta.model} label={snapLabel("报告快照", r.meta.date)} />;
   return <AiBadge source="rule" error={s.reportErr ? { friendly: s.reportErr } : undefined} />;
 }
 
@@ -1152,7 +1170,7 @@ export function Diagnosis({ toast }) {
       }
       if (!step || !final) throw new AiClientError("empty", "模型没有给出下一个问题");
       const ms = Math.round(performance.now() - t0);
-      S((x) => ({ ...x, turns: [...turns2, { topic: step.topic, kind: step.kind, ask: final.text, src: final.fixed ? "rule" : "ai", ms, answer: null }] }));
+      S((x) => ({ ...x, turns: [...turns2, { topic: step.topic, kind: step.kind, ask: final.text, src: final.fixed ? "fixed" : "ai", ms, answer: null }] }));
       setBusy(null);
     } catch (err) {
       if (!alive.current) return;

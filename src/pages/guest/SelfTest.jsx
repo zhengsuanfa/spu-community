@@ -2,7 +2,7 @@ import React, { useState as useS, useEffect as useE, useRef } from "react";
 import { ClipboardCheck, ArrowLeft, Play, CircleCheck, CircleX, MessageCircle, Square, Timer, History } from "lucide-react";
 import { B, Title } from "../../ui.jsx";
 import { runTask } from "../../ai.js";
-import { AiBadge, CountUp } from "../../ai-ui.jsx";
+import { AiBadge, CountUp, snapLabel } from "../../ai-ui.jsx";
 import { KB } from "./kb.js";
 import { match } from "./match.js";
 import { TESTS, grade } from "./grade.js";
@@ -200,8 +200,11 @@ export function SelfTest({ back, tryQ }) {
               <AiBadge source="pending" label="SAIG 模型作答中" />
             ) : run?.source === "rule" ? (
               <AiBadge source="rule" error={run.error} label="规则版本" />
-            ) : finished ? (
-              <AiBadge source="ai" model={run?.model || record?.model} ms={avg || undefined} label="SAIG 实测" />
+            ) : finished && run ? (
+              <AiBadge source="ai" model={run.model} ms={avg || undefined} label="SAIG 实测" />
+            ) : finished && record ? (
+              // 还没在本页运行：显示的是检查脚本保存的运行记录，标「历史记录 · 日期」，不当作这次实时结果
+              <AiBadge source="snapshot" model={record.model} label={snapLabel("历史记录", record.date)} title={"检查脚本 " + (record.date || "") + " 真实调用 SAIG 的运行记录，不是这次实时运行"} />
             ) : null}
           </div>
           <div className="gs-progress" aria-hidden="true">

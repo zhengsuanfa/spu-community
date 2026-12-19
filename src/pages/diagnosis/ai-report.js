@@ -492,7 +492,7 @@ export function assemble({ answers, f, picks, costs, details, diag, diagRule, me
     meta: {
       source: meta.source || "live",
       engine: "ai",
-      model: meta.model || "qwen4-max",
+      model: meta.model || "", // 取接口返回的模型名
       genMs: meta.genMs || null,
       sample: meta.sample,
       startedAt: meta.startedAt || null,

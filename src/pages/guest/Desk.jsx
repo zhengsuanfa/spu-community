@@ -1,5 +1,5 @@
 import React, { useState as useS, useEffect as useE, useRef } from "react";
-import { Headset, Inbox, ShieldCheck, Radio, ArrowLeft, Check, LogOut, Clock, Languages, DoorOpen, Plus, WandSparkles, Send, RotateCcw, X, Sparkles } from "lucide-react";
+import { Headset, Inbox, ShieldCheck, Radio, ArrowLeft, Check, LogOut, Clock, Languages, DoorOpen, Plus, WandSparkles, Send, RotateCcw, X, Sparkles, ListChecks } from "lucide-react";
 import { pic, B, Note, Ask, Title, Tag } from "../../ui.jsx";
 import { runTask } from "../../ai.js";
 import { AiBadge, Thinking } from "../../ai-ui.jsx";
@@ -67,9 +67,10 @@ function Draft({ cur, send, toast }) {
   return (
     <div className="gs-draft" data-source={d.source}>
       <div className="gs-drafthead">
+        {/* 模型不可用时草稿来自本机规则模板，标题跟着来源切换，不写成「AI 建议」 */}
         <b>
-          <Sparkles />
-          AI 建议回复 · 草稿
+          {d.source === "rule" ? <ListChecks /> : <Sparkles />}
+          {d.source === "rule" ? "规则模板回复 · 草稿" : "AI 建议回复 · 草稿"}
         </b>
         <AiBadge source={d.source} model={d.model} ms={d.ms} error={d.error} label={d.source === "rule" ? "规则草稿" : undefined} />
       </div>

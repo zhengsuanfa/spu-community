@@ -1,5 +1,5 @@
 // 信件只由用户自己的话组成：豚豚只负责提问、排版，不写任何内容。
-// 允许的“框架”只有：称呼「十年后的我：」、换行、落款「—— 2026 年 12 月的我」。
+// 允许的“框架”只有：称呼「十年后的我：」、换行、落款「—— 写信那年那月的我」（按当天日期算）。
 
 export const QUESTIONS = [
   ["今天有没有一个想留住的瞬间？", "一个画面、一句话、一个地方都可以。"],
@@ -12,7 +12,14 @@ export const QUESTIONS = [
 export const ACKS = ["记下了。", "好，原话记下了。", "收到。", "嗯，记下了。"];
 
 export const SALUTE = "十年后的我：";
-export const OPEN = "2036-12-18";
+// 开启日 = 写信当天 + 10 年（2 月 29 日顺延到 2 月 28 日）；落款年月由开启日倒推
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+export const openOf = (now = new Date()) => {
+  const d = new Date(now.getFullYear() + 10, now.getMonth(), now.getDate());
+  if (d.getMonth() !== now.getMonth()) d.setDate(0);
+  return iso(d);
+};
+export const OPEN = openOf();
 export const LIMIT = 200; // 正文上限（字），保证写入 NTAG216 后还有余量
 export const sign = (open = OPEN) => {
   const [y, m] = open.split("-").map(Number);
@@ -29,27 +36,10 @@ export const SAMPLE = [
   "记得常回家，记得对身边的人说谢谢。",
 ];
 
-// 示例对话里豚豚的 4 次追问、整理稿和配图描述：用上面 5 段示例回答实际调用 SAIG（qwen4-max）录下来的结果，
-// 只用于 #capsule/demo 和截图，界面会标明「示例」
-export const SAMPLE_Q = [
-  "江面那片碎金，最近你最惦记谁或什么事？",
-  "陪外婆的那顿饭，你现在正为什么努力？",
-  "慢一点也没关系，你想问十年后的自己什么？",
-  "绕远路去看江，想提醒十年后的自己记得什么？",
-];
-export const SAMPLE_COMPOSE = [
-  { text: "今天下班坐了最后一班轮渡，江面上全是碎金。", from: [1] },
-  { text: "最在意外婆的身体，想每周回去陪她吃顿饭。", from: [2] },
-  { text: "在学着把一份喜欢的工作做好，慢一点也没关系。", from: [3] },
-  { text: "还会绕远路去看江吗？", from: [4] },
-  { text: "记得常回家，记得对身边的人说谢谢。", from: [5] },
-];
-export const SAMPLE_ART = {
-  title: "江上碎金",
-  scene: "暮色江面浮着碎金般波光，末班轮渡划开涟漪，远处背影凭栏远望，暖橙与青灰交融，秋晚微凉宁静",
-};
+// 示例对话里豚豚的 4 次追问、整理稿和配图：不写在这里，由 GEN=1 node scripts/check-33.mjs 用上面 5 段示例回答
+// 真实调用 SAIG 生成，写进 ./sample-ai.js 和 ./sample-art.jpg（带生成日期）；页面标「快照 · 日期」，不标成实时生成。
 
-// 示例卡：上面 5 句（精简后）用开启密码 2036 加密、配图「豚豚在江畔」，用于演示卡片页和截图
+// 示例卡：上面 5 句（精简后）用开启密码 2036 加密的密文，开启日写在密文头里（C.parse 读出），用于演示卡片页和截图
 export const SAMPLE_CARD =
   "EQE0vU58BlGwmYlizacE9dbTNQzqRfQYJ4FFRi2EDcjuSfL8m5QHqmqtUCDcofMunuzWvX4mpINViit3ZEQHZiFKdKenc4fu37xxpFHcG7VOJybEj3YZBc0rk4ydkrc2D5kSCJuiM5-tENcd13DWOslLGdujLLv6bBhnUAzLiro0kXvPGmF2VEsYd5Q5_jddN62yt65XZ7d9pi1u2xJCFuDB6RNDwgzXXsaVzkbtc0fo1EnGhrGKqPym0osyKby9RJ1nk7NLBlr5oZZt_2HGbUKvEo6MlN_tr10CZw6Z2ZXVXlemL5h0dGTghZkKE68_azN6FsAgiW4";
 export const SAMPLE_PIN = "2036";

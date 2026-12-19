@@ -2,6 +2,7 @@
 // 优先用浏览器自带的 WebCrypto；手机通过局域网 http 打开时没有 crypto.subtle（非安全上下文），
 // 这时改用下面的纯 JS 实现。两条路径算法完全相同、结果逐字节一致（scripts/check-33.mjs 会交叉验证）。
 // 全程在本机运行，不发任何网络请求。
+import { openOf } from "./letter.js";
 
 export const ITER = 310000; // PBKDF2 迭代次数（OWASP 2021 建议值，≥10 万）
 const SALT = 16,
@@ -310,13 +311,13 @@ export const toDays = (iso) => Math.round((Date.parse(iso + "T00:00:00Z") - DAY0
 export const fromDays = (d) => new Date(DAY0 + d * 864e5).toISOString().slice(0, 10);
 
 // 封装：[版本|编码][配图][开启日(2)][盐 16][IV 12][密文+GCM 标签 16]
-export async function seal(text, pin, { cover = 0, open = "2036-12-18", pure = false, salt, iv } = {}) {
+export async function seal(text, pin, { cover = 0, open, pure = false, salt, iv } = {}) {
   salt = salt || randomBytes(SALT);
   iv = iv || randomBytes(IVLEN);
   const [enc, data] = packText(text);
   const key = await deriveKey(pin, salt, { pure });
   const ct = await encrypt(key, iv, data, pure);
-  const d = toDays(open),
+  const d = toDays(open || openOf()),
     out = new Uint8Array(HEAD + SALT + IVLEN + ct.length);
   out.set([0x10 | enc, cover, d >> 8, d & 0xff]);
   out.set(salt, HEAD);
@@ -361,13 +362,13 @@ export function unb64u(str) {
    信的载荷格式不变（写进 NFC 卡的就是它）；配图单独一段密文：[0x30][IV 12][密文+标签]，
    用信载荷里的盐派生的同一把密钥、另一个随机 IV 加密，只存在本机，不进 NFC 卡。 */
 const ART_V = 0x30;
-export async function sealCapsule(text, pin, { cover = 0, open = "2036-12-18", art = null, pure = false } = {}) {
+export async function sealCapsule(text, pin, { cover = 0, open, art = null, pure = false } = {}) {
   const salt = randomBytes(SALT),
     iv = randomBytes(IVLEN);
   const [enc, data] = packText(text);
   const key = await deriveKey(pin, salt, { pure });
   const ct = await encrypt(key, iv, data, pure);
-  const d = toDays(open),
+  const d = toDays(open || openOf()),
     payload = new Uint8Array(HEAD + SALT + IVLEN + ct.length);
   payload.set([0x10 | enc, cover, d >> 8, d & 0xff]);
   payload.set(salt, HEAD);

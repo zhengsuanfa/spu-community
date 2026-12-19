@@ -1,5 +1,7 @@
 // #33 Mark印时间胶囊 · 端到端检查（真实调用 SAIG 模型）
 // 用法：node scripts/check-33.mjs   （BASE 默认 http://127.0.0.1:5180/）
+//   GEN=1 node scripts/check-33.mjs  用页面同一套任务（capsule.chat / compose / art）对 5 段示例回答真实调用 SAIG，
+//        重新生成 #capsule/demo 的快照：src/pages/capsule/sample-ai.js + sample-art.jpg（约 7 次模型调用）
 //   PACE=human  按真人速度答题（每题想 10 秒 + 逐字输入），用来实测 3 分钟
 // 一次完整运行的模型调用约 10 次：陪聊追问 4 + 整理 1 + 配图 2（画面描述 + 文生图）+ 服务端红线 3；降级路径不调用模型。
 import { chromium } from "playwright";
@@ -24,6 +26,67 @@ const ALL = [...A, EXTRA];
 const PIN = "246810";
 let calls = 0; // 本次运行发给模型的任务请求数（页面 + 直接调用）
 const t00 = Date.now();
+
+/* ---------- GEN=1：重新生成 #capsule/demo 的示例快照（真实模型，不做挑选：每步取第一次成功的结果） ---------- */
+if (process.env.GEN) {
+  const { SAMPLE } = await import("../src/pages/capsule/letter.js");
+  const { writeFileSync, mkdtempSync, rmSync } = await import("node:fs");
+  const { execFileSync } = await import("node:child_process");
+  const { fileURLToPath } = await import("node:url");
+  const { tmpdir } = await import("node:os");
+  const ROOT = fileURLToPath(new URL("..", import.meta.url));
+  const post = async (name, input) => {
+    for (let t = 0; t < 6; t++) {
+      const r = await fetch(BASE + "api/ai/task/" + name, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ input }) })
+        .then((x) => x.json())
+        .catch((e) => ({ ok: false, message: e.message }));
+      if (r.ok) return r;
+      console.log(`   ${name} 第 ${t + 1} 次请求出错（${r.code || ""} ${r.message || ""}），20 秒后重试`);
+      await new Promise((res) => setTimeout(res, 20000));
+    }
+    throw new Error(name + " 连续 6 次出错");
+  };
+  const st = await (await fetch(BASE + "api/ai/status")).json();
+  assert(st.configured, "后端需要配置 SAIG_API_KEY 才能生成快照");
+  const at = new Date().toISOString().slice(0, 10);
+  const turns = [{ q: QUESTIONS[0][0], a: SAMPLE[0] }];
+  const chat = [];
+  for (let k = 1; k < SAMPLE.length; k++) {
+    const r = await post("capsule.chat", { turns, elapsed: 0 });
+    assert(!r.final && r.text, "示例对话不应提前收尾");
+    chat.push({ q: r.text, fixed: !!r.fixed, model: r.model, ms: r.ms });
+    turns.push({ q: r.text, a: SAMPLE[k] });
+    console.log(`   追问 ${k}：${r.text}${r.fixed ? "（模型输出未通过校验，已换成固定问题）" : ""}（${r.ms} ms）`);
+  }
+  const c = await post("capsule.compose", { answers: turns });
+  console.log(`   整理稿 ${c.lines.length} 行（退回原话 ${c.stats?.reverted ?? 0} 行，补回 ${c.stats?.restored ?? 0} 段，${c.ms} ms）`);
+  const a = await post("capsule.art", { answers: turns });
+  console.log(`   配图「${a.title}」：${a.scene}${a.fallback ? "（模型描述未通过校验，用了固定描述）" : ""}（${a.imageModel}，${a.ms} ms）`);
+  // 和页面一样压成 512 px JPEG（质量 80）
+  const dir = mkdtempSync(tmpdir() + "/capsule-art-");
+  const m = /^data:image\/(\w+);base64,(.+)$/.exec(a.dataUrl || "");
+  assert(m, "配图没有返回图片数据");
+  writeFileSync(dir + "/art." + m[1], Buffer.from(m[2], "base64"));
+  execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "80", "-Z", "512", dir + "/art." + m[1], "--out", ROOT + "src/pages/capsule/sample-art.jpg"], { stdio: "ignore" });
+  rmSync(dir, { recursive: true, force: true });
+  const snap = {
+    at,
+    chat,
+    compose: { lines: c.lines, stats: c.stats, model: c.model, ms: c.ms },
+    art: { title: a.title, scene: a.scene, scrubbed: a.scrubbed, fallback: !!a.fallback, model: a.model, imageModel: a.imageModel, ms: a.ms },
+  };
+  writeFileSync(
+    ROOT + "src/pages/capsule/sample-ai.js",
+    "// #capsule/demo 的示例快照：用 letter.js 里 5 段虚构回答，经页面同一套任务（server/tasks/capsule.mjs 的\n" +
+      "// capsule.chat ×4、capsule.compose、capsule.art）真实调用 SAIG 生成；每步取第一次成功的结果，不做挑选。\n" +
+      "// 配图是同一次生成的 sample-art.jpg。页面标「快照 · 日期」，不当作实时生成。重新生成：GEN=1 node scripts/check-33.mjs\n" +
+      "export const SNAP = " +
+      JSON.stringify(snap, null, 1) +
+      ";\n",
+  );
+  console.log("已写入 src/pages/capsule/sample-ai.js 和 sample-art.jpg（" + at + "）");
+  process.exit(0);
+}
 
 /* ---------- 0. 加密与「原话校验」的确定性自检（Node 里直接跑，不调用模型） ---------- */
 {
@@ -215,9 +278,12 @@ async function mainFlow(ctx) {
   }
   assert.equal(qs.length, 4);
   for (const q of qs) assert(/？$/.test(q) && [...q].length <= 44, "追问应是简短的一句问话：" + q);
-  assert.equal(await p.locator(".cp-bot .cp-q-ai .ai-badge.ai").count(), 4, "每次追问旁都标 SAIG 徽标");
-  assert((await p.locator(".cp-bot .cp-q-ai .ai-badge.ai").first().textContent()).includes("SAIG 追问"));
-  ok(`陪聊（真实模型）：开场 1 问固定，之后 4 次由 SAIG 顺着上一句追问（首问约 ${(timing.firstQ / 1000).toFixed(1)} 秒），可跳过；例：「${qs[0]}」`);
+  // 每次追问旁都有来源徽标：SAIG 实时追问，或模型输出没通过校验时的「固定问题」（两种都如实标注）
+  const nAi = await p.locator(".cp-bot .cp-q-ai .ai-badge.ai").count(),
+    nFixed = await p.locator(".cp-bot .cp-q-ai .ai-badge.fixed").count();
+  assert.equal(nAi + nFixed, 4, "每次追问旁都标来源");
+  if (nAi) assert((await p.locator(".cp-bot .cp-q-ai .ai-badge.ai").first().textContent()).includes("SAIG 追问"));
+  ok(`陪聊（真实模型）：开场 1 问固定，之后 4 次由 SAIG 顺着上一句追问（${nAi} 次实时追问、${nFixed} 次模型输出未通过校验改用固定问题并标注；首问约 ${(timing.firstQ / 1000).toFixed(1)} 秒），可跳过；例：「${qs[0]}」`);
 
   /* 整理成信：只用原话，逐行可对照 */
   const tc = Date.now();
@@ -459,6 +525,34 @@ try {
   await fresh.close();
   await ctx.close();
 
+  /* ---------- 2b. 追问没过校验：服务端返回 fixed:true，页面标「固定问题」，不标成 SAIG 追问（模拟接口，不调用模型） ---------- */
+  {
+    const fx = await browser.newContext({ viewport: { width: 1440, height: 928 } });
+    const st = await (await fetch(BASE + "api/ai/status")).json();
+    await fx.route("**/api/ai/task/capsule.chat", (r) =>
+      r.fulfill({
+        status: 200,
+        contentType: "text/event-stream",
+        body:
+          "data: " + JSON.stringify({ type: "data", data: { text: QUESTIONS[1][0], k: 1, fixed: true } }) + "\n\n" +
+          "data: " + JSON.stringify({ type: "done", model: st.model, ms: 900 }) + "\n\n",
+      }),
+    );
+    const g = await fx.newPage();
+    watch(g);
+    await g.goto(BASE + "?reset=capsule#capsule");
+    const gi = g.getByLabel("写下你的回答");
+    await gi.fill(A[0]);
+    await gi.press("Enter");
+    const badge = g.locator(".cp-bot .cp-q-ai .ai-badge").last();
+    await badge.waitFor({ timeout: 10000 });
+    assert.equal(await badge.getAttribute("class"), "ai-badge fixed", "fixed 的追问应标成固定问题");
+    assert((await badge.textContent()).includes("固定问题（模型输出未通过校验）"));
+    assert.equal(await g.locator(".cp-bot .ai-badge.ai").count(), 0, "fixed 的追问不能显示「SAIG 追问」");
+    await fx.close();
+    ok("追问没过校验（fixed:true）：页面标「固定问题（模型输出未通过校验）」，不显示 SAIG 追问徽标");
+  }
+
   /* ---------- 3. 降级：模型不可用（503）时整套流程仍可用，并标明规则版本 ---------- */
   const off = await browser.newContext({ viewport: { width: 1440, height: 928 } });
   await off.route("**/api/ai/**", (r) =>
@@ -522,8 +616,11 @@ try {
   const L = await lay.newPage();
   watch(L);
   await L.goto(BASE + "#capsule/demo");
-  await L.getByText("SAIG 预先生成").waitFor();
+  await L.getByText("实际生成的快照").waitFor();
   assert.equal(await L.locator(".cp-preview .cp-line").count(), 5);
+  // 示例是快照：追问、整理稿、配图都标「快照 · 日期」，不出现实时生成的 SAIG 徽标
+  assert.equal(await L.locator(".ai-badge.ai").count(), 0, "示例页不应出现实时生成徽标");
+  assert(await L.locator(".ai-badge.snap").count() >= 5, "示例页的追问、整理稿、配图应标快照");
   await L.goto(BASE + "#capsule/card/" + SAMPLE_CARD);
   await L.getByLabel("开启密码").fill(SAMPLE_PIN);
   await L.getByRole("button", { name: "开启", exact: true }).click();
@@ -540,7 +637,7 @@ try {
       assert(sw <= iw, `${w}×${h} #${hash} 横向溢出 ${sw} > ${iw}`);
     }
   }
-  ok("示例页（SAIG 预先生成，标明示例）与示例卡可用；1440×928 与 1280×800 下 8 个页面无横向溢出");
+  ok("示例页（SAIG 实际生成的快照，标「快照 · 日期」）与示例卡可用；1440×928 与 1280×800 下 8 个页面无横向溢出");
   await lay.close();
 
   assert.deepEqual(errors, []);

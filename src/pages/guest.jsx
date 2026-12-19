@@ -360,12 +360,22 @@ function AiAnswer({ m, live, debug, ticket, pos, onQuick, onHand, onStop, onTran
           </B>
         )}
         <div className="gs-meta">
-          {!(m.ai === "stopped" && !text) && <AiBadge
-            source={pending ? "pending" : "ai"}
-            model={m.model}
-            ms={m.ms}
-            label={pending ? (text ? (en ? "SAIG answering" : "SAIG 实时作答") : en ? "SAIG searching" : "SAIG 检索资料") : undefined}
-          />}
+          {!(m.ai === "stopped" && !text) &&
+            (!pending && m.filled ? (
+              // 模型这次没给出可显示的内容，服务端用固定话术补上：如实标注，不标成模型作答
+              <AiBadge
+                source="fixed"
+                label={en ? "Fixed reply (model gave no usable answer)" : "固定话术（模型没给出可用回答）"}
+                title={en ? "SAIG returned nothing usable, so a fixed front-desk message was shown" : "SAIG 这次没有给出可显示的内容（空回复或被输出过滤），已换成固定的转前台话术"}
+              />
+            ) : (
+              <AiBadge
+                source={pending ? "pending" : "ai"}
+                model={m.model}
+                ms={m.ms}
+                label={pending ? (text ? (en ? "SAIG answering" : "SAIG 实时作答") : en ? "SAIG searching" : "SAIG 检索资料") : undefined}
+              />
+            ))}
           {pending && (
             <button type="button" className="gs-mini" onClick={onStop}>
               <CircleStop />
@@ -547,6 +557,7 @@ export function Guest({ n, set, toast }) {
         refs: fin.refs || [],
         handoff: fin.handoff || null,
         redacted: fin.redacted || 0,
+        filled: !!fin.filled,
         model: meta.model,
         ms: meta.ms ?? Math.round(performance.now() - t0),
       });
@@ -839,9 +850,13 @@ export function Guest({ n, set, toast }) {
                   ? en
                     ? "Model offline · rule-based answers"
                     : "模型未连接 · 使用规则版本"
-                  : en
-                    ? `Online · SAIG ${status?.model || "qwen4-max"} · replies in your language`
-                    : `在线 · SAIG ${status?.model || "qwen4-max"} · 自动识别中英文`}
+                  : !status
+                    ? en
+                      ? "Connecting to the model…"
+                      : "正在连接模型…"
+                    : en
+                      ? `Online · SAIG${status.model ? " " + status.model : ""} · replies in your language`
+                      : `在线 · SAIG${status.model ? " " + status.model : ""} · 自动识别中英文`}
               </small>
             </div>
             <div className="gs-tools">
