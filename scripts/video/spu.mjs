@@ -63,7 +63,7 @@ export const TASKS = {
 
 /** 每题的工作目录（帧、配音缓存、临时文件）和输出文件 */
 export function paths(no) {
-  const WORK = path.join(os.tmpdir(), `spu-video-${no}`);
+  const WORK = path.join(os.tmpdir(), `spu-video-${no}${DRY ? '' : '-final'}`); // 正式录和试录分开目录，互不清掉对方的帧
   // 成片默认放本项目的 提交视频/（不进仓库）；SPU_VIDEO_OUT 可以指到别的目录
   const OUT = path.join(process.env.SPU_VIDEO_OUT || path.join(ROOT, '提交视频'), DRY ? '预览' : '', `SAIG-${no}-演示视频${DRY ? '-试录' : ''}.mp4`);
   return { WORK, OUT, TTS_DIR: path.join(os.tmpdir(), 'spu-video-tts') };
