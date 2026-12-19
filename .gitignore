@@ -1,2 +1,9 @@
 dist/
 node_modules/
+提交视频/
+# 密钥与本机文件（独立仓库也要忽略，不能依赖上层仓库的规则）
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log

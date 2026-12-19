@@ -1,0 +1,1807 @@
+/* #31 企业 AI 转型快速诊断 · 页面样式（统一 dg- 前缀） */
+.work.dg-work {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+  gap: 22px;
+}
+.work.dg-work > .panel {
+  height: clamp(540px, calc(100vh - 250px), 860px);
+  min-height: 0;
+}
+.dg-thread,
+.dg-body,
+.dg-notes {
+  scrollbar-width: thin;
+  scrollbar-color: #c9d8f2 transparent;
+}
+
+/* ---------- 左：访谈对话 ---------- */
+.dg-botbar.botbar {
+  position: relative;
+  padding: 16px 20px 17px;
+}
+.dg-botbar h3 {
+  line-height: 1.3;
+}
+.dg-chat .botbar .tag {
+  font-variant-numeric: tabular-nums;
+}
+.dg-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  color: #4b6390;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.dg-clock svg {
+  width: 14px;
+  height: 14px;
+}
+.dg-clock.done {
+  color: #08835f;
+  font-weight: 600;
+}
+.dg-clock.over {
+  color: #c2410c;
+}
+.dg-thread {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  gap: 12px;
+  padding: 14px 18px 12px;
+}
+.dg-thread .bubble > div {
+  font-size: 14.5px;
+  line-height: 1.7;
+  padding: 11px 14px;
+}
+.dg-qn {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: #e9f1ff;
+  color: var(--blue);
+  font: 700 12px/1 Arial, sans-serif;
+  margin-right: 7px;
+  vertical-align: 1px;
+}
+.dg-ask {
+  font-weight: 600;
+}
+.dg-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.dg-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 8px;
+  font-size: 12.5px;
+  color: #2c65db;
+  opacity: 0.72;
+  vertical-align: 1px;
+}
+.dg-edit svg {
+  width: 13px;
+  height: 13px;
+}
+.dg-edit:hover {
+  opacity: 1;
+}
+.dg-current {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dg-chips {
+  margin-left: 43px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.dg-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+}
+.dg-glabel {
+  width: 100%;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.dg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 18px;
+  border: 1px solid #cadafc;
+  background: #fff;
+  color: #2c5fb8;
+  font-size: 13.5px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+.dg-chip:hover {
+  border-color: #5a8dff;
+  color: var(--blue);
+}
+.dg-chip.on {
+  background: var(--button);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 4px 10px #3476ec30;
+}
+.dg-chip svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.6;
+}
+.dg-multi {
+  font-size: 12px;
+  color: #8a9ab5;
+}
+.dg-foot {
+  padding: 12px 18px 16px;
+  border-top: 1px solid #e3ecfb;
+  background: #ffffffb8;
+}
+.dg-foot form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dg-name {
+  padding: 8px 12px;
+  font-size: 14px;
+  background: #fff;
+}
+.dg-text {
+  resize: none;
+  height: 62px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  padding: 8px 12px;
+  background: #fff;
+  outline-color: #628bff;
+}
+.dg-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.dg-actions .mini {
+  flex: 1;
+  justify-content: center;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.dg-actions .btn {
+  min-height: 40px;
+  padding: 7px 16px;
+}
+.dg-actions .btn.primary svg {
+  margin-left: 2px;
+}
+.dg-actions.done .btn {
+  flex: 1;
+}
+
+/* ---------- 右：访谈中的诊断笔记 ---------- */
+.dg-notes.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 24px;
+  overflow-y: auto;
+}
+.dg-co {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: none;
+  min-height: 92px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 95%, #ffffff93, transparent 60%),
+    linear-gradient(116deg, #edf5ff, #cfe3ff);
+}
+.dg-co > div {
+  position: relative;
+  z-index: 1;
+  max-width: 64%;
+  min-width: 0;
+}
+.dg-co h2 {
+  font-size: 22px;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+.dg-co p {
+  font-size: 13.5px;
+  color: #415b83;
+  margin-top: 2px;
+}
+.dg-co .art {
+  position: absolute;
+  right: 16px;
+  bottom: -4px;
+  width: 92px;
+  height: 92px;
+  filter: drop-shadow(0 8px 12px #588bda26);
+}
+.dg-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: none;
+}
+.dg-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-align: left;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: #f6f9ff;
+  border: 1px solid transparent;
+}
+.dg-item > b {
+  font: 700 15px Arial, sans-serif;
+  color: #a7b8d6;
+}
+.dg-item > span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dg-item strong {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.dg-item small {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dg-item > svg {
+  width: 16px;
+  height: 16px;
+}
+.dg-item.ok > b {
+  color: var(--blue);
+}
+.dg-item.ok > svg {
+  color: #19a57a;
+  stroke-width: 2.6;
+}
+.dg-item.ok:hover {
+  background: #fff;
+  border-color: #cfe0ff;
+}
+.dg-item.cur {
+  background: #eef5ff;
+  border-color: #8bb4ff;
+}
+.dg-item.cur > svg {
+  color: var(--blue);
+}
+.dg-item:disabled {
+  opacity: 0.62;
+}
+.dg-cands {
+  display: grid;
+  gap: 8px;
+  flex: none;
+}
+.dg-cand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+  animation: dg-in 0.3s ease;
+}
+.dg-cand > svg {
+  color: var(--blue);
+  font-size: 19px;
+}
+.dg-cand > span {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dg-cand b {
+  font-size: 14px;
+}
+.dg-cand small {
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dg-cand > i {
+  flex: none;
+  width: 84px;
+  height: 6px;
+  border-radius: 6px;
+  background: #e6eefc;
+  overflow: hidden;
+}
+.dg-cand em {
+  display: block;
+  height: 100%;
+  border-radius: 6px;
+  background: var(--button);
+  transition: width 0.3s ease;
+}
+@keyframes dg-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.dg-empty p {
+  font-size: 13.5px;
+}
+.dg-samplebtns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+.dg-samplebtns button {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #d5e3fb;
+  background: #f7faff;
+}
+.dg-samplebtns button:hover {
+  border-color: #8bb4ff;
+  background: #fff;
+}
+.dg-samplebtns b {
+  font-size: 14.5px;
+}
+.dg-samplebtns small {
+  display: block;
+  font-size: 12px;
+}
+.dg-notes > .note {
+  margin-top: auto;
+  font-size: 13px;
+}
+
+/* ---------- 右：诊断报告 ---------- */
+.dg-report.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 24px 18px;
+}
+.dg-report > .sect .tag {
+  font-size: 13px;
+}
+.dg-tabbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dg-tabbar .seg button {
+  padding: 6px 14px;
+}
+.btn.dg-mini {
+  min-height: 36px;
+  padding: 5px 14px;
+  font-size: 14px;
+}
+.dg-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 6px;
+  margin-right: -8px;
+}
+.dg-body > * {
+  flex: none;
+}
+.dg-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 104px;
+  padding: 14px 22px;
+  border-radius: 16px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 95%, #ffffff93, transparent 60%),
+    linear-gradient(116deg, #edf5ff, #cfe3ff);
+}
+.dg-hero > div {
+  position: relative;
+  z-index: 1;
+  max-width: 80%;
+}
+.dg-hero h2 {
+  font-size: 26px;
+  margin-top: 1px;
+  overflow-wrap: anywhere;
+}
+.dg-hero p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  font-size: 14px;
+  color: #36507c;
+}
+.dg-hero p svg {
+  color: #19a57a;
+}
+.dg-hero .art {
+  position: absolute;
+  right: 18px;
+  bottom: -6px;
+  width: 104px;
+  height: 104px;
+  filter: drop-shadow(0 8px 12px #588bda26);
+}
+.dg-route {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dg-route > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.dg-route button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px 5px 10px;
+  border-radius: 12px;
+  border: 1px solid #d5e3fb;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 500;
+}
+.dg-route button:hover {
+  border-color: #8bb4ff;
+  color: var(--blue);
+}
+.dg-route b {
+  color: var(--blue);
+}
+.dg-route svg {
+  width: 14px;
+  height: 14px;
+  color: #8da3ca;
+}
+.dg-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.dg-stats > div {
+  background: var(--wash);
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-width: 0;
+}
+.dg-stats small {
+  display: block;
+  font-size: 12px;
+}
+.dg-stats b {
+  display: block;
+  font: 600 15.5px/1.45 Arial, "PingFang SC", sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dg-stats b.blue {
+  color: var(--blue);
+}
+.dg-h {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 4px 0 -2px;
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.dg-h svg {
+  color: var(--blue);
+}
+.dg-h small {
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.dg-statusgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.dg-statusgrid > div,
+.dg-block,
+.dg-fit > div {
+  background: #f7faff;
+  border: 1px solid #e8effb;
+  border-radius: 12px;
+  padding: 9px 13px;
+  min-width: 0;
+}
+.dg-statusgrid b,
+.dg-block h5 {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c65db;
+}
+.dg-statusgrid p,
+.dg-block p {
+  margin-top: 2px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #33496d;
+  overflow-wrap: anywhere;
+}
+.dg-disc {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: #f1f6ff;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #566b8f;
+}
+.dg-disc svg {
+  color: #19a57a;
+  margin-top: 2px;
+}
+
+/* 智能体建议 */
+.dg-pick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.dg-sug {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 14px;
+  border: 1px solid #dde8fb;
+  background: #fff;
+}
+.dg-sug:hover {
+  border-color: #8bb4ff;
+}
+.dg-sugtop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.dg-sugtop i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--blue);
+}
+.dg-sugtop svg {
+  color: var(--blue);
+  font-size: 17px;
+}
+.dg-sug b,
+.dg-sug small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dg-sug b {
+  font-size: 14px;
+}
+.dg-sug small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.dg-sug.on {
+  background: linear-gradient(130deg, #eff6ff, #dfecff);
+  border-color: #7eabff;
+  box-shadow: 0 4px 12px #3d7bf01a;
+}
+.dg-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.dg-why {
+  display: flex;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fffaf0;
+  border: 1px solid #f6e5c2;
+}
+.dg-why > svg {
+  color: #d89a1c;
+  margin-top: 2px;
+}
+.dg-why b {
+  font-size: 13px;
+  color: #9a6410;
+}
+.dg-why ul {
+  margin: 2px 0 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #5b4a2a;
+}
+.dg-block h5 {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.dg-block h5 small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.dg-block.warn {
+  background: #fff8f1;
+  border-color: #f7e0c6;
+}
+.dg-block.warn h5 {
+  color: #b4690e;
+}
+.dg-io {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+.dg-io > svg {
+  color: #8da3ca;
+}
+.dg-io .dg-block {
+  align-self: stretch;
+}
+.dg-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.dg-weeks {
+  list-style: none;
+  margin: 7px 0 2px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 8px;
+}
+.dg-weeks li {
+  position: relative;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #e1eafa;
+  background: #fff;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #33496d;
+}
+.dg-weeks b {
+  display: block;
+  font-size: 12.5px;
+  color: var(--blue);
+}
+
+/* 工期与价格 */
+.dg-tablewrap {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.dg-formula {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.dg-formula th {
+  background: #f2f6fe;
+  color: #4a5f84;
+  font-weight: 600;
+  text-align: right;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  vertical-align: bottom;
+}
+.dg-formula th:first-child {
+  text-align: left;
+  width: 132px;
+}
+.dg-formula th small {
+  display: block;
+  font-size: 12px;
+  color: var(--blue);
+}
+.dg-formula td:first-child {
+  white-space: nowrap;
+}
+.dg-formula td {
+  padding: 5px 10px;
+  border-top: 1px solid var(--line);
+  color: #33496d;
+  line-height: 1.45;
+}
+.dg-formula td.n {
+  text-align: right;
+  white-space: nowrap;
+  font-family: Arial, "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.dg-formula td.n small {
+  display: block;
+  font-size: 11px;
+  color: #8a9ab5;
+}
+.dg-formula td:last-child,
+.dg-formula th:last-child {
+  background: #f8fbff;
+}
+.dg-formula tr.sum td {
+  font-weight: 700;
+  color: var(--ink);
+  background: #eef5ff;
+}
+.dg-formula tr.price td {
+  font-weight: 700;
+  color: var(--blue);
+}
+.dg-formula td.dg-na {
+  text-align: center;
+  color: #a0aec6;
+}
+.dg-eq {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #eef5ff, #e3eeff);
+  font-size: 14.5px;
+  color: #24406e;
+}
+.dg-eq b {
+  color: var(--blue);
+  font-family: Arial, "PingFang SC", sans-serif;
+}
+.dg-fit {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.dg-fit > div {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #33496d;
+}
+.dg-fit b {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.dg-notes3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.dg-notes3 > div {
+  border: 1px solid #e8effb;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+}
+.dg-notes3 b {
+  font-size: 13px;
+}
+.dg-notes3 ul {
+  margin: 4px 0 0;
+  padding-left: 0;
+  list-style: none;
+  line-height: 1.55;
+  color: #475d82;
+}
+.dg-notes3 li + li {
+  margin-top: 5px;
+}
+.dg-notes3 em {
+  display: block;
+  font-style: normal;
+  font-weight: 600;
+  color: #2c4a7a;
+}
+.dg-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #475d82;
+}
+.dg-list li + li {
+  margin-top: 3px;
+}
+
+/* 运行成本与自检 */
+.dg-redcard {
+  display: flex;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: #f0fbf6;
+  border: 1px solid #bfe9d8;
+}
+.dg-redcard > svg {
+  flex: none;
+  font-size: 26px;
+  color: #0b8a63;
+}
+.dg-redcard b {
+  font-size: 16px;
+  color: #08835f;
+}
+.dg-redcard p {
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #3f6b5c;
+}
+.dg-redcard.bad {
+  background: #fff5f4;
+  border-color: #f3c1bd;
+}
+.dg-redcard.bad b,
+.dg-redcard.bad > svg {
+  color: #c0392b;
+}
+.dg-run td:first-child {
+  white-space: normal;
+}
+.dg-run th:not(:first-child),
+.dg-run td:not(:first-child) {
+  width: 1%;
+  white-space: nowrap;
+}
+
+/* 弹窗 */
+.dg-dlgp {
+  margin: -6px 0 4px;
+  font-size: 14px;
+}
+dialog .row.listing b small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.dg-files {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.dg-files a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--blue);
+  font-weight: 500;
+}
+.dg-files a svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* 打印：只打印报告（与下载的 HTML 同一份内容） */
+.dg-print {
+  display: none;
+}
+@media print {
+  body:has(.dg-print) #root > header,
+  body:has(.dg-print) .toast,
+  body:has(.dg-print) .wrap > :not(.dg-print) {
+    display: none !important;
+  }
+  body:has(.dg-print),
+  html:has(.dg-print) {
+    background: #fff !important;
+  }
+  body:has(.dg-print) .wrap {
+    width: 100% !important;
+  }
+  .dg-print {
+    display: block !important;
+  }
+}
+
+@media (max-width: 980px) {
+  .work.dg-work {
+    grid-template-columns: 1fr;
+  }
+  .work.dg-work > .panel {
+    height: 640px;
+  }
+  .dg-pick,
+  .dg-notes3,
+  .dg-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* =====================================================================
+   模型接入后的新部件：访谈步骤条、出题来源、企业画像、报告分节生成
+   ===================================================================== */
+
+/* ---------- 访谈：8 个主题的步骤条（追问显示为小圆点） ---------- */
+.dg-stepbar {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 7px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+}
+.dg-stepbar i {
+  position: relative;
+  height: 4px;
+  border-radius: 4px;
+  background: #e3ebfb;
+  overflow: hidden;
+}
+.dg-stepbar i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ai-grad);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--ease-out);
+}
+.dg-stepbar i.ok::before {
+  transform: scaleX(1);
+}
+.dg-stepbar i.cur::before {
+  transform: scaleX(0.45);
+  animation: dg-cur 1.6s ease-in-out infinite;
+}
+@keyframes dg-cur {
+  50% {
+    transform: scaleX(0.75);
+  }
+}
+.dg-stepbar i b {
+  position: absolute;
+  top: 0;
+  right: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #f0a400;
+  z-index: 1;
+}
+.dg-stepbar i b + b {
+  right: 8px;
+}
+.dg-botbar.botbar {
+  padding-bottom: 22px;
+}
+
+/* 出题来源：SAIG 现场写的 / 固定问法 */
+.dg-src {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 8px;
+  padding: 0 7px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 19px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.dg-src svg {
+  width: 11px;
+  height: 11px;
+}
+.dg-src.ai {
+  color: #4b4fd6;
+  background: linear-gradient(110deg, #eef2ff, #f3ecff);
+}
+.dg-src.rule {
+  color: #8a5a00;
+  background: #fff4dc;
+  white-space: normal;
+}
+.dg-qn.clar {
+  width: auto;
+  padding: 0 6px;
+  background: #fff1d6;
+  color: #a05f00;
+  font: 700 11.5px/20px "PingFang SC", sans-serif;
+}
+.dg-wait {
+  margin-left: 43px;
+}
+.dg-wait .ai-thinking.compact {
+  padding: 8px 14px;
+  border-radius: 14px;
+}
+.dg-wait .ai-thinking.compact b {
+  font-size: 13.5px;
+}
+.dg-current .stream-text {
+  font-weight: 600;
+}
+.dg-editing .bubble > div {
+  box-shadow: 0 0 0 2px #f6c35a inset;
+}
+.dg-busy {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  font-size: 13.5px;
+  color: #4b5fd0;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #eef2ff 0%, #e2e9ff 40%, #eef2ff 80%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+.dg-busy svg {
+  width: 16px;
+  height: 16px;
+  animation: spin 1.1s linear infinite;
+}
+.dg-edit:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- 右：企业画像 ---------- */
+.dg-ring {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  margin-right: 14px;
+}
+.dg-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.dg-ring circle {
+  fill: none;
+  stroke-width: 6;
+}
+.dg-ring .bg {
+  stroke: #ffffffb0;
+}
+.dg-ring .fg {
+  stroke: #2468f6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.8s var(--ease-out);
+  filter: drop-shadow(0 2px 4px #2468f655);
+}
+.dg-ring span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 600 12px/1 Arial, sans-serif;
+  color: #4b6390;
+}
+.dg-ring span b {
+  font-size: 19px;
+  color: var(--blue);
+}
+.dg-ring span {
+  grid-auto-flow: column;
+  align-content: center;
+  justify-content: center;
+  gap: 1px;
+}
+.dg-prof {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: none;
+}
+.dg-pf {
+  min-width: 0;
+  padding: 9px 12px 10px;
+  border-radius: 12px;
+  background: #f6f9ff;
+  border: 1px solid transparent;
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease;
+}
+.dg-pf:nth-child(1),
+.dg-pf:nth-child(2),
+.dg-pf:nth-child(7) {
+  grid-column: span 2;
+}
+.dg-pf.has {
+  background: #fff;
+  border-color: #dbe7fb;
+}
+.dg-pf h5 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #4b6390;
+  margin: 0 0 5px;
+}
+.dg-pf h5 svg {
+  width: 14px;
+  height: 14px;
+  color: #7f97c3;
+}
+.dg-pf.has h5 svg {
+  color: var(--blue);
+}
+.dg-pfe {
+  font-size: 12.5px;
+  color: #a3b2cc;
+}
+.dg-pfv {
+  animation: dg-fresh 0.7s var(--ease-spring) both;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.dg-pfv p {
+  margin: 0;
+}
+@keyframes dg-fresh {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+    filter: blur(2px);
+  }
+  60% {
+    filter: none;
+  }
+}
+.dg-pchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.dg-pchips span {
+  padding: 1px 9px;
+  border-radius: 99px;
+  background: #eaf2ff;
+  color: #2c5fb8;
+  font-size: 12.5px;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.dg-pchips span.warn {
+  background: #fff3df;
+  color: #93600b;
+}
+.dg-pains {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 3px;
+}
+.dg-pains b {
+  font-weight: 600;
+  margin-right: 6px;
+}
+.dg-pains q,
+.dg-statusgrid q,
+.dg-why q {
+  color: #5d6f8f;
+  font-size: 12.5px;
+}
+.dg-pains q::before,
+.dg-statusgrid q::before,
+.dg-why q::before {
+  content: "「";
+}
+.dg-pains q::after,
+.dg-statusgrid q::after,
+.dg-why q::after {
+  content: "」";
+}
+
+/* ---------- 右：报告分节生成 ---------- */
+.dg-gen.panel {
+  display: flex;
+  flex-direction: column;
+}
+.dg-gen > .sect .ai-badge {
+  font-variant-numeric: tabular-nums;
+}
+.dg-steps {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin: 4px 0 14px;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.dg-steps li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 7px 8px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: #8a9ab5;
+  background: #f4f7fd;
+  transition:
+    background 0.4s ease,
+    color 0.4s ease;
+}
+.dg-steps li svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+.dg-steps li.run {
+  color: #3651c9;
+  background: linear-gradient(90deg, #eef2ff 0%, #dfe7ff 40%, #eef2ff 80%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+.dg-steps li.run svg {
+  animation: spin 1.1s linear infinite;
+}
+.dg-steps li.ok {
+  color: #08835f;
+  background: #e8f8f1;
+}
+.dg-steps li.ok svg {
+  animation: pop-in 0.45s var(--ease-spring) both;
+}
+.dg-gbody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-right: 4px;
+}
+.dg-gsum {
+  display: grid;
+  gap: 10px;
+}
+.dg-sumcard {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: linear-gradient(110deg, #f1f6ff, #f4f0ff);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #1d3566;
+}
+.dg-sumcard svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: #6b5cff;
+  margin-top: 3px;
+}
+.dg-sumcard p {
+  margin: 0;
+}
+.dg-sumcard.rule {
+  background: #fff7e6;
+  color: #8a5a00;
+  font-weight: 500;
+  font-size: 13.5px;
+}
+.dg-gitems {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.dg-gitems > div {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: #f6f9ff;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.dg-gitems b {
+  font-size: 12.5px;
+  color: var(--blue);
+}
+.dg-gitems p {
+  margin: 2px 0 0;
+  color: #2b3d60;
+}
+.dg-gcards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.dg-gcard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  min-height: 150px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid #dde7f8;
+  background: #fff;
+}
+.dg-gcard.skel {
+  gap: 10px;
+  background: #fbfcff;
+}
+.dg-gcard.skel i,
+.dg-gtop i {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--blue);
+}
+.dg-gcard.in {
+  animation: dg-card-in 0.6s var(--ease-spring) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes dg-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotateX(18deg) scale(0.97);
+  }
+}
+.dg-gcard.ok {
+  border-color: #b9e6d3;
+}
+.dg-gtop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.dg-gtop svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--blue);
+}
+.dg-gtop b {
+  font-size: 14.5px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.dg-gcard > small {
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.dg-gnum {
+  margin-top: auto;
+  display: grid;
+  gap: 1px;
+}
+.dg-gnum strong {
+  font: 700 15.5px/1.3 Arial, "PingFang SC", sans-serif;
+  color: var(--blue);
+  white-space: nowrap;
+}
+.dg-gnum span {
+  font-size: 12px;
+  color: #5d6f8f;
+}
+.dg-gcard em {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-style: normal;
+  font-size: 12px;
+  color: #3651c9;
+}
+.dg-gcard em svg {
+  width: 13px;
+  height: 13px;
+  animation: spin 1.1s linear infinite;
+}
+.dg-gcard em.ok {
+  color: #08835f;
+}
+.dg-gcard em.ok svg {
+  animation: pop-in 0.4s var(--ease-spring) both;
+}
+.dg-gtotal {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #eef5ff;
+  font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+}
+.dg-gtotal strong {
+  font: 700 19px/1.2 Arial, "PingFang SC", sans-serif;
+  color: var(--blue);
+}
+.dg-gtotal small {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 12px;
+}
+.dg-gfoot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 1px solid #e8eefa;
+}
+.dg-gfoot small {
+  flex: 1;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* ---------- 报告：模型字段 ---------- */
+.dg-rtags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.dg-rtags .ai-badge.rule {
+  max-width: 330px;
+}
+.dg-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.dg-tab.rise > * {
+  animation-duration: 0.5s;
+}
+.dg-summary {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #f1f6ff, #f4f0ff);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #1d3566;
+}
+.dg-summary svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  color: #6b5cff;
+}
+.dg-statusgrid.ai > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.dg-statusgrid.ai q {
+  display: block;
+  margin-top: auto;
+  padding-top: 4px;
+  border-top: 1px dashed #dbe5f6;
+}
+.dg-ready {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.dg-ready > div {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e1e9f7;
+  background: #fff;
+  min-width: 0;
+}
+.dg-ready b {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+}
+.dg-ready em {
+  font-style: normal;
+  font-size: 12.5px;
+}
+.dg-ready i {
+  display: block;
+  height: 5px;
+  margin: 7px 0 6px;
+  border-radius: 5px;
+  background: #edf1f8;
+  overflow: hidden;
+}
+.dg-ready i span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  transform-origin: left;
+  animation: dg-meter 1s var(--ease-out) 0.2s both;
+}
+@keyframes dg-meter {
+  from {
+    transform: scaleX(0);
+  }
+}
+.dg-ready .lv0 em {
+  color: #08835f;
+}
+.dg-ready .lv0 i span {
+  width: 88%;
+  background: #19b47a;
+}
+.dg-ready .lv1 em {
+  color: #b7791f;
+}
+.dg-ready .lv1 i span {
+  width: 58%;
+  background: #f0a400;
+}
+.dg-ready .lv2 em {
+  color: #c2410c;
+}
+.dg-ready .lv2 i span {
+  width: 28%;
+  background: #ef6b4a;
+}
+.dg-ready small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.dg-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dg-facts > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #f3f7ff;
+  font-size: 12.5px;
+  color: #4b6390;
+}
+.dg-facts svg {
+  width: 14px;
+  height: 14px;
+  color: var(--blue);
+}
+.dg-facts b {
+  color: var(--ink, #152549);
+  font-size: 13.5px;
+}
+.dg-facts .tpl {
+  margin-left: auto;
+  background: none;
+  color: #8a9ab5;
+}
+.dg-why li q {
+  display: block;
+}
+.dg-w1 ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 14px;
+  counter-reset: w1;
+}
+.dg-w1 li {
+  position: relative;
+  padding-left: 26px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  counter-increment: w1;
+}
+.dg-w1 li::before {
+  content: counter(w1);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 19px;
+  height: 19px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  font: 700 11.5px/1 Arial, sans-serif;
+  color: #fff;
+  background: var(--ai-grad);
+}
+.dg-metrics {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+.dg-metrics li + li {
+  margin-top: 3px;
+}
+.dg-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.dg-who {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 13px;
+  color: #4b5fd0;
+}
+.dg-who svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.dg-eq .big {
+  font-size: 17px;
+}
+.dg-rows tr {
+  animation: rise-in 0.45s var(--ease-out) both;
+}
+.dg-rows tr:nth-child(2) { animation-delay: 30ms; }
+.dg-rows tr:nth-child(3) { animation-delay: 60ms; }
+.dg-rows tr:nth-child(4) { animation-delay: 90ms; }
+.dg-rows tr:nth-child(5) { animation-delay: 120ms; }
+.dg-rows tr:nth-child(6) { animation-delay: 150ms; }
+.dg-rows tr:nth-child(7) { animation-delay: 180ms; }
+.dg-rows tr:nth-child(8) { animation-delay: 210ms; }
+.dg-rows tr:nth-child(9) { animation-delay: 240ms; }
+.dg-rows tr:nth-child(n + 10) { animation-delay: 280ms; }
+.dg-formula tr.cx td:first-child {
+  color: #4b4fd6;
+}
+.dg-method {
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #f6f8fd;
+  border: 1px solid #e3e9f5;
+}
+.dg-method > svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: #8a5a00;
+}
+.dg-method.ai {
+  background: linear-gradient(110deg, #f3f6ff, #f6f1ff);
+  border-color: #dfe3fb;
+}
+.dg-method.ai > svg {
+  color: #6b5cff;
+}
+.dg-method b {
+  font-size: 14.5px;
+}
+.dg-method p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #4b5d80;
+}
+.dg-err {
+  color: #a05f00 !important;
+}
+/* 红线自检：生成后扫一遍的光带 */
+.dg-redcard.scan {
+  position: relative;
+  overflow: hidden;
+}
+.dg-redcard.scan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, #ffffffb3 48%, transparent 66%);
+  transform: translateX(-110%);
+  animation: dg-scan 1.3s var(--ease-out) 0.25s both;
+  pointer-events: none;
+}
+@keyframes dg-scan {
+  to {
+    transform: translateX(110%);
+  }
+}
+.dg-route button,
+.dg-sug {
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+.dg-route button:hover,
+.dg-sug:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px #2869e61c;
+}
+.dg-stats > div {
+  animation: pop-in 0.5s var(--ease-spring) both;
+}
+.dg-stats > div:nth-child(2) { animation-delay: 60ms; }
+.dg-stats > div:nth-child(3) { animation-delay: 120ms; }
+.dg-stats > div:nth-child(4) { animation-delay: 180ms; }

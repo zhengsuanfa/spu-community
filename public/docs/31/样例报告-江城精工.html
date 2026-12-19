@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>江城精工 · 企业 AI 转型快速诊断报告</title>
+<style>body{margin:0;background:#eef3fb}@media print{body{background:#fff}}
+.dg-doc{--ink:#152549;--muted:#5d6f8f;--blue:#2468f6;--line:#dfe7f6;--wash:#f3f7ff;--green:#0b8a63;
+  color:var(--ink);font:14px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;max-width:900px;margin:0 auto;padding:36px 40px 48px;background:#fff}
+.dg-doc *{box-sizing:border-box}
+.dg-doc h1,.dg-doc h2,.dg-doc h3,.dg-doc p{margin:0}
+.dg-doc .d-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:18px;border-bottom:3px solid var(--blue)}
+.dg-doc .d-kicker{color:var(--blue);font-weight:600;font-size:13px;letter-spacing:.08em}
+.dg-doc h1{font-size:30px;line-height:1.3;margin:4px 0 6px;letter-spacing:-.02em}
+.dg-doc .d-meta{color:var(--muted);font-size:13px}
+.dg-doc .d-badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.dg-doc .d-badge{display:inline-block;border-radius:30px;padding:3px 12px;font-size:12.5px;font-weight:600;background:#e9f1ff;color:#2c65db;white-space:nowrap}
+.dg-doc .d-badge.ok{background:#dff8ef;color:var(--green)}
+.dg-doc .d-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+.dg-doc .d-stat{background:var(--wash);border-radius:12px;padding:10px 14px}
+.dg-doc .d-stat small{display:block;color:var(--muted);font-size:12px}
+.dg-doc .d-stat b{font:600 17px/1.4 Arial,"PingFang SC",sans-serif;color:var(--ink)}
+.dg-doc h2{font-size:19px;margin:28px 0 12px;padding-left:12px;border-left:4px solid var(--blue);line-height:1.3}
+.dg-doc h2 small{font-size:12.5px;color:var(--muted);font-weight:400;margin-left:8px}
+.dg-doc table{width:100%;border-collapse:collapse;font-size:13px}
+.dg-doc th,.dg-doc td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.dg-doc th{background:#f2f6fe;color:#4a5f84;font-weight:600;white-space:nowrap}
+.dg-doc .d-status th{width:120px}
+.dg-doc .d-sug{border:1px solid var(--line);border-radius:14px;margin:0 0 16px;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+.dg-doc .d-sug .d-head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(110deg,#eef5ff,#e2edff);padding:12px 16px}
+.dg-doc .d-sug h3{font-size:17px}
+.dg-doc .d-sug .d-head span{font-size:12.5px;color:#36507c;white-space:nowrap}
+.dg-doc .d-sug .d-why{padding:10px 16px;background:#fbfcff;border-bottom:1px solid var(--line);font-size:13px;color:#36507c}
+.dg-doc .d-sug table th{width:104px;background:#fafcff}
+.dg-doc .d-sug table{border-style:hidden}
+.dg-doc .d-sug ol{margin:0;padding-left:0;list-style:none}
+.dg-doc .d-sug li b{color:var(--blue);margin-right:6px;font-weight:600}
+.dg-doc .d-num{font-family:Arial,sans-serif;white-space:nowrap;text-align:right}
+.dg-doc .d-num small{display:block;color:var(--muted);font-size:11px}
+.dg-doc .d-formula td:first-child{white-space:nowrap}
+.dg-doc .d-formula tr.d-sum td{font-weight:700;background:#f6f9ff}
+.dg-doc .d-formula tr.d-price td{font-weight:700;color:var(--blue)}
+.dg-doc .d-eq{margin:12px 0;padding:12px 16px;border-radius:12px;background:#eef5ff;font-size:15px}
+.dg-doc .d-eq b{color:var(--blue);font-family:Arial,"PingFang SC",sans-serif}
+.dg-doc ul{margin:6px 0 0;padding-left:20px}
+.dg-doc li{margin:3px 0}
+.dg-doc .d-fit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.dg-doc .d-fit div{background:var(--wash);border-radius:12px;padding:10px 14px;font-size:13px}
+.dg-doc .d-fit b{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.dg-doc .d-red{border:1px solid #bfe9d8;background:#f2fcf8;border-radius:14px;padding:14px 18px;break-inside:avoid}
+.dg-doc .d-red h3{color:var(--green);font-size:16px;margin-bottom:4px}
+.dg-doc .d-red.bad{border-color:#f3c1bd;background:#fff5f4}
+.dg-doc .d-red.bad h3{color:#c0392b}
+.dg-doc .d-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.dg-doc .d-foot b{color:var(--ink)}
+.dg-doc .d-badge.ai{background:linear-gradient(110deg,#2468f6,#7b5cff 60%,#19b6d2);color:#fff}
+.dg-doc .d-summary{margin:0 0 12px;padding:12px 16px;border-radius:12px;background:linear-gradient(110deg,#f1f6ff,#f4f0ff);font-size:14.5px;font-weight:600;color:#1d3566}
+.dg-doc .d-q{display:block;margin-top:3px;color:#5d6f8f;font-size:12.5px}
+.dg-doc .d-q::before{content:"原话：";color:#2468f6}
+.dg-doc .d-ready{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.dg-doc .d-ready div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px}
+.dg-doc .d-ready b{display:block;font-size:13px}
+.dg-doc .d-ready em{font-style:normal;font-weight:700;margin-left:6px}
+.dg-doc .d-ready .l0{color:var(--green)}.dg-doc .d-ready .l1{color:#b7791f}.dg-doc .d-ready .l2{color:#c0392b}
+.dg-doc .d-tpl{font-size:12px;color:#5d6f8f;font-weight:400;margin-left:8px}
+.dg-doc .d-gen{color:var(--muted)}
+.dg-doc .d-method{margin-top:14px;padding:12px 16px;border-radius:12px;background:#f6f8fd;font-size:13px}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  .dg-doc{padding:0;max-width:none;font-size:12.5px}
+  .dg-doc h2{break-after:avoid;page-break-after:avoid}
+  .dg-doc table,.dg-doc .d-red,.dg-doc .d-fit{break-inside:avoid;page-break-inside:avoid}
+  .dg-doc .d-sug .d-head,.dg-doc .d-stat,.dg-doc .d-eq,.dg-doc th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}</style></head>
+<body>
+<article class="dg-doc">
+  <div class="d-top">
+    <div>
+      <div class="d-kicker">企业 AI 转型快速诊断报告</div>
+      <h1>江城精工</h1>
+      <p class="d-meta">制造加工 · 50–200 人 · 样例企业（虚构） · 生成于 <span class="d-gen">2026-12-18 19:07</span></p>
+      <p class="d-meta">样例企业：同一流程由 SAIG 访谈并生成后保存的快照，报告生成用时 30.5 秒</p>
+    </div>
+    <div class="d-badges">
+      <span class="d-badge ok">红线自检：未出现收益承诺 ✓</span>
+      <span class="d-badge ai">由 SAIG qwen4-max 生成；价格按公式计算</span>
+    </div>
+  </div>
+  <div class="d-stats">
+    <div class="d-stat"><small>建议试点</small><b>3 个智能体</b></div>
+    <div class="d-stat"><small>实施人天</small><b>23–35 人天</b></div>
+    <div class="d-stat"><small>价格区间</small><b>¥23,000–52,500</b></div>
+    <div class="d-stat"><small>工期（逐项试点）</small><b>11–14 周</b></div>
+  </div>
+
+  <h2>一、现状诊断<small>模型判断 + 受访者原话（原话已逐字核对）</small></h2>
+  <p class="d-summary">订单靠邮件手抄、库存交期分散易错，宜先切入邮件订单自动录入与校验。</p>
+  <table class="d-status"><tbody>
+    <tr><th>业务与流程</th><td>接单到发货四段清晰，但订单靠人工从邮件转抄表格，衔接断点多，自动化需先补这一段。<span class="d-q">「客户发邮件下单，业务员抄进 Excel 订单表」</span></td></tr><tr><th>关键痛点</th><td>日均三十多单手工录入，型号数量易错且缺料发现晚、交期难查，错误会向下游放大。<span class="d-q">「每天从邮件抄 30 多张订单，型号和数量偶尔抄错」</span></td></tr><tr><th>数据基础</th><td>订单在邮件、库存靠仓库每日更新表格、送货单仍纸质，数据分散无统一口径，需先归集。<span class="d-q">「库存是仓库每天更新的 Excel，送货单是纸质的」</span></td></tr><tr><th>系统现状</th><td>仅有记账财务与办公沟通工具，无ERP承载订单库存，AI需以表格邮件为接口轻量落地。<span class="d-q">「金蝶只用来记账，没有上 ERP」</span></td></tr><tr><th>人工把关与合规</th><td>报价合同签字、金额付款及订单提交均须人工确认，AI只做辅助录入，须保留复核留痕。<span class="d-q">「订单提交前由业务负责人核对」</span></td></tr><tr><th>预算与节奏</th><td>预算区间有限、期望三个月内上线，宜单点试点先跑通抄单，避免一次性大改造。</td></tr><tr><th>最想先解决</th><td>负责人明确以手工录入订单为第一优先，痛点集中、边界清楚，适合作为首个落地场景。<span class="d-q">「业务员每天花在抄单上的时间最多，想先把这一步理顺」</span></td></tr>
+  </tbody></table>
+  <div class="d-ready"><div><b>数据基础<em class="l1">一般</em></b>表格邮件可用，送货单仍纸质</div><div><b>流程标准化<em class="l1">一般</em></b>环节固定但靠人工转抄衔接</div><div><b>系统对接<em class="l2">薄弱</em></b>无ERP，仅财务与沟通工具</div><div><b>人员与合规<em class="l0">较好</em></b>负责人核对签字规则明确</div></div>
+
+  <h2>二、三个可落地的智能体建议<small>按试点顺序排列</small></h2>
+  
+  <section class="d-sug">
+    <div class="d-head"><h3>① 邮件订单整理助手<span class="d-tpl">模板：订单录入助手</span></h3><span>工期 4–5 周 · 8.5–13 人天 · ¥8,500–19,500</span></div>
+    <div class="d-why"><b>为什么推荐：</b>邮件订单自动成行，免去每天手抄30多张——原话「每天从邮件抄 30 多张订单，型号和数量偶尔抄错」；型号数量逐条列出待核对，先理顺最急的抄单——原话「业务员每天花在抄单上的时间最多」</div>
+    <table><tbody>
+      <tr><th>解决哪个环节</th><td>邮件订单抄录成标准订单行</td></tr>
+      <tr><th>做什么</th><td>读取客户订单邮件，抽取客户、品名型号、数量、交期、备注，生成标准订单行写入Excel订单表草稿，业务员核对后提交</td></tr>
+      <tr><th>输入 → 输出</th><td>输入：客户订单邮件正文及附件（PDF/Excel）、型号对照表<br>输出：Excel订单表草稿：客户、型号、数量、交期、备注及待确认标记</td></tr>
+      <tr><th>谁在用</th><td>业务员、业务负责人</td></tr>
+      <tr><th>接哪些系统</th><td>企业邮箱、Excel/共享订单表、企业微信/钉钉/飞书</td></tr>
+      <tr><th>用到的数据</th><td>历史订单表、客户名单、产品/型号对照表（来源：邮件、Excel/共享表格）</td></tr>
+      <tr><th>人工复核点</th><td>订单行提交前业务员逐条核对、业务负责人确认签字；报价、金额、付款一律人工确认，助手不自动提交或对外回复</td></tr>
+      <tr><th>第一周试点</th><td><ol><li><b>1.</b>顾问取近一周30封订单邮件做样本</li><li><b>2.</b>业务员提供订单表模板与型号对照清单</li><li><b>3.</b>跑通抽取，生成订单行草稿并标缺项</li><li><b>4.</b>业务员逐条核对，记录抄错漏项条数</li></ol></td></tr>
+      <tr><th>按周推进</th><td><ol><li><b>第 1 周</b>顾问取近一周30封订单邮件做样本；业务员提供订单表模板与型号对照清单；跑通抽取，生成订单行草稿并标缺项；业务员逐条核对，记录抄错漏项条数</li><li><b>第 2 周</b>扩到两个车间全部客户邮件，业务员每日核对，按错因补型号别名与模板</li><li><b>第 3–4 周</b>草稿自动推送企业微信群待办，负责人确认签字后提交，记录修改与转人工条数</li><li><b>第 5 周</b>汇总处理时长、修改条数、漏检条数与手工基线对照，固化模板与复核规则</li></ol></td></tr>
+      <tr><th>验收指标</th><td><ol><li><b>1.</b>单张订单从邮件到订单表草稿的处理时长：助手日志逐单记时，与试点前业务员手抄计时抽样对照</li><li><b>2.</b>人工复核修改条数：业务员在草稿上标注被改字段并按日汇总，与试点前一周手抄订单抽查错误条数对照</li><li><b>3.</b>漏检与转人工条数：每日登记未抽取或需人工重录的订单张数，与试点前每日全量手工录入张数对照</li></ol><small class="d-gen">只记录过程指标，不写目标数值或效果数字</small></td></tr>
+      <tr><th>风险与前提</th><td>邮件格式与型号写法不统一易抽错；须先统一型号对照表与订单表字段，缺项人工补录，不接金蝶</td></tr>
+      <tr><th>复杂度判定</th><td>较复杂：客户邮件格式不一，型号数量需人工复核（计入公式表「复杂度加项」）</td></tr>
+    </tbody></table>
+  </section>
+  <section class="d-sug">
+    <div class="d-head"><h3>② 备料缺料核对助手<span class="d-tpl">模板：库存核对助手</span></h3><span>工期 4–5 周 · 8.5–13 人天 · ¥8,500–19,500</span></div>
+    <div class="d-why"><b>为什么推荐：</b>上线前先对一遍库存与订单，缺料提前暴露——原话「缺料常常到上线生产时才发现」；每日库存表与订单自动比对，替代人工翻表核账——原话「库存是仓库每天更新的 Excel」</div>
+    <table><tbody>
+      <tr><th>解决哪个环节</th><td>上线前库存与缺料核对</td></tr>
+      <tr><th>做什么</th><td>每天把仓库库存表与当天订单/要货单按物料型号逐条比对，列出数量不足、账实不符的物料，生成补货与盘点待办清单。</td></tr>
+      <tr><th>输入 → 输出</th><td>输入：仓库每日库存Excel、业务员Excel订单表/要货单、纸质送货单录入数据<br>输出：缺料清单（型号、缺口数、受影响订单及交期）与补货、盘点待办表</td></tr>
+      <tr><th>谁在用</th><td>仓库管理员、生产排产员、业务员</td></tr>
+      <tr><th>接哪些系统</th><td>Excel/共享表格（库存表、订单表）、企业微信/钉钉/飞书推送</td></tr>
+      <tr><th>用到的数据</th><td>库存表、物料/商品编码、安全库存或效期信息（来源：Excel/共享表格、纸质单据）</td></tr>
+      <tr><th>人工复核点</th><td>清单只作提示；补货采购、金额与付款由仓管和业务负责人人工确认，报价合同仍按原流程签字后执行。</td></tr>
+      <tr><th>第一周试点</th><td><ol><li><b>1.</b>仓库导出近30天库存表与订单表作样本</li><li><b>2.</b>顾问选10个高频型号跑首轮缺料比对</li><li><b>3.</b>仓管逐条核对清单，标注误报与漏报</li><li><b>4.</b>纸质送货单当日录入共享表补账实差</li></ol></td></tr>
+      <tr><th>按周推进</th><td><ol><li><b>第 1 周</b>仓库导出近30天库存表与订单表作样本；顾问选10个高频型号跑首轮缺料比对；仓管逐条核对清单，标注误报与漏报；纸质送货单当日录入共享表补账实差</li><li><b>第 2 周</b>扩到两个车间全部在产订单，每早推送缺料清单到企业微信群，仓管回执</li><li><b>第 3–4 周</b>统一物料型号编码，接入排产交期，缺料按交期排序并生成补货、盘点待办</li><li><b>第 5 周</b>固化每日核对与回执流程，整理误报漏报记录，交接仓管自主运行</li></ol></td></tr>
+      <tr><th>验收指标</th><td><ol><li><b>1.</b>每日库存与订单核对耗时：仓管记录起止时间，与试点前手工核对工时记录对照</li><li><b>2.</b>人工复核修改条数：仓管在清单上标注的误报、漏报条数，与第一周样本核对结果对照</li><li><b>3.</b>上线才发现的缺料条数：车间每日登记，与试点前一个月停线待料台账对照</li></ol><small class="d-gen">只记录过程指标，不写目标数值或效果数字</small></td></tr>
+      <tr><th>风险与前提</th><td>依赖仓库每日更新库存表、纸质送货单及时录入；型号编码需先统一，无ERP时账实差需盘点校准。</td></tr>
+      <tr><th>复杂度判定</th><td>较复杂：纸质送货单待录入，账实易不符（计入公式表「复杂度加项」）</td></tr>
+    </tbody></table>
+  </section>
+  <section class="d-sug">
+    <div class="d-head"><h3>③ 交期跟进提醒助手<span class="d-tpl">模板：交付排期提醒助手</span></h3><span>工期 3–4 周 · 6–9 人天 · ¥6,000–13,500</span></div>
+    <div class="d-why"><b>为什么推荐：</b>客户催交期要翻多张表，改为每天按人推送交期清单——原话「客户催交期时要翻好几张表」；缺料与进度滞后提前提醒车间仓库，不再上线才暴露——原话「缺料常常到上线生产时才发现」</div>
+    <table><tbody>
+      <tr><th>解决哪个环节</th><td>排产交期跟进与催交提醒</td></tr>
+      <tr><th>做什么</th><td>每天读订单表、排产表、库存表，按业务员/车间/仓库生成待办清单，交期临近或进度滞后时推送提醒负责人</td></tr>
+      <tr><th>输入 → 输出</th><td>输入：Excel订单表、车间排产表、仓库每日库存Excel；纸质送货单人工补录<br>输出：按人按岗位的每日待办清单、交期临近与滞后提醒表（Excel＋企微消息）</td></tr>
+      <tr><th>谁在用</th><td>业务员、车间主管、仓库管理员、业务负责人</td></tr>
+      <tr><th>接哪些系统</th><td>Excel/共享表格、企业微信/钉钉/飞书；纸质送货单人工录入</td></tr>
+      <tr><th>用到的数据</th><td>交期/排期表、岗位与负责人名单（来源：Excel/共享表格、纸质单据）</td></tr>
+      <tr><th>人工复核点</th><td>提醒仅作参考，排产变更与对客交期承诺由业务负责人核对签字；报价、金额、付款一律人工确认，助手不直接发客户</td></tr>
+      <tr><th>第一周试点</th><td><ol><li><b>1.</b>业务员导出近30天订单表与排产表作样本</li><li><b>2.</b>车间主管标注10张已延期订单的真实进度</li><li><b>3.</b>仓库补录纸质送货单，统一库存表表头口径</li><li><b>4.</b>配置企微机器人，先向一个车间试推待办清单</li></ol></td></tr>
+      <tr><th>按周推进</th><td><ol><li><b>第 1 周</b>业务员导出近30天订单表与排产表作样本；车间主管标注10张已延期订单的真实进度；仓库补录纸质送货单，统一库存表表头口径；配置企微机器人，先向一个车间试推待办清单</li><li><b>第 2 周</b>两个车间全量试运行，每日推送待办，业务员登记漏提醒与误提醒条数</li><li><b>第 3–4 周</b>补入缺料与滞后判定规则，排产变更经负责人确认；固化每日推送与每周复盘</li></ol></td></tr>
+      <tr><th>验收指标</th><td><ol><li><b>1.</b>催交期答复时长：业务员按次记录客户问询到答复的起止时间，与试点前一周手工翻表记录对照</li><li><b>2.</b>人工复核修改条数：车间主管每日在待办清单标注改动的交期、数量条数，与第1周试运行记录对照</li><li><b>3.</b>漏检条数：每周汇总上线才发现缺料或已延期未提醒的订单数，与试点前一个月车间台账对照</li></ol><small class="d-gen">只记录过程指标，不写目标数值或效果数字</small></td></tr>
+      <tr><th>风险与前提</th><td>依赖Excel与纸质送货单及时更新，表头口径不一会误报；需固定更新时间与字段，缺料判定以仓库确认为准</td></tr>
+      <tr><th>复杂度判定</th><td>标准：排产分散多表，无ERP需人工维护（计入公式表「复杂度加项」）</td></tr>
+    </tbody></table>
+  </section>
+
+  <h2>三、工期和价格区间<small>单位：人天；可按下表逐格复算</small></h2>
+  <table class="d-formula">
+    <thead><tr><th>项目</th><th>① 邮件订单整理助手</th><th>② 备料缺料核对助手</th><th>③ 交期跟进提醒助手</th><th>合计</th></tr></thead>
+    <tbody>
+      <tr><td>需求梳理</td><td class="d-num">1–1.5</td><td class="d-num">1–1.5</td><td class="d-num">0.5–1</td><td class="d-num">2.5–4</td></tr><tr><td>数据接入与清洗</td><td class="d-num">1.5–3<small>1.5–2.5 ×1.1</small></td><td class="d-num">2–4<small>1.5–3 ×1.3</small></td><td class="d-num">1.5–2.5<small>1–2 ×1.3</small></td><td class="d-num">5–9.5</td></tr><tr><td>智能体配置与提示词</td><td class="d-num">2–3</td><td class="d-num">1.5–2.5</td><td class="d-num">1.5–2</td><td class="d-num">5–7.5</td></tr><tr><td>测试与人工复核流程</td><td class="d-num">1.5–2.5</td><td class="d-num">1.5–2</td><td class="d-num">1–1.5</td><td class="d-num">4–6</td></tr><tr><td>培训上线</td><td class="d-num">0.5–1</td><td class="d-num">0.5–1</td><td class="d-num">0.5–1</td><td class="d-num">1.5–3</td></tr><tr><td>系统集成</td><td class="d-num">0</td><td class="d-num">0</td><td class="d-num">0</td><td class="d-num">0</td></tr><tr><td>合规要求</td><td class="d-num">0</td><td class="d-num">0</td><td class="d-num">0</td><td class="d-num">0</td></tr><tr><td>人数规模（培训）</td><td class="d-num">1</td><td class="d-num">1</td><td class="d-num">1</td><td class="d-num">3</td></tr><tr><td>复杂度加项</td><td class="d-num">1</td><td class="d-num">1</td><td class="d-num">0</td><td class="d-num">2</td></tr>
+      
+      <tr class="d-sum"><td>小计（人天）</td><td class="d-num">8.5–13</td><td class="d-num">8.5–13</td><td class="d-num">6–9</td><td class="d-num">23–35</td></tr>
+      <tr class="d-price"><td>价格区间</td><td class="d-num">¥8,500–19,500</td><td class="d-num">¥8,500–19,500</td><td class="d-num">¥6,000–13,500</td><td class="d-num">¥23,000–52,500</td></tr>
+      <tr><td>工期（周）</td><td class="d-num">4–5</td><td class="d-num">4–5</td><td class="d-num">3–4</td><td class="d-num">11–14</td></tr>
+    </tbody>
+  </table>
+  <p class="d-eq">合计 <b>23–35</b> 人天 × 单价 <b>1,000–1,500</b> 元/人天（示例参考价）＝ <b>¥23,000–52,500</b></p>
+  <table><tbody>
+    <tr><th>① 系数与加项</th><td>数据接入与清洗：邮件、Excel/共享表格，取最高系数 ×1.1（邮件）<br>系统集成：对接 1 个系统：企业微信/钉钉/飞书；含在数据接入中<br>合规要求：未涉及<br>人数规模（培训）：50–200 人 +1<br>复杂度加项：SAIG 判定「较复杂」：客户邮件格式不一，型号数量需人工复核 +1</td></tr><tr><th>② 系数与加项</th><td>数据接入与清洗：Excel/共享表格、纸质单据，取最高系数 ×1.3（纸质单据）<br>系统集成：对接 1 个系统：企业微信/钉钉/飞书；含在数据接入中<br>合规要求：未涉及<br>人数规模（培训）：50–200 人 +1<br>复杂度加项：SAIG 判定「较复杂」：纸质送货单待录入，账实易不符 +1</td></tr><tr><th>③ 系数与加项</th><td>数据接入与清洗：Excel/共享表格、纸质单据，取最高系数 ×1.3（纸质单据）<br>系统集成：对接 1 个系统：企业微信/钉钉/飞书；含在数据接入中<br>合规要求：未涉及<br>人数规模（培训）：50–200 人 +1<br>复杂度加项：SAIG 判定「标准」：排产分散多表，无ERP需人工维护 +0</td></tr>
+  </tbody></table>
+  <div class="d-fit"><div><b>与预算对照</b>三项合计上限 ¥52,500，在预算「3–8 万」以内。</div><div><b>与期望上线时间对照</b>期望「1–3 个月」内可先完成第 1 项（4–5 周），其余两项顺延。</div></div>
+  <p><b>计算依据</b></p>
+  <ul><li>人天单价：按 1 名实施工程师 1,000–1,500 元/人天估算（示例参考价，不含第三方软件授权费）。价格下限 = 人天下限 × 1,000，价格上限 = 人天上限 × 1,500。</li><li>五个阶段：需求梳理、数据接入与清洗、智能体配置与提示词、测试与人工复核流程、培训上线，各自的基础人天来自模板库。</li><li>数据源系数只乘在「数据接入与清洗」上，取该智能体用到的数据里最高的一档：Excel/共享表格 ×1.0，邮件 ×1.1，网店/平台后台、Word/PDF、企业微信/钉钉/飞书 ×1.2，微信聊天、纸质单据 ×1.3，ERP/进销存 ×1.5。结果按 0.5 人天取整。</li><li>系统集成：第 1 个需要对接的系统含在数据接入里，每多 1 个 +2 人天。</li><li>合规要求：涉及个人信息 +1 人天、涉及健康/处方信息 +2 人天（只加在会接触个人信息的智能体上），有行业监管要求每项智能体 +1 人天；需要本地部署时另加项目公共项 3–5 人天。</li><li>人数规模（培训）：10 人以内 +0，10–50 人 +0.5，50–200 人 +1，200 人以上 +2 人天。</li><li>复杂度加项：SAIG 模型按访谈内容判定每个智能体的实施复杂度（标准 +0 / 较复杂 +1 / 复杂 +2 人天），判定理由写在表下；规则版本一律按标准 +0。模型只给模板、数据来源、对接系统和复杂度，不直接给人天或价格。</li><li>工期：每个智能体 = ⌈人天 ÷ 4⌉ 周（1 名实施人员每周约 4 个有效人天）+ 1 周企业并行试用；三项按顺序推进时工期相加。</li></ul>
+
+  <h2>四、运行成本（每月估算）</h2>
+  <table>
+    <thead><tr><th>项目</th><th>每天调用（次）</th><th>每月调用（次）</th><th>每月费用（元）</th></tr></thead>
+    <tbody>
+      <tr><td>① 邮件订单整理助手 · 模型调用</td><td class="d-num">120</td><td class="d-num">2,640</td><td class="d-num">60–270</td></tr><tr><td>② 备料缺料核对助手 · 模型调用</td><td class="d-num">80</td><td class="d-num">1,760</td><td class="d-num">40–180</td></tr><tr><td>③ 交期跟进提醒助手 · 模型调用</td><td class="d-num">60</td><td class="d-num">1,320</td><td class="d-num">30–140</td></tr>
+      <tr><td>服务器 / 托管：轻量云服务器或现有电脑加定时任务</td><td class="d-num">—</td><td class="d-num">—</td><td class="d-num">100–300</td></tr>
+      <tr class="d-sum"><td><b>合计</b></td><td></td><td></td><td class="d-num"><b>约 230–890 元/月</b></td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:10px"><b>估算假设</b></p>
+  <ul><li>每月按 22 个工作日计算。</li><li>模型调用按每次 0.02–0.10 元估算（单次约 2–5 千字输入输出，按常见通用大模型接口价位粗估，以实际选用的模型价格为准）。</li><li>每天调用次数按人数档估算，见上表；月费用向上取整到 10 元。</li><li>服务器：轻量云服务器或现有电脑加定时任务，每月 100–300 元；需要本地部署时按设备电费与运维 300–600 元/月估算，设备采购另计。</li><li>不含 ERP、网店平台等第三方接口的授权或年费。</li></ul>
+
+  <h2>五、红线自检</h2>
+  <div class="d-red ">
+    <h3>红线自检：未出现收益承诺 ✓</h3>
+    <p>已用规则扫描报告全文，检查项：百分比形式的效益数字、倍数形式的效益数字、多久收回投入一类的表述、投资收益类指标、对效果打包票一类的措辞、节省多少钱、多少人、多少小时一类的数字。</p>
+    <p>访谈原话中没有出现效益期望数字。</p>
+    <p>模型输出已由服务端逐字段扫描：未发现收益承诺、百分比、倍数或报价，无需改写。</p>
+  </div>
+
+  <div class="d-foot">
+    <p><b>建议不构成收益承诺，效果以试点验证为准。工期和价格为估算区间，单价为示例参考价，实际以服务方报价为准。所有企业资料均为演示用虚构信息。</b></p>
+    <p>本报告由 SAIG 大模型 qwen4-max 根据访谈实时生成：模型主持访谈并抽取企业画像，写现状诊断、选定 3 个智能体并细化方案；人天、工期和价格由公式计算（模型只给模板、数据来源、对接系统和复杂度，不报价）；所有模型文字经服务端红线规则扫描。</p>
+  </div>
+</article>
+</body></html>

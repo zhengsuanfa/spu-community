@@ -1,0 +1,34 @@
+# systemd 示例：/etc/systemd/system/spu-community.service
+# 密钥放在服务器上的私密环境文件里（chmod 600，属主为运行账号），不要放进仓库或静态目录：
+#   /opt/spu-community/shared/.env
+#     SAIG_BASE_URL=https://llm.markyin.com/v1
+#     SAIG_MODEL=qwen4-max
+#     SAIG_API_KEY=sk-...
+#     SAIG_KEYCHAIN=off
+#     VOLC_TTS_API_KEY=...        # 火山引擎豆包语音（Seed-TTS 3.0）
+# 发布：在 /opt/spu-community/current 里 npm ci && npm run build，然后 systemctl restart spu-community
+[Unit]
+Description=SPU Community demo (pages + SAIG model API + Volcengine TTS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=spu
+Group=spu
+WorkingDirectory=/opt/spu-community/current
+EnvironmentFile=/opt/spu-community/shared/.env
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=5180
+ExecStart=/usr/bin/env node server/index.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,652 @@
+/* 全站动效：页面切换、内容依次浮现、按钮与卡片手感、对话气泡、弹窗、模型状态。
+   系统开启「减少动态效果」时全部关闭。各题页面可直接使用 .rise / .pop / .skeleton / .stream-text 等类。 */
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ai-grad: linear-gradient(110deg, #2468f6, #7b5cff 45%, #19b6d2);
+}
+
+/* ---------- 页面切换（支持 View Transitions 的浏览器用交叉淡入，其余用进入动画） ---------- */
+::view-transition-old(root) {
+  animation: vt-out 0.22s var(--ease-out) both;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.42s var(--ease-out) both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.995);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.page-enter {
+  animation: page-in 0.5s var(--ease-out) both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+/* ---------- 依次浮现：给容器加 .rise，子元素按顺序出现；或单个元素加 .pop ---------- */
+.rise > * {
+  animation: rise-in 0.55s var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+.rise > :nth-child(1) { --i: 0; }
+.rise > :nth-child(2) { --i: 1; }
+.rise > :nth-child(3) { --i: 2; }
+.rise > :nth-child(4) { --i: 3; }
+.rise > :nth-child(5) { --i: 4; }
+.rise > :nth-child(6) { --i: 5; }
+.rise > :nth-child(7) { --i: 6; }
+.rise > :nth-child(8) { --i: 7; }
+.rise > :nth-child(n + 9) { --i: 8; }
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.pop {
+  animation: pop-in 0.45s var(--ease-spring) both;
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+}
+.fade {
+  animation: fade-in 0.4s ease both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 页面标题区：插画轻轻漂浮 */
+.title .art,
+.stripe > .art {
+  animation: float-y 6s ease-in-out infinite;
+}
+@keyframes float-y {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.title h1 {
+  animation: rise-in 0.5s var(--ease-out) both;
+}
+.title p {
+  animation: rise-in 0.5s 0.08s var(--ease-out) both;
+}
+
+/* ---------- 按钮与卡片 ---------- */
+.btn {
+  transition:
+    transform 0.18s var(--ease-out),
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.btn:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+.btn:not(:disabled):active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.06s;
+}
+.btn.primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn.primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, #ffffff55 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out);
+  z-index: -1;
+  pointer-events: none;
+}
+.btn.primary:not(:disabled):hover::after {
+  transform: translateX(120%);
+}
+.lift {
+  transition:
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 34px #2869e622;
+}
+.portal {
+  transition:
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s ease;
+}
+.portal .art {
+  transition: transform 0.45s var(--ease-spring);
+}
+.portal:hover .art {
+  transform: scale(1.07) rotate(-2deg);
+}
+
+/* ---------- 对话气泡、弹窗、提示 ---------- */
+.thread .bubble {
+  animation: bubble-in 0.38s var(--ease-out) both;
+}
+.thread .bubble.mine {
+  animation-name: bubble-in-mine;
+}
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translate(-10px, 8px) scale(0.97);
+  }
+}
+@keyframes bubble-in-mine {
+  from {
+    opacity: 0;
+    transform: translate(10px, 8px) scale(0.97);
+  }
+}
+dialog[open] {
+  animation: dialog-in 0.34s var(--ease-spring) both;
+}
+dialog[open]::backdrop {
+  animation: fade-in 0.3s ease both;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+.toast {
+  animation: toast-in 0.42s var(--ease-spring) both;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.96);
+  }
+}
+
+/* ---------- 模型状态 ---------- */
+.ai-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #5b6b87;
+  background: #f1f4fa;
+  border: 1px solid #e3e9f5;
+}
+.ai-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #b3bfd3;
+}
+.ai-pill.on {
+  color: #1b4fd6;
+  background: linear-gradient(#fff, #fff) padding-box, var(--ai-grad) border-box;
+  border-color: transparent;
+}
+.ai-pill.on i {
+  background: #19b46b;
+  box-shadow: 0 0 0 0 #19b46b66;
+  animation: live-dot 2s ease-out infinite;
+}
+.ai-pill.off {
+  color: #8a5a00;
+  background: #fff7e6;
+  border-color: #ffe2a8;
+}
+.ai-pill.off i {
+  background: #f0a400;
+}
+@keyframes live-dot {
+  70% {
+    box-shadow: 0 0 0 7px #19b46b00;
+  }
+  100% {
+    box-shadow: 0 0 0 0 #19b46b00;
+  }
+}
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 1px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.ai-badge svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.ai-badge em {
+  font-style: normal;
+  font-weight: 500;
+  opacity: 0.72;
+}
+.ai-badge.ai {
+  color: #fff;
+  background: var(--ai-grad);
+  background-size: 200% 100%;
+  animation: badge-in 0.5s var(--ease-spring) both, grad-move 6s ease-in-out infinite;
+  box-shadow: 0 4px 12px #4b5cff33;
+}
+.ai-badge.rule {
+  color: #8a5a00;
+  background: #fff4dc;
+  border: 1px solid #ffe0a3;
+  white-space: normal;
+}
+.ai-badge.pending {
+  color: #3651c9;
+  background: linear-gradient(90deg, #eef2ff 0%, #dfe7ff 40%, #eef2ff 80%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+.ai-badge.pending svg {
+  animation: spin 1.2s linear infinite;
+}
+@keyframes badge-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+@keyframes grad-move {
+  50% {
+    background-position: 100% 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ai-thinking {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f6f8ff, #eef6ff);
+  border: 1px solid #e2e9fb;
+  animation: fade-in 0.3s ease both;
+}
+.ai-thinking.compact {
+  padding: 10px 14px;
+  gap: 12px;
+  display: inline-flex;
+}
+.ai-thinking .orb {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ai-grad);
+  box-shadow: 0 6px 18px #5b6cff44;
+  animation: orb-breathe 1.8s ease-in-out infinite;
+}
+.ai-thinking.compact .orb {
+  width: 24px;
+  height: 24px;
+}
+.ai-thinking .orb span {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid #6b7bff55;
+  animation: orb-ring 1.8s ease-out infinite;
+}
+.ai-thinking .orb span:nth-child(2) {
+  animation-delay: 0.6s;
+}
+.ai-thinking .orb span:nth-child(3) {
+  animation-delay: 1.2s;
+}
+@keyframes orb-breathe {
+  50% {
+    transform: scale(0.9);
+    filter: hue-rotate(25deg);
+  }
+}
+@keyframes orb-ring {
+  from {
+    transform: scale(0.7);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.ai-thinking .txt {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.ai-thinking b {
+  font-size: 15px;
+  background: var(--ai-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.skeleton {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #e4eaf8 0%, #f4f7ff 40%, #e4eaf8 80%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+.stream-text {
+  white-space: pre-wrap;
+}
+.stream-text.streaming::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: #2468f6;
+  animation: caret 0.9s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.count-up {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 生成完成时的一次性高亮 */
+.glow-once {
+  animation: glow-once 1.4s ease-out both;
+}
+@keyframes glow-once {
+  0% {
+    box-shadow: 0 0 0 0 #5b6cff55;
+  }
+  40% {
+    box-shadow: 0 0 0 8px #5b6cff22;
+  }
+  100% {
+    box-shadow: 0 0 0 0 #5b6cff00;
+  }
+}
+
+/* .calm：截图模式与减少动态效果 */
+.calm *,
+.calm *::before,
+.calm *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0ms !important;
+  transition-duration: 0.001ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- 首页：豚豚理解需求后的回应、问候入场 ---------- */
+.greeting .place,
+.greeting h1,
+.greeting > p,
+.greeting .ask,
+.greeting .quick {
+  animation: rise-in 0.6s var(--ease-out) both;
+}
+.greeting h1 { animation-delay: 0.06s; }
+.greeting > p { animation-delay: 0.12s; }
+.greeting .ask { animation-delay: 0.18s; }
+.greeting .quick { animation-delay: 0.26s; }
+.greeting h1 span:after {
+  transform-origin: left center;
+  animation: underline-in 0.7s 0.45s var(--ease-out) both;
+}
+@keyframes underline-in {
+  from {
+    transform: rotate(-4deg) scaleX(0);
+  }
+}
+.home-say {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-height: 46px;
+  margin-top: 14px;
+  padding: 6px 8px 6px 16px;
+  border-radius: 18px;
+  background: #ffffffc9;
+  border: 1px solid #fff;
+  box-shadow: var(--shadow);
+  font-size: 15px;
+  max-width: 100%;
+}
+.home-say .ai-thinking.compact {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.home-say__q {
+  color: #637493;
+  max-width: 340px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.home-say b {
+  color: #152549;
+  font-weight: 600;
+}
+
+/* ---------- 语音播报指示（火山引擎 Seed-TTS） ---------- */
+.tts-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #24508f;
+  background: #eef4ff;
+  border: 1px solid #d3e2fb;
+  max-width: 420px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.tts-badge svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.tts-badge.off {
+  color: #7a869a;
+  background: #f3f5f9;
+  border-color: #e3e7ee;
+}
+.tts-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22b573;
+  box-shadow: 0 0 0 3px #22b57322;
+}
+.tts-badge.off .tts-dot {
+  background: #a9b3c3;
+  box-shadow: none;
+}
+.tts-badge.loading {
+  color: #5a3fd6;
+  background: #f3efff;
+  border-color: #ddd3ff;
+}
+.tts-badge.playing {
+  color: #fff;
+  background: linear-gradient(90deg, #ff6a3d, #f5317f 55%, #8c3dff);
+  border-color: transparent;
+  box-shadow: 0 4px 14px #f5317f40;
+  padding-right: 4px;
+  animation: tts-in 0.3s ease-out;
+}
+.tts-badge.error {
+  color: #9a5a00;
+  background: #fff6e5;
+  border-color: #ffe0a3;
+  white-space: normal;
+  height: auto;
+  min-height: 26px;
+  padding: 3px 10px;
+  line-height: 1.35;
+}
+.tts-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.tts-bars b {
+  width: 2.5px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: bottom;
+  animation: tts-bar 0.9s ease-in-out infinite;
+}
+.tts-bars b:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.tts-bars b:nth-child(3) {
+  animation-delay: -0.6s;
+}
+.tts-bars b:nth-child(4) {
+  animation-delay: -0.15s;
+}
+.tts-stop {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 2px;
+  border: 0;
+  border-radius: 50%;
+  color: #f5317f;
+  background: #fff;
+  cursor: pointer;
+}
+.tts-stop svg {
+  width: 9px;
+  height: 9px;
+  fill: currentColor;
+}
+.tts-stop:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 1px;
+}
+@keyframes tts-bar {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes tts-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+.calm .tts-bars b {
+  animation: none;
+  transform: scaleY(0.7);
+}
+.tts-badge.loading svg {
+  animation: spin 1.1s linear infinite;
+}
+
+/* 内容旁的「朗读」按钮（火山语音） */
+.tts-btn .tts-spin {
+  animation: spin 1.1s linear infinite;
+}
+.tts-btn.on {
+  color: #fff !important;
+  border-color: transparent !important;
+  background: linear-gradient(90deg, #ff6a3d, #f5317f 55%, #8c3dff) !important;
+  box-shadow: 0 3px 10px #f5317f38;
+}
+.tts-btn.busy {
+  color: #5a3fd6 !important;
+  border-color: #ddd3ff !important;
+  background: #f3efff !important;
+}
+.tts-btn.err {
+  color: #9a5a00 !important;
+  border-color: #ffe0a3 !important;
+  background: #fff6e5 !important;
+}
+.tts-btn .tts-bars {
+  height: 11px;
+}

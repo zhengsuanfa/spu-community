@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>汉口花房 · 企业 AI 转型快速诊断报告</title>
+<style>body{margin:0;background:#eef3fb}@media print{body{background:#fff}}
+.dg-doc{--ink:#152549;--muted:#5d6f8f;--blue:#2468f6;--line:#dfe7f6;--wash:#f3f7ff;--green:#0b8a63;
+  color:var(--ink);font:14px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;max-width:900px;margin:0 auto;padding:36px 40px 48px;background:#fff}
+.dg-doc *{box-sizing:border-box}
+.dg-doc h1,.dg-doc h2,.dg-doc h3,.dg-doc p{margin:0}
+.dg-doc .d-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:18px;border-bottom:3px solid var(--blue)}
+.dg-doc .d-kicker{color:var(--blue);font-weight:600;font-size:13px;letter-spacing:.08em}
+.dg-doc h1{font-size:30px;line-height:1.3;margin:4px 0 6px;letter-spacing:-.02em}
+.dg-doc .d-meta{color:var(--muted);font-size:13px}
+.dg-doc .d-badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none}
+.dg-doc .d-badge{display:inline-block;border-radius:30px;padding:3px 12px;font-size:12.5px;font-weight:600;background:#e9f1ff;color:#2c65db;white-space:nowrap}
+.dg-doc .d-badge.ok{background:#dff8ef;color:var(--green)}
+.dg-doc .d-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+.dg-doc .d-stat{background:var(--wash);border-radius:12px;padding:10px 14px}
+.dg-doc .d-stat small{display:block;color:var(--muted);font-size:12px}
+.dg-doc .d-stat b{font:600 17px/1.4 Arial,"PingFang SC",sans-serif;color:var(--ink)}
+.dg-doc h2{font-size:19px;margin:28px 0 12px;padding-left:12px;border-left:4px solid var(--blue);line-height:1.3}
+.dg-doc h2 small{font-size:12.5px;color:var(--muted);font-weight:400;margin-left:8px}
+.dg-doc table{width:100%;border-collapse:collapse;font-size:13px}
+.dg-doc th,.dg-doc td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+.dg-doc th{background:#f2f6fe;color:#4a5f84;font-weight:600;white-space:nowrap}
+.dg-doc .d-status th{width:120px}
+.dg-doc .d-sug{border:1px solid var(--line);border-radius:14px;margin:0 0 16px;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+.dg-doc .d-sug .d-head{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(110deg,#eef5ff,#e2edff);padding:12px 16px}
+.dg-doc .d-sug h3{font-size:17px}
+.dg-doc .d-sug .d-head span{font-size:12.5px;color:#36507c;white-space:nowrap}
+.dg-doc .d-sug .d-why{padding:10px 16px;background:#fbfcff;border-bottom:1px solid var(--line);font-size:13px;color:#36507c}
+.dg-doc .d-sug table th{width:104px;background:#fafcff}
+.dg-doc .d-sug table{border-style:hidden}
+.dg-doc .d-sug ol{margin:0;padding-left:0;list-style:none}
+.dg-doc .d-sug li b{color:var(--blue);margin-right:6px;font-weight:600}
+.dg-doc .d-num{font-family:Arial,sans-serif;white-space:nowrap;text-align:right}
+.dg-doc .d-num small{display:block;color:var(--muted);font-size:11px}
+.dg-doc .d-formula td:first-child{white-space:nowrap}
+.dg-doc .d-formula tr.d-sum td{font-weight:700;background:#f6f9ff}
+.dg-doc .d-formula tr.d-price td{font-weight:700;color:var(--blue)}
+.dg-doc .d-eq{margin:12px 0;padding:12px 16px;border-radius:12px;background:#eef5ff;font-size:15px}
+.dg-doc .d-eq b{color:var(--blue);font-family:Arial,"PingFang SC",sans-serif}
+.dg-doc ul{margin:6px 0 0;padding-left:20px}
+.dg-doc li{margin:3px 0}
+.dg-doc .d-fit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.dg-doc .d-fit div{background:var(--wash);border-radius:12px;padding:10px 14px;font-size:13px}
+.dg-doc .d-fit b{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.dg-doc .d-red{border:1px solid #bfe9d8;background:#f2fcf8;border-radius:14px;padding:14px 18px;break-inside:avoid}
+.dg-doc .d-red h3{color:var(--green);font-size:16px;margin-bottom:4px}
+.dg-doc .d-red.bad{border-color:#f3c1bd;background:#fff5f4}
+.dg-doc .d-red.bad h3{color:#c0392b}
+.dg-doc .d-foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+.dg-doc .d-foot b{color:var(--ink)}
+.dg-doc .d-badge.ai{background:linear-gradient(110deg,#2468f6,#7b5cff 60%,#19b6d2);color:#fff}
+.dg-doc .d-summary{margin:0 0 12px;padding:12px 16px;border-radius:12px;background:linear-gradient(110deg,#f1f6ff,#f4f0ff);font-size:14.5px;font-weight:600;color:#1d3566}
+.dg-doc .d-q{display:block;margin-top:3px;color:#5d6f8f;font-size:12.5px}
+.dg-doc .d-q::before{content:"原话：";color:#2468f6}
+.dg-doc .d-ready{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.dg-doc .d-ready div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px}
+.dg-doc .d-ready b{display:block;font-size:13px}
+.dg-doc .d-ready em{font-style:normal;font-weight:700;margin-left:6px}
+.dg-doc .d-ready .l0{color:var(--green)}.dg-doc .d-ready .l1{color:#b7791f}.dg-doc .d-ready .l2{color:#c0392b}
+.dg-doc .d-tpl{font-size:12px;color:#5d6f8f;font-weight:400;margin-left:8px}
+.dg-doc .d-gen{color:var(--muted)}
+.dg-doc .d-method{margin-top:14px;padding:12px 16px;border-radius:12px;background:#f6f8fd;font-size:13px}
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  .dg-doc{padding:0;max-width:none;font-size:12.5px}
+  .dg-doc h2{break-after:avoid;page-break-after:avoid}
+  .dg-doc table,.dg-doc .d-red,.dg-doc .d-fit{break-inside:avoid;page-break-inside:avoid}
+  .dg-doc .d-sug .d-head,.dg-doc .d-stat,.dg-doc .d-eq,.dg-doc th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}</style></head>
+<body>
+<article class="dg-doc">
+  <div class="d-top">
+    <div>
+      <div class="d-kicker">企业 AI 转型快速诊断报告</div>
+      <h1>汉口花房</h1>
+      <p class="d-meta">零售门店 · 10 人以内 · 样例企业（虚构） · 生成于 <span class="d-gen">2026-12-18 19:15</span></p>
+      <p class="d-meta">样例企业：同一流程由 SAIG 访谈并生成后保存的快照，报告生成用时 27.0 秒</p>
+    </div>
+    <div class="d-badges">
+      <span class="d-badge ok">红线自检：未出现收益承诺 ✓</span>
+      <span class="d-badge ai">由 SAIG qwen4-max 生成；价格按公式计算</span>
+    </div>
+  </div>
+  <div class="d-stats">
+    <div class="d-stat"><small>建议试点</small><b>3 个智能体</b></div>
+    <div class="d-stat"><small>实施人天</small><b>24.5–38 人天</b></div>
+    <div class="d-stat"><small>价格区间</small><b>¥24,500–57,000</b></div>
+    <div class="d-stat"><small>工期（逐项试点）</small><b>10–14 周</b></div>
+  </div>
+
+  <h2>一、现状诊断<small>模型判断 + 受访者原话（原话已逐字核对）</small></h2>
+  <p class="d-summary">订单散在微信靠手工录入、库存靠手盘，宜先从聊天订单结构化切入。</p>
+  <table class="d-status"><tbody>
+    <tr><th>业务与流程</th><td>接单到配送五环节均由店长一人串起，流程短但无书面标准，AI宜嵌在接单环节。<span class="d-q">「顾客在微信下单订花，店长每天早上盘点花材，下午集中配送」</span></td></tr><tr><th>关键痛点</th><td>微信订单要素靠反复追问、再手工录入，信息缺项多，自动抽取需先固定必填字段。<span class="d-q">「订花信息散在微信聊天里，要反复问顾客送达时间和贺卡内容」</span></td></tr><tr><th>数据基础</th><td>订单散在聊天与美团后台，仅花材有库存表，缺统一订单台账，训练与校验样本不足。<span class="d-q">「订单在微信聊天里，花材有一张库存表，美团上也有订单」</span></td></tr><tr><th>系统现状</th><td>只有美团外卖后台，微信与Excel无系统承载，落地需靠表格或轻工具中转，不宜重改造。<span class="d-q">「只用美团外卖后台」</span></td></tr><tr><th>人工把关与合规</th><td>收花人电话地址属个人信息且不得外传，AI处理须脱敏、限定可见范围并由店长复核。<span class="d-q">「收花人的电话和地址不能外传」</span></td></tr><tr><th>预算与节奏</th><td>预算区间有限、要求一个月内可用，只够做单点场景，需砍掉库存与配送同步改造。</td></tr><tr><th>最想先解决</th><td>店长明确先解决手工录入，节日高峰前把聊天订单理清，切入点清晰、验收标准易定。<span class="d-q">「节日前订单最多，想先把聊天里的订单理清楚」</span></td></tr>
+  </tbody></table>
+  <div class="d-ready"><div><b>数据基础<em class="l2">薄弱</em></b>订单无台账，仅一张库存表</div><div><b>流程标准化<em class="l1">一般</em></b>环节固定但要素靠口头追问</div><div><b>系统对接<em class="l2">薄弱</em></b>仅美团后台，微信无接口</div><div><b>人员与合规<em class="l1">一般</em></b>店长一人把关，隐私红线明确</div></div>
+
+  <h2>二、三个可落地的智能体建议<small>按试点顺序排列</small></h2>
+  
+  <section class="d-sug">
+    <div class="d-head"><h3>① 花房订单整理助手<span class="d-tpl">模板：订单录入助手</span></h3><span>工期 4–5 周 · 9–13.5 人天 · ¥9,000–20,250</span></div>
+    <div class="d-why"><b>为什么推荐：</b>微信与美团订单自动成行，替代逐条手工录入——原话「节日前订单最多，想先把聊天里的订单理清楚」；送达时间、贺卡缺项自动标出，少反复追问顾客——原话「订花信息散在微信聊天里，要反复问顾客送达时间和贺卡内容」</div>
+    <table><tbody>
+      <tr><th>解决哪个环节</th><td>微信与美团订单录入</td></tr>
+      <tr><th>做什么</th><td>把微信聊天和美团后台订单整理成标准订单行：客户、花品、数量、送达时间、贺卡、备注，写入订单表草稿待店长核对</td></tr>
+      <tr><th>输入 → 输出</th><td>输入：微信订花聊天导出记录、美团后台订单导出表<br>输出：共享表格订单草稿：标准订单行＋缺项待确认清单</td></tr>
+      <tr><th>谁在用</th><td>店长、接单店员</td></tr>
+      <tr><th>接哪些系统</th><td>美团外卖后台、Excel/共享表格、微信聊天记录</td></tr>
+      <tr><th>用到的数据</th><td>历史订单表、客户名单、产品/型号对照表（来源：微信聊天、网店/平台后台）</td></tr>
+      <tr><th>人工复核点</th><td>草稿须店长逐单确认后才提交配送；收花人电话地址只存店内共享表格，不外发、不写入对外话术</td></tr>
+      <tr><th>第一周试点</th><td><ol><li><b>1.</b>店长导出近两周微信订花聊天与美团订单各30单</li><li><b>2.</b>店员用这批样本跑助手，生成订单表草稿</li><li><b>3.</b>店长逐单核对草稿，记录改错与漏项条数</li><li><b>4.</b>店长手工录同批单并计时，作为对照基线</li></ol></td></tr>
+      <tr><th>按周推进</th><td><ol><li><b>第 1 周</b>店长导出近两周微信订花聊天与美团订单各30单；店员用这批样本跑助手，生成订单表草稿；店长逐单核对草稿，记录改错与漏项条数；店长手工录同批单并计时，作为对照基线</li><li><b>第 2 周</b>店员每日新单先跑草稿，店长核对后提交；补齐花品与贺卡常见写法</li><li><b>第 3–4 周</b>微信与美团两路订单全量走草稿，缺项清单交店员回访补齐，每周汇总修改条数</li><li><b>第 5 周</b>按节日高峰单量试跑一天，店长汇总三项指标与基线对照，定日常使用规则</li></ol></td></tr>
+      <tr><th>验收指标</th><td><ol><li><b>1.</b>单据平均处理时长：助手处理计时，与第一周店长手工录同批单的计时对照</li><li><b>2.</b>人工复核修改条数：店长在草稿上逐条标记改动并计数，与第一周样本记录对照</li><li><b>3.</b>缺项漏检条数：送达时间、贺卡、电话地址缺项计数，对照手工录入期漏项记录</li></ol><small class="d-gen">只记录过程指标，不写目标数值或效果数字</small></td></tr>
+      <tr><th>风险与前提</th><td>微信聊天需人工导出，语音与图片订单易识别错；节日高峰须预留店长复核时间</td></tr>
+      <tr><th>复杂度判定</th><td>较复杂：聊天信息零散缺项，含收花人隐私（计入公式表「复杂度加项」）</td></tr>
+    </tbody></table>
+  </section>
+  <section class="d-sug">
+    <div class="d-head"><h3>② 花材库存核对助手<span class="d-tpl">模板：库存核对助手</span></h3><span>工期 3–4 周 · 7.5–12 人天 · ¥7,500–18,000</span></div>
+    <div class="d-why"><b>为什么推荐：</b>替代店长每日手盘，自动比对花材缺口——原话「花材全靠店长手动盘点」；节日订单集中时提前预警不足与临期花材——原话「节日前订单最多，想先把聊天里的订单理清楚」</div>
+    <table><tbody>
+      <tr><th>解决哪个环节</th><td>每日花材盘点与备货</td></tr>
+      <tr><th>做什么</th><td>每日将花材库存表与当日美团订单、微信要货信息比对，列出数量不足、临近效期、账实不符的花材，生成补货与盘点待办清单</td></tr>
+      <tr><th>输入 → 输出</th><td>输入：花材库存Excel/共享表格、美团后台当日订单、微信要货聊天记录<br>输出：花材缺口/临期/账实差异表，补货与盘点待办清单</td></tr>
+      <tr><th>谁在用</th><td>店长、备货店员</td></tr>
+      <tr><th>接哪些系统</th><td>美团外卖后台、Excel/共享表格、微信聊天记录</td></tr>
+      <tr><th>用到的数据</th><td>库存表、物料/商品编码、安全库存或效期信息（来源：Excel/共享表格、微信聊天、网店/平台后台）</td></tr>
+      <tr><th>人工复核点</th><td>补货与盘点清单须店长确认后才执行；收花人电话地址不进入清单与提示，仅以订单号关联</td></tr>
+      <tr><th>第一周试点</th><td><ol><li><b>1.</b>店长导出近14天库存表与美团订单作样本</li><li><b>2.</b>选5种主销花材，约定效期与损耗口径</li><li><b>3.</b>每日早盘点后跑一次核对，店长逐条确认</li><li><b>4.</b>记录差异原因，修正花材名称与单位对照</li></ol></td></tr>
+      <tr><th>按周推进</th><td><ol><li><b>第 1 周</b>店长导出近14天库存表与美团订单作样本；选5种主销花材，约定效期与损耗口径；每日早盘点后跑一次核对，店长逐条确认；记录差异原因，修正花材名称与单位对照</li><li><b>第 2 周</b>扩到全部花材，纳入微信要货信息，店长每日复核并回写库存表</li><li><b>第 3–4 周</b>覆盖节日备货高峰，固化早盘点前推送清单与补货待办确认流程</li></ol></td></tr>
+      <tr><th>验收指标</th><td><ol><li><b>1.</b>每日盘点核对耗时：店长记录起止时间，与试点前一周手盘耗时逐日对照</li><li><b>2.</b>人工复核修改条数：店长在清单上标注改动条目数，与第一周记录对照</li><li><b>3.</b>漏检条数：当日实际缺货或临期却未列出的花材数，按日登记并与首周对照</li></ol><small class="d-gen">只记录过程指标，不写目标数值或效果数字</small></td></tr>
+      <tr><th>风险与前提</th><td>依赖库存表及时更新与花材名称统一；微信要货信息零散易漏，需先开通美团后台导出权限</td></tr>
+      <tr><th>复杂度判定</th><td>较复杂：人工盘点账实易差，花材效期短（计入公式表「复杂度加项」）</td></tr>
+    </tbody></table>
+  </section>
+  <section class="d-sug">
+    <div class="d-head"><h3>③ 花店客服问答助手<span class="d-tpl">模板：客服问答助手</span></h3><span>工期 3–5 周 · 8–12.5 人天 · ¥8,000–18,750</span></div>
+    <div class="d-why"><b>为什么推荐：</b>营业时间、配送范围等重复咨询由助手起草，减少店长反复回复——原话「回复重复的顾客咨询」；送达时间、贺卡内容等常见追问先给标准话术，节日高峰不慌——原话「要反复问顾客送达时间和贺卡内容」</div>
+    <table><tbody>
+      <tr><th>解决哪个环节</th><td>顾客重复咨询回复</td></tr>
+      <tr><th>做什么</th><td>按整理好的问答资料（营业时间、价格、配送范围、售后规则）为微信顾客咨询起草回复；资料未覆盖的如实说明并转人工。</td></tr>
+      <tr><th>输入 → 输出</th><td>输入：共享表格里的问答资料与花材库存表、微信顾客咨询原文<br>输出：待店长确认的回复草稿；未覆盖问题清单与转人工标记</td></tr>
+      <tr><th>谁在用</th><td>店长、门店客服（兼接单）</td></tr>
+      <tr><th>接哪些系统</th><td>不对接系统；仅用Excel/共享表格与微信聊天导出记录</td></tr>
+      <tr><th>用到的数据</th><td>常见问答清单、价格表、配送与售后规则（来源：Excel/共享表格、微信聊天）</td></tr>
+      <tr><th>人工复核点</th><td>回复发出前店长逐条确认；草稿不写入收花人电话地址，需核对时由店长看微信原文，问答表只存脱敏话术。</td></tr>
+      <tr><th>第一周试点</th><td><ol><li><b>1.</b>店长整理近30条高频咨询，填进问答共享表</li><li><b>2.</b>店长补齐营业时间、配送范围、售后规则口径</li><li><b>3.</b>客服取20条真实微信咨询，逐条生成回复草稿</li><li><b>4.</b>店长比对草稿与原回复，记录修改与漏答条数</li></ol></td></tr>
+      <tr><th>按周推进</th><td><ol><li><b>第 1 周</b>店长整理近30条高频咨询，填进问答共享表；店长补齐营业时间、配送范围、售后规则口径；客服取20条真实微信咨询，逐条生成回复草稿；店长比对草稿与原回复，记录修改与漏答条数</li><li><b>第 2 周</b>客服日常用草稿回复，店长每日登记修改条数、转人工条数，周末补问答表</li><li><b>第 3–4 周</b>扩到全部微信咨询，覆盖节日花礼预售话术；每周更新价格与配送范围口径</li><li><b>第 5 周</b>店长按记录复盘时长、修改与漏答，定稿问答表与转人工规则，决定是否常态使用</li></ol></td></tr>
+      <tr><th>验收指标</th><td><ol><li><b>1.</b>每条咨询从收到到发出回复的时长，客服逐条记时，与试点前一周手工回复时长对照</li><li><b>2.</b>店长对草稿的修改条数及修改点，按日登记，与第一周20条样本的修改情况对照</li><li><b>3.</b>资料未覆盖转人工条数、答错漏答条数，客服每日清单登记，与第一周基线对照</li></ol><small class="d-gen">只记录过程指标，不写目标数值或效果数字</small></td></tr>
+      <tr><th>风险与前提</th><td>问答口径不全或临时调价易答错，需店长每周更新表格；节日高峰保留人工兜底，导出微信记录须顾客知情。</td></tr>
+      <tr><th>复杂度判定</th><td>标准：问答口径需先整理，涉个人信息少（计入公式表「复杂度加项」）</td></tr>
+    </tbody></table>
+  </section>
+
+  <h2>三、工期和价格区间<small>单位：人天；可按下表逐格复算</small></h2>
+  <table class="d-formula">
+    <thead><tr><th>项目</th><th>① 花房订单整理助手</th><th>② 花材库存核对助手</th><th>③ 花店客服问答助手</th><th>合计</th></tr></thead>
+    <tbody>
+      <tr><td>需求梳理</td><td class="d-num">1–1.5</td><td class="d-num">1–1.5</td><td class="d-num">1–1.5</td><td class="d-num">3–4.5</td></tr><tr><td>数据接入与清洗</td><td class="d-num">2–3.5<small>1.5–2.5 ×1.3</small></td><td class="d-num">2–4<small>1.5–3 ×1.3</small></td><td class="d-num">2–3.5<small>1.5–2.5 ×1.3</small></td><td class="d-num">6–11</td></tr><tr><td>智能体配置与提示词</td><td class="d-num">2–3</td><td class="d-num">1.5–2.5</td><td class="d-num">2–3</td><td class="d-num">5.5–8.5</td></tr><tr><td>测试与人工复核流程</td><td class="d-num">1.5–2.5</td><td class="d-num">1.5–2</td><td class="d-num">1.5–2.5</td><td class="d-num">4.5–7</td></tr><tr><td>培训上线</td><td class="d-num">0.5–1</td><td class="d-num">0.5–1</td><td class="d-num">0.5–1</td><td class="d-num">1.5–3</td></tr><tr><td>系统集成</td><td class="d-num">0</td><td class="d-num">0</td><td class="d-num">0</td><td class="d-num">0</td></tr><tr><td>合规要求</td><td class="d-num">1</td><td class="d-num">0</td><td class="d-num">1</td><td class="d-num">2</td></tr><tr><td>人数规模（培训）</td><td class="d-num">0</td><td class="d-num">0</td><td class="d-num">0</td><td class="d-num">0</td></tr><tr><td>复杂度加项</td><td class="d-num">1</td><td class="d-num">1</td><td class="d-num">0</td><td class="d-num">2</td></tr>
+      
+      <tr class="d-sum"><td>小计（人天）</td><td class="d-num">9–13.5</td><td class="d-num">7.5–12</td><td class="d-num">8–12.5</td><td class="d-num">24.5–38</td></tr>
+      <tr class="d-price"><td>价格区间</td><td class="d-num">¥9,000–20,250</td><td class="d-num">¥7,500–18,000</td><td class="d-num">¥8,000–18,750</td><td class="d-num">¥24,500–57,000</td></tr>
+      <tr><td>工期（周）</td><td class="d-num">4–5</td><td class="d-num">3–4</td><td class="d-num">3–5</td><td class="d-num">10–14</td></tr>
+    </tbody>
+  </table>
+  <p class="d-eq">合计 <b>24.5–38</b> 人天 × 单价 <b>1,000–1,500</b> 元/人天（示例参考价）＝ <b>¥24,500–57,000</b></p>
+  <table><tbody>
+    <tr><th>① 系数与加项</th><td>数据接入与清洗：微信聊天、网店/平台后台，取最高系数 ×1.3（微信聊天）<br>系统集成：对接 1 个系统：网店/外卖平台后台；含在数据接入中<br>合规要求：个人信息 +1<br>人数规模（培训）：10 人以内 +0<br>复杂度加项：SAIG 判定「较复杂」：聊天信息零散缺项，含收花人隐私 +1</td></tr><tr><th>② 系数与加项</th><td>数据接入与清洗：Excel/共享表格、微信聊天、网店/平台后台，取最高系数 ×1.3（微信聊天）<br>系统集成：对接 1 个系统：网店/外卖平台后台；含在数据接入中<br>合规要求：未涉及<br>人数规模（培训）：10 人以内 +0<br>复杂度加项：SAIG 判定「较复杂」：人工盘点账实易差，花材效期短 +1</td></tr><tr><th>③ 系数与加项</th><td>数据接入与清洗：Excel/共享表格、微信聊天，取最高系数 ×1.3（微信聊天）<br>系统集成：不对接系统<br>合规要求：个人信息 +1<br>人数规模（培训）：10 人以内 +0<br>复杂度加项：SAIG 判定「标准」：问答口径需先整理，涉个人信息少 +0</td></tr>
+  </tbody></table>
+  <div class="d-fit"><div><b>与预算对照</b>三项合计上限 ¥57,000 超出预算「1–3 万」。建议先做前 1 项（上限 ¥20,250），其余放到下一阶段。</div><div><b>与期望上线时间对照</b>期望「1 个月内」偏紧：第 1 项需要 4–5 周，建议先缩小试点范围（例如只做一类订单或一个门店）。</div></div>
+  <p><b>计算依据</b></p>
+  <ul><li>人天单价：按 1 名实施工程师 1,000–1,500 元/人天估算（示例参考价，不含第三方软件授权费）。价格下限 = 人天下限 × 1,000，价格上限 = 人天上限 × 1,500。</li><li>五个阶段：需求梳理、数据接入与清洗、智能体配置与提示词、测试与人工复核流程、培训上线，各自的基础人天来自模板库。</li><li>数据源系数只乘在「数据接入与清洗」上，取该智能体用到的数据里最高的一档：Excel/共享表格 ×1.0，邮件 ×1.1，网店/平台后台、Word/PDF、企业微信/钉钉/飞书 ×1.2，微信聊天、纸质单据 ×1.3，ERP/进销存 ×1.5。结果按 0.5 人天取整。</li><li>系统集成：第 1 个需要对接的系统含在数据接入里，每多 1 个 +2 人天。</li><li>合规要求：涉及个人信息 +1 人天、涉及健康/处方信息 +2 人天（只加在会接触个人信息的智能体上），有行业监管要求每项智能体 +1 人天；需要本地部署时另加项目公共项 3–5 人天。</li><li>人数规模（培训）：10 人以内 +0，10–50 人 +0.5，50–200 人 +1，200 人以上 +2 人天。</li><li>复杂度加项：SAIG 模型按访谈内容判定每个智能体的实施复杂度（标准 +0 / 较复杂 +1 / 复杂 +2 人天），判定理由写在表下；规则版本一律按标准 +0。模型只给模板、数据来源、对接系统和复杂度，不直接给人天或价格。</li><li>工期：每个智能体 = ⌈人天 ÷ 4⌉ 周（1 名实施人员每周约 4 个有效人天）+ 1 周企业并行试用；三项按顺序推进时工期相加。</li></ul>
+
+  <h2>四、运行成本（每月估算）</h2>
+  <table>
+    <thead><tr><th>项目</th><th>每天调用（次）</th><th>每月调用（次）</th><th>每月费用（元）</th></tr></thead>
+    <tbody>
+      <tr><td>① 花房订单整理助手 · 模型调用</td><td class="d-num">15</td><td class="d-num">330</td><td class="d-num">10–40</td></tr><tr><td>② 花材库存核对助手 · 模型调用</td><td class="d-num">10</td><td class="d-num">220</td><td class="d-num">10–30</td></tr><tr><td>③ 花店客服问答助手 · 模型调用</td><td class="d-num">30</td><td class="d-num">660</td><td class="d-num">20–70</td></tr>
+      <tr><td>服务器 / 托管：轻量云服务器或现有电脑加定时任务</td><td class="d-num">—</td><td class="d-num">—</td><td class="d-num">100–300</td></tr>
+      <tr class="d-sum"><td><b>合计</b></td><td></td><td></td><td class="d-num"><b>约 140–440 元/月</b></td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:10px"><b>估算假设</b></p>
+  <ul><li>每月按 22 个工作日计算。</li><li>模型调用按每次 0.02–0.10 元估算（单次约 2–5 千字输入输出，按常见通用大模型接口价位粗估，以实际选用的模型价格为准）。</li><li>每天调用次数按人数档估算，见上表；月费用向上取整到 10 元。</li><li>服务器：轻量云服务器或现有电脑加定时任务，每月 100–300 元；需要本地部署时按设备电费与运维 300–600 元/月估算，设备采购另计。</li><li>不含 ERP、网店平台等第三方接口的授权或年费。</li></ul>
+
+  <h2>五、红线自检</h2>
+  <div class="d-red ">
+    <h3>红线自检：未出现收益承诺 ✓</h3>
+    <p>已用规则扫描报告全文，检查项：百分比形式的效益数字、倍数形式的效益数字、多久收回投入一类的表述、投资收益类指标、对效果打包票一类的措辞、节省多少钱、多少人、多少小时一类的数字。</p>
+    <p>访谈原话中没有出现效益期望数字。</p>
+    <p>模型输出已由服务端逐字段扫描：未发现收益承诺、百分比、倍数或报价，无需改写。</p>
+  </div>
+
+  <div class="d-foot">
+    <p><b>建议不构成收益承诺，效果以试点验证为准。工期和价格为估算区间，单价为示例参考价，实际以服务方报价为准。所有企业资料均为演示用虚构信息。</b></p>
+    <p>本报告由 SAIG 大模型 qwen4-max 根据访谈实时生成：模型主持访谈并抽取企业画像，写现状诊断、选定 3 个智能体并细化方案；人天、工期和价格由公式计算（模型只给模板、数据来源、对接系统和复杂度，不报价）；所有模型文字经服务端红线规则扫描。</p>
+  </div>
+</article>
+</body></html>

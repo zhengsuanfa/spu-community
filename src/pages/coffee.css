@@ -1,0 +1,2312 @@
+/* 机器人咖啡厅（#34）专用样式：全部以 .cf 开头，不影响其他页面 */
+.cf .title {
+  min-height: 116px;
+  padding: 8px 0;
+}
+.cf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.cf :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid #1a56ff;
+  outline-offset: 3px;
+}
+.cf input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  margin: 0;
+  flex: none;
+  accent-color: var(--blue);
+}
+.cf .btn[aria-pressed="true"] {
+  background: #e4eeff;
+  border-color: #2468f6;
+  color: #1747b8;
+  box-shadow: inset 0 0 0 1px #2468f6;
+}
+.cf .btn.cf-locked,
+.cf .link.cf-locked {
+  opacity: 0.62;
+  filter: saturate(0.6);
+}
+
+/* 顶部功能条：页面导航 + 语音 / 文字口令 */
+.cf-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 10px;
+}
+.cf-bar nav,
+.cf-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.cf-bar nav {
+  background: #ffffffb8;
+  padding: 5px;
+  border-radius: 15px;
+  border: 1px solid #fff;
+  box-shadow: var(--shadow);
+}
+.cf-bar nav a,
+.cf-tabs a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 11px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #3d5683;
+  white-space: nowrap;
+}
+.cf-bar nav a.on {
+  background: var(--button);
+  color: #fff;
+  box-shadow: 0 4px 10px #3476ec33;
+}
+.cf-bar nav a:not(.on):hover,
+.cf-tabs a:not(.on):hover {
+  color: var(--blue);
+  background: #fff;
+}
+.cf-say {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 380px;
+  max-width: 520px;
+}
+.cf-mic {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 1px solid #cbdbfa;
+  color: var(--blue);
+  flex: none;
+  box-shadow: var(--shadow);
+}
+.cf-mic svg {
+  width: 21px;
+  height: 21px;
+}
+.cf-mic.on,
+.cf .btn.cf-listening {
+  background: #ff6b5e;
+  border-color: #ff6b5e;
+  color: #fff;
+  animation: cf-pulse 1.2s ease-in-out infinite;
+}
+@keyframes cf-pulse {
+  50% {
+    box-shadow: 0 0 0 8px #ff6b5e33;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cf-mic.on,
+  .cf .btn.cf-listening {
+    animation: none;
+  }
+}
+.cf-cmd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #cbdbfa;
+  border-radius: 14px;
+  padding: 4px 4px 4px 12px;
+  box-shadow: var(--shadow);
+}
+.cf-cmd:focus-within {
+  outline: 3px solid #1a56ff;
+  outline-offset: 2px;
+}
+.cf-cmd label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2b4a7e;
+  white-space: nowrap;
+}
+.cf-cmd label svg {
+  color: var(--blue);
+}
+.cf-cmd input {
+  border: 0;
+  background: transparent;
+  padding: 6px 4px;
+  font-size: 15px;
+  outline: none;
+}
+.cf .cf-cmd input:focus-visible {
+  outline: none;
+}
+.cf-cmd .btn {
+  min-height: 36px;
+  padding: 5px 14px;
+  border-radius: 10px;
+}
+
+/* 读屏播报（aria-live）：同时给看屏幕的人一份 */
+.cf-live {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #2f4a76;
+  background: #ffffffa6;
+  border: 1px solid #fff;
+  border-radius: 12px;
+  padding: 7px 14px;
+  margin-bottom: 18px;
+  min-height: 42px;
+}
+.cf-live > svg {
+  color: var(--blue);
+}
+.cf-live-k {
+  font-weight: 600;
+  white-space: nowrap;
+  color: #1d3d74;
+}
+.cf-live > div {
+  flex: 1;
+  min-width: 0;
+}
+.cf-live .link {
+  white-space: nowrap;
+}
+.cf-ttsline {
+  display: flex;
+  margin-top: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cf-live .cf-tts {
+  flex: none;
+  max-width: 360px;
+}
+.cf-large .cf-ttsline {
+  display: flex;
+  margin-top: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cf-live .cf-tts {
+  font-size: 14px;
+  height: 30px;
+}
+.cf-hc .tts-badge {
+  color: #000814;
+  background: #fff;
+  border: 2px solid #0b2350;
+}
+.cf-hc .tts-badge.playing {
+  color: #fff;
+  background: #0036b8;
+}
+
+/* 上岗工作台 */
+.cf-work {
+  display: grid;
+  grid-template-columns: 1.82fr 1fr;
+  gap: 22px;
+}
+.cf .cf-timer {
+  min-height: 330px;
+  padding: 28px 34px;
+}
+.cf .cf-timer .art {
+  width: 30%;
+  height: 78%;
+  right: 2%;
+}
+.cf .cf-timer .tcontent {
+  max-width: 72%;
+}
+.cf-who {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.cf-who h2 {
+  font-size: 20px;
+}
+.cf .cf-timer .tag {
+  margin-left: 0;
+}
+.cf .cf-today {
+  font-size: 15px;
+  margin-top: 6px;
+  color: #35507c;
+}
+.cf .cf-timer .digits {
+  margin: 8px 0 4px;
+}
+.cf .cf-timer .op {
+  margin-top: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cf .cf-timer .btn {
+  min-width: 120px;
+}
+.cf-demo {
+  margin-top: 14px;
+}
+.cf .cf-gatemsg {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #8a4b00;
+  display: flex;
+  gap: 4px 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cf-gate small {
+  text-align: right;
+}
+.cf-segs,
+.cf-myweek {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cf-empty {
+  padding: 14px 2px;
+  font-size: 15px;
+}
+.cf .cf-histline {
+  margin-top: auto;
+  font-size: 13px;
+}
+.cf-shifts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cf-shifts li {
+  display: grid;
+  grid-template-columns: max-content 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.cf-shifts li.cf-now {
+  background: #eef5ff;
+  border-radius: 10px;
+}
+.cf-myweek .note {
+  margin-top: auto;
+}
+
+/* 表格（计时分段、员工、核验、结算） */
+.cf-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.cf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.cf-table th,
+.cf-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.cf-table thead th {
+  background: #f2f6fe;
+  color: #4f6489;
+  font-weight: 500;
+  font-size: 13px;
+  border-bottom: 0;
+  white-space: nowrap;
+}
+.cf-table thead th:first-child {
+  border-radius: 10px 0 0 10px;
+}
+.cf-table thead th:last-child {
+  border-radius: 0 10px 10px 0;
+}
+.cf-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cf-table tfoot th,
+.cf-table tfoot td {
+  font-weight: 600;
+  border-bottom: 0;
+  background: #f7faff;
+}
+.cf-segtable td,
+.cf-segtable th {
+  font-variant-numeric: tabular-nums;
+}
+.cf-pause th,
+.cf-pause td {
+  color: #7d8dab;
+  font-weight: 400;
+  background: repeating-linear-gradient(135deg, #fafbfe 0 6px, #f2f5fb 6px 12px);
+}
+.cf-run td {
+  color: var(--blue);
+}
+.cf-demo-row td:last-child {
+  color: #a1620a;
+}
+.cf-formula {
+  background: #f1f6ff;
+  border-radius: 12px;
+  padding: 11px 15px;
+  display: grid;
+  gap: 3px;
+}
+.cf .cf-formula p {
+  color: #24395f;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.cf-formula strong {
+  color: var(--blue);
+  font: 600 18px Arial;
+  margin-left: 4px;
+}
+tr.me > * {
+  background: #eef5ff;
+}
+
+/* 排班中心 */
+.cf .cf-verify {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 22px 26px;
+  margin-bottom: 14px;
+}
+.cf-badge {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: #dff8ef;
+  color: #08835f;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.cf-badge svg {
+  width: 30px;
+  height: 30px;
+}
+.cf-verify.bad .cf-badge {
+  background: #fff1e6;
+  color: #b45309;
+}
+.cf-vtext {
+  flex: 1;
+  min-width: 0;
+}
+.cf-vtext h2 {
+  font-size: 21px;
+}
+.cf .cf-vtext > p {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.cf-checks {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cf-checks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #dff8ef;
+  color: #06664a;
+  border-radius: 20px;
+  padding: 3px 11px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.cf-checks li.bad {
+  background: #fff1e6;
+  color: #9a4a00;
+}
+.cf .cf-changes {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #1a49b5;
+  background: #eef4ff;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.cf-vops {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 8px;
+  flex: none;
+}
+.cf-vops .link {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+  padding: 2px 4px;
+}
+.cf-tabs {
+  margin-bottom: 14px;
+}
+.cf-tabs a {
+  background: #ffffffb0;
+  border: 1px solid #fff;
+}
+.cf-tabs a.on {
+  background: #fff;
+  color: var(--blue);
+  box-shadow: inset 0 0 0 2px #2468f6;
+}
+.cf .cf-sub {
+  font-size: 14px;
+  margin: 4px 0 14px;
+}
+.cf-gridp,
+.cf-staffp,
+.cf-minep,
+.cf-auditp,
+.cf-payp {
+  margin-bottom: 8px;
+}
+.cf-legend {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cf-grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 4px;
+  table-layout: fixed;
+  font-size: 13px;
+}
+.cf-grid thead th {
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  padding: 6px 2px;
+  color: #23406f;
+  border-radius: 10px;
+}
+.cf-grid thead th:first-child {
+  width: 92px;
+}
+.cf-grid thead th small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+}
+.cf-grid tbody th {
+  font: 600 13px Arial;
+  color: #23406f;
+  text-align: left;
+  padding: 8px 4px;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.cf-grid td {
+  background: #f6f9ff;
+  border-radius: 10px;
+  padding: 6px;
+  vertical-align: top;
+}
+.cf-grid .cf-tcol {
+  background: #e7f0ff;
+}
+.cf-st {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  align-items: center;
+}
+.cf-st + .cf-st {
+  margin-top: 4px;
+}
+.cf-stn {
+  font-size: 11px;
+  color: #fff;
+  border-radius: 5px;
+  padding: 0 5px;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+.cf-stn.brew {
+  background: #9a5b2e;
+}
+.cf-stn.order {
+  background: #2468f6;
+}
+.cf-stn.deliver {
+  background: #0f8a67;
+}
+.cf-chip {
+  font-size: 12px;
+  background: #fff;
+  border: 1px solid #d3e0f6;
+  border-radius: 7px;
+  padding: 0 6px;
+  white-space: nowrap;
+  color: #1f3a66;
+  line-height: 1.7;
+  display: inline-block;
+}
+button.cf-chip:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.cf-chip.me {
+  background: #2468f6;
+  color: #fff;
+  border-color: #2468f6;
+}
+button.cf-chip.me:hover {
+  color: #fff;
+  filter: brightness(1.08);
+}
+.cf-chip.new {
+  box-shadow: 0 0 0 2px #19b481;
+}
+.cf-chip.gap {
+  background: #fff4e5;
+  border-color: #f2ae55;
+  color: #8f4500;
+  font-weight: 600;
+}
+.cf-gaps h3 {
+  font-size: 16px;
+  margin: 14px 0 8px;
+}
+.cf-gap {
+  background: #fff8ef;
+  border: 1px solid #fbdfba;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.cf-gap + .cf-gap {
+  margin-top: 8px;
+}
+.cf-gap ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  color: #6a4a22;
+}
+.cf-avail span {
+  display: inline-block;
+  margin-right: 12px;
+  white-space: nowrap;
+}
+.cf-staff td:nth-child(4) {
+  width: 40%;
+}
+.cf-staff td:nth-child(5) {
+  white-space: nowrap;
+}
+.cf-staff small {
+  margin-left: 4px;
+}
+.cf-staff .link,
+.cf-audit .link {
+  white-space: nowrap;
+}
+
+/* 我的排班：日历 */
+.cf-cal {
+  display: grid;
+  grid-template-columns: 58px repeat(7, minmax(0, 1fr));
+  grid-template-rows: 46px repeat(8, 30px);
+  gap: 3px 5px;
+}
+.cf-cal b {
+  text-align: center;
+  font-size: 14px;
+  color: #23406f;
+  border-radius: 10px;
+  padding-top: 3px;
+}
+.cf-cal b.cf-now {
+  background: var(--button);
+  color: #fff;
+}
+.cf-cal b small {
+  display: block;
+  font-size: 12px;
+  color: inherit;
+}
+.cf-cal i {
+  font: 12px/1 Arial;
+  color: #6a7d9c;
+  font-style: normal;
+  align-self: start;
+  padding-top: 2px;
+}
+.cf-cal span {
+  background: #f0f3f8;
+  border-radius: 6px;
+}
+.cf-cal span.ok {
+  background: #d2e4ff;
+}
+.cf-cal em {
+  background: var(--button);
+  color: #fff;
+  border-radius: 9px;
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 8px;
+  margin: 3px 5px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 4px 10px #2468f640;
+  overflow: hidden;
+}
+.cf-cal em small {
+  color: #e8f0ff;
+  font-size: 12px;
+  font-weight: 400;
+}
+.cf-minelist {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+.cf-minelist li {
+  display: grid;
+  grid-template-columns: 150px 1fr 1.3fr;
+  gap: 10px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.cf-minelist li.cf-now {
+  background: #eef5ff;
+  border-radius: 10px;
+}
+
+/* 逐人核验 */
+.cf-proof {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.cf-proof li {
+  font-size: 13px;
+  background: #effaf5;
+  color: #0b5a43;
+  border-radius: 8px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+.cf-proof li.bad {
+  background: #fff1f0;
+  color: #b42318;
+}
+.cf-audit td:nth-child(2) {
+  width: 66%;
+}
+.cf-audit .good,
+.cf-badtext {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cf-badtext {
+  color: #b42318;
+}
+.cf-pay td:not(:first-child),
+.cf-pay th:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cf-payp .note {
+  margin-top: 12px;
+  background: #f1f6ff;
+  padding: 12px 15px;
+  border-radius: 12px;
+}
+
+/* 对话框 */
+dialog:has(.cf-wide) {
+  width: min(720px, 94vw);
+}
+.cf-matrix {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+.cf-matrix th,
+.cf-matrix td {
+  text-align: center;
+  padding: 4px 2px;
+  border-bottom: 1px solid var(--line);
+}
+.cf-matrix thead th {
+  font: 500 13px Arial;
+  color: #4f6489;
+}
+.cf-matrix tbody th {
+  text-align: left;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.cf-matrix tbody th small {
+  margin-left: 6px;
+  font-size: 12px;
+}
+.cf-matrix td.on {
+  background: #e5efff;
+}
+.cf-matrix td.has {
+  box-shadow: inset 0 -3px 0 #2468f6;
+}
+.cf-matrix input {
+  margin: 0;
+}
+.cf .cf-wins {
+  text-align: left;
+  font-size: 13px;
+  color: #2f4a76;
+  white-space: nowrap;
+  padding-left: 8px;
+}
+.cf-maxrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 6px;
+  font-size: 15px;
+}
+.cf-maxrow input {
+  width: 84px;
+  padding: 6px 10px;
+}
+.cf-dlgops {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.cf-dlgops .btn {
+  flex: 1;
+}
+.cf-voicehead {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.cf .cf-voicehead .bubbles {
+  width: 104px;
+  margin: 0;
+  border-radius: 16px;
+  flex: none;
+}
+.cf .cf-voicehead p {
+  font-size: 14px;
+  margin-top: 4px;
+}
+.cf-voicehead h3 {
+  font-size: 18px;
+}
+.cf .cf-err {
+  color: #b42318;
+  background: #fff1f0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.cf .cf-heard {
+  background: #eef5ff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #1e3f78;
+}
+.cf-voice .cf-cmd {
+  margin-top: 12px;
+  box-shadow: none;
+}
+.cf-h3 {
+  font-size: 16px;
+  margin: 14px 0 8px;
+}
+.cf-cmdgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.cf-cmdgrid button {
+  text-align: left;
+  border: 1px solid #d8e5fb;
+  border-radius: 10px;
+  padding: 5px 10px;
+  background: #f8fbff;
+  display: flex;
+  flex-direction: column;
+}
+.cf-cmdgrid button:hover {
+  border-color: var(--blue);
+}
+.cf-cmdgrid b {
+  font-size: 14px;
+  color: #1d4fc4;
+}
+.cf .cf-cmdgrid small {
+  font-size: 12px;
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cf-checkline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.cf-settlesum {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.cf .cf-settlesum .art {
+  width: 84px;
+  height: 84px;
+  margin: 0;
+}
+.cf-settlesum h3 b {
+  font: 600 28px Arial;
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.cf-settlesum strong {
+  color: var(--blue);
+  font: 600 24px Arial;
+  margin-left: 6px;
+}
+.cf-settle .cf-formula {
+  margin-top: 10px;
+}
+
+/* 岗前培训 */
+.cf-lesson.result {
+  gap: 16px;
+}
+.cf-lesson .stripe {
+  min-height: 124px;
+  padding: 18px 26px;
+}
+.cf-gatecard {
+  background: #fff6ea;
+  border-radius: 14px;
+  padding: 12px 15px;
+  display: grid;
+  gap: 3px;
+  font-size: 14px;
+  color: #7a4b0f;
+}
+.cf-gatecard.ok {
+  background: #e6f8f0;
+  color: #06664a;
+}
+.cf-gatecard b {
+  font-size: 16px;
+}
+.cf-courselist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+}
+.cf-courselist a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  color: inherit;
+}
+.cf-courselist a.on {
+  background: #e9f1ff;
+  color: var(--blue);
+}
+.cf-courselist a span {
+  flex: 1;
+}
+.cf-courselist small {
+  display: block;
+  margin-top: 2px;
+}
+.cf-courses .note {
+  background: #f1f6ff;
+  padding: 12px 15px;
+  border-radius: 12px;
+  margin-top: auto;
+}
+.cf-lesson h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  flex-wrap: wrap;
+}
+.cf-points {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 6px;
+  font-size: 15px;
+  color: #22375c;
+  line-height: 1.7;
+}
+.cf-quiz {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 16px 14px;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.cf-quiz legend {
+  font-weight: 600;
+  padding: 0 6px;
+  font-size: 15px;
+}
+.cf-quiz label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f6f9ff;
+  cursor: pointer;
+  font-size: 15px;
+}
+.cf-quiz label.on {
+  background: #e4eeff;
+  box-shadow: inset 0 0 0 2px #5b8dff;
+}
+.cf-quiz label:has(input:focus-visible) {
+  outline: 3px solid #1a56ff;
+  outline-offset: 2px;
+}
+.cf-quizform .tail {
+  margin-top: 14px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.cf .cf-fb {
+  font-size: 14px;
+  margin-right: auto;
+}
+.cf .cf-fb.good {
+  color: #08835f;
+}
+.cf .cf-fict {
+  font-size: 13px;
+  color: #5f7395;
+  text-align: center;
+  margin: 18px 0 28px;
+}
+
+/* 大字模式：在共享 .large 基础上放大本页组件 */
+.cf-large .cf-table,
+.cf-large .cf-matrix,
+.cf-large .cf-shifts li,
+.cf-large .cf-minelist li,
+.cf-large .cf-gap {
+  font-size: 17px;
+}
+.cf-large .cf-grid {
+  font-size: 15px;
+}
+.cf-large .cf-chip,
+.cf-large .cf-proof li {
+  font-size: 15px;
+}
+.cf-large .cf-stn {
+  font-size: 13px;
+}
+.cf-large .cf-bar nav a,
+.cf-large .cf-tabs a,
+.cf-large .cf-cmd label,
+.cf-large .cf-cmd input,
+.cf-large .cf-live,
+.cf-large .cf-points,
+.cf-large .cf-quiz label,
+.cf-large .cf-quiz legend,
+.cf-large .cf-cmdgrid b {
+  font-size: 18px;
+}
+.cf-large .cf-formula p,
+.cf-large .cf-checks li,
+.cf-large .cf-sub,
+.cf-large .cf-cmdgrid small {
+  font-size: 16px;
+}
+.cf-large .cf-vtext h2 {
+  font-size: 24px;
+}
+.cf.cf-large .cf-timer .art {
+  max-width: 26%;
+}
+.cf-large .cf-cal {
+  grid-template-rows: 52px repeat(8, 36px);
+}
+.cf-large .cf-cal em {
+  font-size: 15px;
+}
+
+/* 高对比 */
+.cf-hc {
+  --ink: #000814;
+  --muted: #1b2b48;
+  --blue: #0036b8;
+  --line: #6b7fa3;
+  --button: #0036b8;
+}
+.cf-hc .panel,
+.cf-hc .cf-live,
+.cf-hc .cf-bar nav,
+.cf-hc .cf-tabs a,
+.cf-hc .cf-cmd,
+.cf-hc .cf-mic {
+  background: #fff;
+  border: 2px solid #0b2350;
+  box-shadow: none;
+}
+.cf-hc .timer,
+.cf-hc .stripe {
+  background: #fff;
+  border: 2px solid #0b2350;
+}
+.cf-hc :is(p, small, .muted, .note, .mini, td, th, .cf-live-k, .cf-cmd label, .cf-bar nav a, .cf-tabs a, .cf-quiz label, li) {
+  color: #000814;
+}
+.cf-hc .btn {
+  background: #fff;
+  color: #0036b8;
+  border: 2px solid #0036b8;
+  box-shadow: none;
+}
+.cf-hc .btn.primary,
+.cf-hc .cf-bar nav a.on,
+.cf-hc .cf-tabs a.on,
+.cf-hc .cf-cal b.cf-now {
+  background: #0036b8;
+  color: #fff;
+  border-color: #0036b8;
+}
+.cf-hc .tag,
+.cf-hc .cf-checks li {
+  background: #fff;
+  color: #000814;
+  border: 1.5px solid #000814;
+}
+.cf-hc .cf-chip {
+  border: 1.5px solid #0b2350;
+  color: #000;
+}
+.cf-hc .cf-chip.me {
+  background: #0036b8;
+  color: #fff;
+}
+.cf-hc .cf-chip.gap {
+  background: #fff;
+  border: 2px dashed #8a2c00;
+  color: #6b2200;
+}
+.cf-hc .cf-grid td,
+.cf-hc .cf-grid .cf-tcol {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #6b7fa3;
+}
+.cf-hc :is(.note, .cf-formula, .cf-gatecard, .cf-changes, .cf-gap, .cf-heard) {
+  background: #fff;
+  border: 1.5px solid #0b2350;
+  color: #000814;
+}
+.cf-hc .link {
+  color: #0036b8;
+  text-decoration: underline;
+}
+.cf-hc .cf-cal span {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #6b7fa3;
+}
+.cf-hc .cf-cal span.ok {
+  background: #b9d3ff;
+}
+.cf-hc .cf-proof li {
+  background: #fff;
+  border: 1px solid #0b5a43;
+}
+.cf-hc .cf-pause th,
+.cf-hc .cf-pause td {
+  color: #333;
+}
+.cf-hc :focus-visible {
+  outline: 4px solid #ff8a00 !important;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1220px) {
+  .cf .cf-timer {
+    padding: 22px 24px;
+  }
+  .cf .cf-verify {
+    padding: 18px;
+  }
+  .cf-grid {
+    border-spacing: 3px;
+  }
+  .cf-grid thead th:first-child {
+    width: 84px;
+  }
+}
+@media (max-width: 980px) {
+  .cf-work {
+    grid-template-columns: 1fr;
+  }
+  .cf-verify {
+    flex-wrap: wrap;
+  }
+  .cf-vops {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+.cf .cf-edited {
+  color: #8f4500;
+  background: #fff4e5;
+  border-radius: 6px;
+  padding: 0 5px;
+}
+.cf-say-dlg {
+  max-width: none;
+  margin-top: 12px;
+}
+.cf-say-dlg .cf-cmd,
+.cf-say-dlg .cf-mic {
+  box-shadow: none;
+}
+.cf-gate button b {
+  white-space: nowrap;
+}
+.cf-gate button small {
+  text-align: right;
+  line-height: 1.4;
+}
+.cf-hc .note {
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+.cf .cf-nowrap {
+  white-space: nowrap;
+}
+.cf-gate button small {
+  display: grid;
+  justify-items: end;
+  min-width: 0;
+}
+.cf-gate .cf-gatetime {
+  display: block;
+  font-size: 0.92em;
+  opacity: 0.85;
+}
+
+/* ======================================================================
+   SAIG 接入与动效（第二轮）：口令理解、一句话可用时段、排班说明、培训答疑
+   动画全部用 CSS 写：截图模式与「减少动态效果」时由全局 .calm / 媒体查询关闭，
+   状态始终同时用文字表达（“正在聆听”“SAIG 理解中”“已暂停”），不只靠动画。
+   ====================================================================== */
+
+/* ---------- 读屏播报条：新消息轻轻滑入；最近一句口令的理解结果 ---------- */
+.cf-live-t {
+  display: inline-block;
+  animation: cf-live-in 0.38s var(--ease-out) both;
+}
+@keyframes cf-live-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.cf-live {
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+.cf-live.busy {
+  box-shadow: 0 0 0 2px #7b8cff55;
+}
+.cf-heardchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 52%;
+  flex: 0 1 auto;
+  font-size: 13px;
+  background: #fff;
+  border: 1px solid #dbe6fb;
+  border-radius: 99px;
+  padding: 3px 5px 3px 12px;
+  animation: pop-in 0.42s var(--ease-spring) both;
+}
+.cf-heardchip q {
+  quotes: "「" "」";
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  color: #2a4370;
+}
+.cf-heardchip .cf-arrow {
+  width: 14px;
+  height: 14px;
+  color: #7b8cff;
+  flex: none;
+}
+.cf-heardchip .ai-badge {
+  flex: none;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cf-act {
+  color: #1747b8;
+  white-space: nowrap;
+  flex: none;
+}
+.cf-act.ask {
+  color: #8a5a00;
+}
+.cf-direct {
+  flex: none;
+  font-size: 12px;
+  color: #4f6489;
+  background: #f1f5fd;
+  border-radius: 99px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+.cf-heardchip.wide {
+  max-width: 100%;
+}
+.cf-cmd.busy {
+  border-color: transparent;
+  background: linear-gradient(#fff, #fff) padding-box, var(--ai-grad) border-box;
+  background-size: 100% 100%, 200% 100%;
+  animation: grad-move 1.6s ease-in-out infinite;
+}
+
+/* ---------- 收音波形 ---------- */
+.cf-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+}
+.cf-wave i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  transform: scaleY(0.35);
+  transform-origin: center;
+  animation: cf-wave 0.9s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.17s);
+}
+.cf-wave i:nth-child(3n + 1) {
+  animation-duration: 0.75s;
+}
+.cf-wave i:nth-child(3n + 2) {
+  animation-duration: 1.05s;
+}
+@keyframes cf-wave {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.cf-wave.big {
+  height: 46px;
+  gap: 5px;
+  color: #ff6b5e;
+  margin-left: auto;
+  flex: none;
+}
+.cf-wave.big i {
+  width: 5px;
+}
+
+/* ---------- 语音对话框 ---------- */
+.cf-voicehead {
+  position: relative;
+}
+.cf-voicehead.on .bubbles {
+  animation: cf-bob 1.2s ease-in-out infinite;
+}
+@keyframes cf-bob {
+  50% {
+    transform: translateY(-3px) scale(1.02);
+  }
+}
+.cf .cf-heard {
+  background: none;
+  padding: 0;
+  margin-top: 10px;
+}
+.cf-reply {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  margin-top: 6px;
+  font-size: 14px;
+  color: #7a4b0f;
+  animation: fade-in 0.4s ease both;
+}
+.cf-reply svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin-top: 3px;
+}
+.cf-h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cf-h3 svg {
+  width: 16px;
+  height: 16px;
+  color: #6b5cff;
+}
+.cf-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cf-examples button {
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid transparent;
+  background: linear-gradient(#f8f9ff, #f8f9ff) padding-box, var(--ai-grad) border-box;
+  color: #2a3f8f;
+  transition:
+    transform 0.18s var(--ease-out),
+    box-shadow 0.2s ease;
+}
+.cf-examples button:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px #5b6cff26;
+}
+.cf-examples button:disabled {
+  opacity: 0.55;
+}
+
+/* ---------- 上岗计时：滚动数字 + 进度环 ---------- */
+.cf-clockrow {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 6px 0 2px;
+}
+.cf .cf-timer .cf-clockrow .digits {
+  margin: 0;
+  transition: color 0.3s ease;
+}
+.cf-roll {
+  display: inline-block;
+  white-space: nowrap;
+  clip-path: inset(0 -3px); /* 只裁掉上下滑入的部分；不用 overflow，免得改变基线 */
+}
+.cf-sep {
+  display: inline-block;
+}
+.cf-dg {
+  display: inline-block;
+  animation: cf-dg 0.36s var(--ease-out) both;
+}
+@keyframes cf-dg {
+  from {
+    transform: translateY(-60%);
+    opacity: 0;
+  }
+}
+.cf-digits.paused {
+  color: #7d8fb0;
+}
+.cf-digits.pending {
+  color: #0b7a57;
+}
+.cf-ringbox {
+  position: relative;
+  width: 94px;
+  height: 94px;
+  flex: none;
+}
+.cf-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+.cf-ring circle {
+  fill: none;
+  stroke-width: 9;
+}
+.cf-ring .bg {
+  stroke: #ffffffb8;
+}
+.cf-ring .fg {
+  stroke: url(#cf-ring-g);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  transition:
+    stroke-dashoffset 1s linear,
+    stroke 0.3s ease,
+    opacity 0.3s ease;
+}
+.cf-ringbox.idle .fg {
+  opacity: 0;
+}
+.cf-ringbox.paused .fg {
+  stroke: #f0a400;
+}
+.cf-ringbox.pending .fg {
+  stroke: #19b46b;
+}
+.cf-ringbox.running::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px solid #5b8dff40;
+  animation: cf-breathe 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes cf-breathe {
+  50% {
+    transform: scale(1.06);
+    opacity: 0.2;
+  }
+}
+.cf-ringbox.full .cf-ring {
+  animation: glow-once 1.4s ease-out both;
+  border-radius: 50%;
+}
+.cf-ringtxt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1.15;
+}
+.cf-ringtxt b {
+  font: 700 19px Arial;
+  color: #1b3f86;
+  font-variant-numeric: tabular-nums;
+}
+.cf .cf-ringtxt small {
+  font-size: 11px;
+  color: #4f6489;
+}
+.cf-state.running .tag::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #19b46b;
+  margin-right: 6px;
+  vertical-align: 1px;
+  animation: live-dot 2s ease-out infinite;
+}
+.cf-money .count-up {
+  font: inherit;
+}
+
+/* ---------- 排班中心：核验横幅勾选、总表逐格填充、逐人核验打勾 ---------- */
+.cf-badge {
+  animation: pop-in 0.5s var(--ease-spring) both;
+}
+.cf-checks li {
+  animation: cf-pop 0.4s var(--ease-spring) both;
+  animation-delay: calc(var(--i) * 90ms + 120ms);
+}
+.cf-checks li:not(.bad) svg path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: cf-draw 0.45s ease-out forwards;
+  animation-delay: calc(var(--i) * 90ms + 380ms);
+}
+@keyframes cf-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes cf-pop {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(0.86);
+  }
+}
+.cf-fill td {
+  animation: cf-cellbg 0.7s var(--ease-out) both;
+  animation-delay: calc(var(--k) * 22ms);
+}
+@keyframes cf-cellbg {
+  from {
+    background: #d6e5ff;
+  }
+}
+.cf-fill .cf-st > * {
+  animation: cf-pop 0.42s var(--ease-spring) both;
+  animation-delay: calc(var(--k) * 22ms + 80ms);
+}
+.cf-fill .cf-chip.new {
+  animation:
+    cf-pop 0.42s var(--ease-spring) both,
+    cf-newglow 1.2s ease-out 3;
+  animation-delay: calc(var(--k) * 22ms + 80ms), 900ms;
+}
+@keyframes cf-newglow {
+  0% {
+    box-shadow: 0 0 0 2px #19b481;
+  }
+  50% {
+    box-shadow: 0 0 0 6px #19b48133;
+  }
+  100% {
+    box-shadow: 0 0 0 2px #19b481;
+  }
+}
+.cf-arow {
+  animation: rise-in 0.45s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 26ms);
+}
+.cf-okcell {
+  white-space: nowrap;
+}
+.cf-tick {
+  width: 17px;
+  height: 17px;
+  vertical-align: -3px;
+  margin-right: 3px;
+}
+.cf-tick path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cf-draw 0.5s ease-out forwards;
+  animation-delay: calc(var(--i) * 26ms + 260ms);
+}
+.cf-cal em {
+  animation: pop-in 0.45s var(--ease-spring) both;
+  animation-delay: calc(var(--i) * 80ms + 120ms);
+}
+
+/* ---------- 排班说明（SAIG） ---------- */
+.cf .cf-note {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 16px 22px 16px 26px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+  animation: rise-in 0.5s var(--ease-out) both;
+}
+.cf-note::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: var(--ai-grad);
+}
+.cf-note.streaming::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, #7b8cff14 50%, transparent 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  pointer-events: none;
+}
+.cf-note-ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--ai-grad);
+  color: #fff;
+  flex: none;
+  box-shadow: 0 6px 16px #5b6cff40;
+}
+.cf-note-ic svg {
+  width: 20px;
+  height: 20px;
+}
+.cf-note.streaming .cf-note-ic {
+  animation: orb-breathe 1.8s ease-in-out infinite;
+}
+.cf-note-b {
+  flex: 1;
+  min-width: 0;
+}
+.cf-note-b h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 16px;
+}
+.cf-note-t {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #22375c;
+  min-height: 27px;
+}
+.cf-note-t > p {
+  animation: fade-in 0.5s ease both;
+}
+.cf-note-t .ai-thinking.compact {
+  padding: 6px 12px;
+}
+.cf-checked {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #06664a;
+  background: #e6f8f0;
+  border-radius: 99px;
+  padding: 2px 10px;
+  animation: cf-pop 0.4s var(--ease-spring) 0.2s both;
+}
+.cf-checked svg {
+  width: 13px;
+  height: 13px;
+}
+.cf .cf-regen {
+  flex: none;
+  white-space: nowrap;
+  margin-top: 2px;
+}
+
+/* ---------- 一句话说可用时段 ---------- */
+.cf-sayavail {
+  background: linear-gradient(135deg, #f6f8ff, #eef6ff);
+  border: 1px solid #dfe7fb;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  transition: box-shadow 0.3s ease;
+}
+.cf-sayavail.busy {
+  box-shadow: 0 0 0 2px #7b8cff44;
+}
+.cf-sayl {
+  display: flex;
+  align-items: center;
+  gap: 6px 8px;
+  flex-wrap: wrap;
+  font-weight: 600;
+  font-size: 15px;
+  color: #1d3d74;
+}
+.cf-sayl svg {
+  width: 18px;
+  height: 18px;
+  color: #6b5cff;
+}
+.cf .cf-sayl small {
+  font-weight: 400;
+  color: #4f6489;
+  font-size: 13px;
+}
+.cf-sayrow {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  align-items: center;
+}
+.cf-sayrow input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid #cbdbfa;
+  font-size: 15px;
+  background: #fff;
+}
+.cf-sayrow .cf-mic {
+  width: 42px;
+  height: 42px;
+  box-shadow: none;
+}
+.cf-sayrow .btn {
+  min-height: 42px;
+  white-space: nowrap;
+}
+.cf-sayavail > .ai-thinking {
+  margin-top: 10px;
+}
+.cf-sayres {
+  margin-top: 10px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid #dfe7fb;
+  animation: pop-in 0.45s var(--ease-spring) both;
+}
+.cf-sayres.empty {
+  border-color: #fbdfba;
+}
+.cf-sayhead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+.cf-mode {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: #eef4ff;
+  color: #1a49b5;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cf-mode.add {
+  background: #e6f8f0;
+  color: #06664a;
+}
+.cf-mode.remove {
+  background: #fff1f0;
+  color: #b42318;
+}
+.cf-ok {
+  font-size: 12px;
+  color: #06664a;
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  white-space: nowrap;
+}
+.cf-ok svg {
+  width: 13px;
+  height: 13px;
+}
+.cf .cf-readback {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #1d3d74;
+  font-weight: 600;
+}
+.cf-notes {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: #8a4b00;
+}
+.cf .cf-legend2 {
+  font-size: 12px;
+  color: #4f6489;
+  margin-top: 4px;
+}
+.cf-sayops {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.cf-sayops .link {
+  margin-left: 4px;
+}
+.cf-matrix td.add {
+  background: #d3f5e3;
+  animation: cf-addcell 1.1s ease-in-out 3 both;
+  animation-delay: calc(var(--k) * 30ms);
+}
+@keyframes cf-addcell {
+  50% {
+    background: #a9ecc9;
+    box-shadow: inset 0 0 0 2px #19b481;
+  }
+}
+.cf-matrix td.del {
+  background: repeating-linear-gradient(135deg, #ffe4e0 0 5px, #fff5f3 5px 10px);
+  animation: cf-pop 0.4s ease both;
+  animation-delay: calc(var(--k) * 30ms);
+}
+.cf .cf-wins.chg s {
+  color: #9aa7bd;
+}
+.cf .cf-wins.chg b {
+  color: #0b7a57;
+}
+.cf-maxchg {
+  font-size: 14px;
+  color: #0b7a57;
+  animation: cf-pop 0.4s var(--ease-spring) both;
+}
+
+/* ---------- 岗前培训：进度条、打卡印章、要点依次出现、答疑 ---------- */
+.cf-prog {
+  display: block;
+  height: 6px;
+  border-radius: 99px;
+  background: #ffffffb0;
+  overflow: hidden;
+  margin: 3px 0 2px;
+}
+.cf-prog i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f0a400, #19b46b);
+  transition: width 0.9s var(--ease-out);
+}
+.cf-gatecard.ok .cf-prog i {
+  background: #19b46b;
+}
+.cf-stamp,
+.cf-stampin {
+  animation: cf-stamp 0.6s var(--ease-spring) both;
+}
+.cf-stampin {
+  display: inline-flex;
+}
+@keyframes cf-stamp {
+  0% {
+    transform: scale(0.3) rotate(-25deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+.cf-points li {
+  animation: rise-in 0.45s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+.cf .cf-fb {
+  animation: fade-in 0.35s ease both;
+}
+.cf-ask {
+  margin-top: 14px;
+  border-top: 1px dashed #d6e2f8;
+  padding-top: 12px;
+}
+.cf-askrow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.cf-askrow label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #1d3d74;
+  white-space: nowrap;
+}
+.cf-askrow label svg {
+  width: 17px;
+  height: 17px;
+  color: #6b5cff;
+}
+.cf-askrow input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid #cbdbfa;
+  font-size: 14px;
+}
+.cf-answer {
+  margin-top: 10px;
+  background: linear-gradient(135deg, #f6f8ff, #eef6ff);
+  border: 1px solid #e2e9fb;
+  border-radius: 12px;
+  padding: 10px 12px;
+  animation: pop-in 0.4s var(--ease-spring) both;
+}
+.cf-answerhead {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #2a4370;
+}
+.cf-answerhead q {
+  quotes: "「" "」";
+}
+.cf .cf-answer p {
+  margin-top: 4px;
+  font-size: 15px;
+  color: #22375c;
+}
+.cf .cf-askhint {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #5f7395;
+}
+
+/* ---------- 高对比：新元素同样黑白蓝、边框清楚；动画仍在但颜色不依赖动画 ---------- */
+.cf-hc :is(.cf-note, .cf-sayavail, .cf-sayres, .cf-answer, .cf-heardchip, .cf-direct, .cf-mode, .cf-checked) {
+  background: #fff;
+  border: 2px solid #0b2350;
+  color: #000814;
+}
+.cf-hc .cf-note::before {
+  background: #0036b8;
+}
+.cf-hc .cf-note-ic {
+  background: #0036b8;
+  box-shadow: none;
+}
+.cf-hc .cf-ring .bg {
+  stroke: #c3cde0;
+}
+.cf-hc .cf-ring .fg {
+  stroke: #0036b8;
+}
+.cf-hc .cf-ringbox.paused .fg {
+  stroke: #8a4b00;
+}
+.cf-hc .cf-digits.paused {
+  color: #3d4658; /* 高对比下暂停的数字仍保持足够对比度 */
+}
+.cf-hc .cf-ringtxt b,
+.cf-hc .cf-act,
+.cf-hc .cf-readback {
+  color: #000814;
+}
+.cf-hc .cf-matrix td.add {
+  background: #b6f0cf;
+  box-shadow: inset 0 0 0 2px #0b5a43;
+}
+.cf-hc .cf-matrix td.del {
+  box-shadow: inset 0 0 0 2px #8a2c00;
+}
+.cf-hc .cf-examples button {
+  background: #fff;
+  border: 2px solid #0036b8;
+  color: #0036b8;
+}
+.cf-hc .cf-prog {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #0b2350;
+}
+.cf-hc .cf-prog i {
+  background: #0036b8;
+}
+.cf-hc .cf-notes,
+.cf-hc .cf-reply {
+  color: #5a2a00;
+}
+.cf-hc .cf-sayrow input,
+.cf-hc .cf-askrow input {
+  border: 2px solid #0b2350;
+}
+
+/* ---------- 大字模式 ---------- */
+.cf-large .cf-note-t,
+.cf-large .cf-readback,
+.cf-large .cf-answer p,
+.cf-large .cf-sayrow input,
+.cf-large .cf-askrow input,
+.cf-large .cf-examples button,
+.cf-large .cf-reply {
+  font-size: 18px;
+}
+.cf-large .cf-heardchip,
+.cf-large .cf-notes,
+.cf-large .cf-sayl {
+  font-size: 16px;
+}
+.cf-large .cf-ringbox {
+  width: 120px;
+  height: 120px;
+}
+.cf-large .cf-ringtxt b {
+  font-size: 23px;
+}
+.cf.cf-large .cf-ringtxt small {
+  font-size: 12.5px; /* 环内空间有限：大字模式下只略放大，保证不压到圆环 */
+}
+
+/* ---------- 本次调整：调整前 → 调整后 ---------- */
+.cf .cf-adjust {
+  padding: 16px 22px 14px;
+  margin-bottom: 14px;
+  animation: rise-in 0.5s var(--ease-out) both;
+}
+.cf-adjust h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 17px;
+  color: #10244f;
+}
+.cf-adjust h3 svg {
+  width: 19px;
+  height: 19px;
+  color: #2f6bff;
+}
+.cf .cf-adjust h3 small {
+  font-size: 13px;
+  font-weight: 500;
+  color: #5b6f95;
+}
+.cf-adjstats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+.cf-adjstat {
+  border-radius: 12px;
+  background: #f3f7ff;
+  border: 1px solid #dfe8fb;
+  padding: 10px 14px;
+  animation: cf-pop 0.45s var(--ease-spring) both;
+  animation-delay: calc(var(--i) * 90ms);
+}
+.cf-adjstat dt {
+  font-size: 13px;
+  color: #4f6489;
+  margin-bottom: 2px;
+}
+.cf-adjstat dd {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  font-size: 14px;
+  color: #22355e;
+}
+.cf-adjstat s {
+  font: 600 18px Arial;
+  color: #8796b3;
+  text-decoration: none; /* 调整前的数字用灰色表示，箭头指向调整后；不划线，免得「1」看起来像别的字 */
+}
+.cf-adjstat dd > svg {
+  width: 15px;
+  height: 15px;
+  color: #6d83ad;
+  align-self: center;
+}
+.cf-adjstat b {
+  font: 700 24px Arial;
+  color: #1546c4;
+  display: inline-block;
+  animation: cf-pop 0.5s var(--ease-spring) both;
+  animation-delay: calc(var(--i) * 90ms + 260ms);
+}
+.cf-adjstat em {
+  font-style: normal;
+  font-size: 12.5px;
+  color: #4f6489;
+  margin-left: 2px;
+}
+.cf-adjstat.good {
+  background: #ecfaf3;
+  border-color: #bfe9d4;
+}
+.cf-adjstat.good b,
+.cf-adjstat.good em {
+  color: #0b7a57;
+}
+.cf-adjstat.warn {
+  background: #fff7e8;
+  border-color: #f4d9a6;
+}
+.cf-adjstat.warn b,
+.cf-adjstat.warn em {
+  color: #8a5300;
+}
+.cf-adjstat.me {
+  background: #eef3ff;
+  border-color: #c9d8ff;
+}
+.cf-adjpeople {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+}
+.cf-adjpeople li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #f8faff;
+  font-size: 13.5px;
+  animation: rise-in 0.4s var(--ease-out) both;
+  animation-delay: calc(var(--i) * 50ms + 200ms);
+}
+.cf-adjpeople li.me {
+  background: #eaf1ff;
+  box-shadow: inset 3px 0 0 #2f6bff;
+}
+.cf-adjwho {
+  flex: none;
+  width: 92px;
+  font-weight: 600;
+  color: #10244f;
+  display: grid;
+}
+.cf .cf-adjwho small {
+  font-weight: 500;
+  font-size: 12px;
+  color: #5b6f95;
+}
+.cf-adjmoves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-width: 0;
+}
+.cf-adjmoves span {
+  border-radius: 999px;
+  padding: 1px 9px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.cf-adjmoves .got {
+  background: #e2f6ec;
+  color: #0b6a4c;
+}
+.cf-adjmoves .lost {
+  background: #eef1f7;
+  color: #55657f;
+}
+.cf-adjmore {
+  margin-top: 8px;
+}
+.cf-hc .cf-adjstat,
+.cf-hc .cf-adjpeople li {
+  background: #fff;
+  border: 1.5px solid #0b2350;
+  box-shadow: none;
+}
+.cf-hc .cf-adjpeople li.me {
+  border-width: 3px;
+}
+.cf-hc .cf-adjstat b,
+.cf-hc .cf-adjstat em,
+.cf-hc .cf-adjstat dt,
+.cf-hc .cf-adjwho small,
+.cf-hc .cf-adjust h3 small {
+  color: #000814;
+}
+.cf-hc .cf-adjmoves .got {
+  background: #fff;
+  color: #0b4a33;
+  border: 1.5px solid #0b4a33;
+}
+.cf-hc .cf-adjmoves .lost {
+  background: #fff;
+  color: #000814;
+  border: 1.5px dashed #000814;
+}
+.cf-large .cf-adjpeople {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cf-large .cf-adjpeople li,
+.cf-large .cf-adjmoves span {
+  font-size: 15.5px;
+}
+.cf-large .cf-adjwho {
+  width: 112px;
+}
+.cf-large .cf-adjstats {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cf-hc .cf-adjstat s,
+.cf-hc .cf-adjstat dd > svg {
+  color: #3d4658;
+}
+.cf-large .cf-adjstat dt,
+.cf-large .cf-adjstat em,
+.cf.cf-large .cf-adjust h3 small,
+.cf.cf-large .cf-adjwho small {
+  font-size: 15px;
+}
+
+.cf-ttsline .cf-checkline {
+  margin-top: 0;
+}
